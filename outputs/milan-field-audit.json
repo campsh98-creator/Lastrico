@@ -1,0 +1,527 @@
+{
+  "schema": "lastrico-milan-field-audit",
+  "version": 1,
+  "mode": "car",
+  "routes": [
+    {
+      "routeIndex": 0,
+      "journeyObjective": "safe",
+      "displayedKind": "safe",
+      "recorded": {
+        "confirmedMeters": 25,
+        "probableMeters": 0,
+        "unknownMeters": 0
+      },
+      "recomputed": {
+        "confirmedMeters": 25,
+        "probableMeters": 0,
+        "unknownMeters": 0,
+        "smoothMeters": 3939
+      },
+      "matchedPublicRoads": [
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 161606045,
+          "matchedMeters": 12.4,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:161606045",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 529556308,
+          "matchedMeters": 19.6,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:529556308",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 37869609,
+          "matchedMeters": 115.8,
+          "surface": "concrete",
+          "category": "confirmed_smooth",
+          "source": "osm:way:37869609",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 168734349,
+          "matchedMeters": 60.3,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:168734349",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 264568059,
+          "matchedMeters": 73.8,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:264568059",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 174492143,
+          "matchedMeters": 24.9,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:174492143",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        }
+      ],
+      "recordedCandidates": [
+        {
+          "source": "detour-2",
+          "seconds": 705,
+          "meters": 3672,
+          "weightedPave": 280,
+          "confirmedPave": 280,
+          "unknown": 0,
+          "verdict": "fastest",
+          "legal": true,
+          "uTurns": 0
+        },
+        {
+          "source": "base-1",
+          "seconds": 727,
+          "meters": 3965,
+          "weightedPave": 25,
+          "confirmedPave": 25,
+          "unknown": 0,
+          "verdict": "selected",
+          "legal": true,
+          "uTurns": 0
+        },
+        {
+          "source": "base-2",
+          "seconds": 791,
+          "meters": 3765,
+          "weightedPave": 128,
+          "confirmedPave": 128,
+          "unknown": 366,
+          "verdict": "dominated",
+          "legal": true,
+          "uTurns": 0
+        },
+        {
+          "source": "base-3",
+          "seconds": 861,
+          "meters": 4367,
+          "weightedPave": 265,
+          "confirmedPave": 265,
+          "unknown": 138,
+          "verdict": "dominated",
+          "legal": true,
+          "uTurns": 1
+        },
+        {
+          "source": "detour-1",
+          "seconds": 1049,
+          "meters": 5371,
+          "weightedPave": 622,
+          "confirmedPave": 622,
+          "unknown": 76,
+          "verdict": "dominated",
+          "legal": true,
+          "uTurns": 1
+        }
+      ],
+      "selectionOnRecordedMetrics": {
+        "balanced": {
+          "source": "base-1",
+          "seconds": 727,
+          "knownPaveMeters": 25,
+          "unknownMeters": 0,
+          "verdicts": {
+            "detour-2": "fastest",
+            "base-1": "selected",
+            "base-2": "dominated",
+            "base-3": "dominated",
+            "detour-1": "over-avoidance-time-limit"
+          }
+        },
+        "strong": {
+          "source": "base-1",
+          "seconds": 727,
+          "knownPaveMeters": 25,
+          "unknownMeters": 0,
+          "verdicts": {
+            "detour-2": "fastest",
+            "base-1": "selected",
+            "base-2": "dominated",
+            "base-3": "dominated",
+            "detour-1": "dominated"
+          }
+        },
+        "maximum": {
+          "source": "base-1",
+          "seconds": 727,
+          "knownPaveMeters": 25,
+          "unknownMeters": 0,
+          "verdicts": {
+            "detour-2": "fastest",
+            "base-1": "selected",
+            "base-2": "dominated",
+            "base-3": "dominated",
+            "detour-1": "dominated"
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 1,
+      "journeyObjective": "safe",
+      "displayedKind": "safe",
+      "recorded": {
+        "confirmedMeters": 25,
+        "probableMeters": 0,
+        "unknownMeters": 0
+      },
+      "recomputed": {
+        "confirmedMeters": 25,
+        "probableMeters": 0,
+        "unknownMeters": 0,
+        "smoothMeters": 2044
+      },
+      "matchedPublicRoads": [
+        {
+          "name": "Via Giuseppe Ripamonti",
+          "osmWayId": 286801535,
+          "matchedMeters": 60.4,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:286801535",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Via Giuseppe Ripamonti",
+          "osmWayId": 289838478,
+          "matchedMeters": 64,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:289838478",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Via Giuseppe Ripamonti",
+          "osmWayId": 46661922,
+          "matchedMeters": 11.9,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:46661922",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Via Giuseppe Ripamonti",
+          "osmWayId": 286801530,
+          "matchedMeters": 11.9,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:286801530",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 161606045,
+          "matchedMeters": 12.4,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:161606045",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 529556308,
+          "matchedMeters": 19.6,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:529556308",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 37869609,
+          "matchedMeters": 115.8,
+          "surface": "concrete",
+          "category": "confirmed_smooth",
+          "source": "osm:way:37869609",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 168734349,
+          "matchedMeters": 60.3,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:168734349",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 264568059,
+          "matchedMeters": 73.8,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:264568059",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        },
+        {
+          "name": "Corso Lodi",
+          "osmWayId": 174492143,
+          "matchedMeters": 24.9,
+          "surface": "asphalt",
+          "category": "confirmed_smooth",
+          "source": "osm:way:174492143",
+          "authority": "osm_curated",
+          "confidence": 1,
+          "observedAt": null,
+          "rawSurface": null,
+          "bicycleSurface": null
+        }
+      ],
+      "recordedCandidates": [
+        {
+          "source": "base-2",
+          "seconds": 399,
+          "meters": 1593,
+          "weightedPave": 128,
+          "confirmedPave": 128,
+          "unknown": 365,
+          "verdict": "fastest",
+          "legal": true,
+          "uTurns": 0
+        },
+        {
+          "source": "base-3",
+          "seconds": 427,
+          "meters": 1967,
+          "weightedPave": 690,
+          "confirmedPave": 690,
+          "unknown": 0,
+          "verdict": "adds-confirmed-pave",
+          "legal": true,
+          "uTurns": 0
+        },
+        {
+          "source": "base-1",
+          "seconds": 429,
+          "meters": 2070,
+          "weightedPave": 25,
+          "confirmedPave": 25,
+          "unknown": 0,
+          "verdict": "selected",
+          "legal": true,
+          "uTurns": 0
+        }
+      ],
+      "selectionOnRecordedMetrics": {
+        "balanced": {
+          "source": "base-2",
+          "seconds": 399,
+          "knownPaveMeters": 128,
+          "unknownMeters": 365,
+          "verdicts": {
+            "base-2": "fastest",
+            "base-3": "adds-confirmed-pave",
+            "base-1": "time-cost-exceeds-saving"
+          }
+        },
+        "strong": {
+          "source": "base-1",
+          "seconds": 429,
+          "knownPaveMeters": 25,
+          "unknownMeters": 0,
+          "verdicts": {
+            "base-2": "fastest",
+            "base-3": "adds-confirmed-pave",
+            "base-1": "selected"
+          }
+        },
+        "maximum": {
+          "source": "base-1",
+          "seconds": 429,
+          "knownPaveMeters": 25,
+          "unknownMeters": 0,
+          "verdicts": {
+            "base-2": "fastest",
+            "base-3": "adds-confirmed-pave",
+            "base-1": "selected"
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 2,
+      "journeyObjective": "safe",
+      "displayedKind": "fast",
+      "recorded": {
+        "confirmedMeters": 128,
+        "probableMeters": 0,
+        "unknownMeters": 365
+      },
+      "recomputed": {
+        "confirmedMeters": 128,
+        "probableMeters": 0,
+        "unknownMeters": 365,
+        "smoothMeters": 959
+      },
+      "matchedPublicRoads": [],
+      "recordedCandidates": [
+        {
+          "source": "base-1",
+          "seconds": 365,
+          "meters": 1452,
+          "weightedPave": 128,
+          "confirmedPave": 128,
+          "unknown": 365,
+          "verdict": "fastest",
+          "legal": true,
+          "uTurns": 0
+        },
+        {
+          "source": "base-2",
+          "seconds": 393,
+          "meters": 1826,
+          "weightedPave": 690,
+          "confirmedPave": 690,
+          "unknown": 0,
+          "verdict": "adds-confirmed-pave",
+          "legal": true,
+          "uTurns": 0
+        },
+        {
+          "source": "base-3",
+          "seconds": 443,
+          "meters": 2145,
+          "weightedPave": 133,
+          "confirmedPave": 133,
+          "unknown": 64,
+          "verdict": "more-known-pave",
+          "legal": true,
+          "uTurns": 0
+        },
+        {
+          "source": "detour-1",
+          "seconds": 545,
+          "meters": 2102,
+          "weightedPave": 128,
+          "confirmedPave": 128,
+          "unknown": 600,
+          "verdict": "dominated",
+          "legal": true,
+          "uTurns": 0
+        }
+      ],
+      "selectionOnRecordedMetrics": {
+        "balanced": {
+          "source": "base-1",
+          "seconds": 365,
+          "knownPaveMeters": 128,
+          "unknownMeters": 365,
+          "verdicts": {
+            "base-1": "fastest",
+            "base-2": "adds-confirmed-pave",
+            "base-3": "more-known-pave",
+            "detour-1": "dominated"
+          }
+        },
+        "strong": {
+          "source": "base-1",
+          "seconds": 365,
+          "knownPaveMeters": 128,
+          "unknownMeters": 365,
+          "verdicts": {
+            "base-1": "fastest",
+            "base-2": "adds-confirmed-pave",
+            "base-3": "more-known-pave",
+            "detour-1": "dominated"
+          }
+        },
+        "maximum": {
+          "source": "base-1",
+          "seconds": 365,
+          "knownPaveMeters": 128,
+          "unknownMeters": 365,
+          "verdicts": {
+            "base-1": "fastest",
+            "base-2": "adds-confirmed-pave",
+            "base-3": "more-known-pave",
+            "detour-1": "dominated"
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "GPS positions prove proximity and travel, never road material.",
+    "Ripamonti user report conflicts with OSM asphalt; exact observed stone stretch is not localized.",
+    "Corso Lodi has separate carriageways. The matched lateral carriageway is asphalt/concrete in OSM; a name-wide stone override would be false.",
+    "Recorded candidate metrics are rounded; selection comparison assumes distinct legal provider routes, no extra-minute cap, and evaluates each avoidance level because preferences are absent from this trace.",
+    "No live provider search or fresh on-street survey is performed."
+  ]
+}

@@ -229,3 +229,15 @@ test("a pave-free parallel detour inside a long shared route is selected", () =>
   const { safe } = selectOptimizedRoute([fast, detour], fast, "car", "strong", 5, policy, equivalent);
   assert.equal(safe, detour);
 });
+
+test("an explicit extra-time budget keeps a genuinely reducing anti-pave route when utility rejects its time cost", () => {
+  const fast = candidate(1, 600, 500, 100);
+  const smoother = candidate(6, 780, 200, 100);
+  // Balanced utility normally prices these 3 minutes above the measured saving.
+  assert.equal(select([fast, smoother], null, "balanced").safe, fast);
+  assert.equal(select([fast, smoother], 3, "balanced").safe, smoother);
+  assert.equal(select([fast, smoother], 2.99, "balanced").safe, fast);
+  assert.equal(select([fast, smoother], 0, "balanced").safe, fast);
+  const blind = candidate(7, 780, 0, 1600);
+  assert.equal(select([fast, blind], 3, "balanced").safe, fast, "explicit time never overrides unknown-surface safeguards");
+});

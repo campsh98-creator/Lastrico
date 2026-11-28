@@ -386,12 +386,12 @@ test("RouteComparisonPanel shows exactly the module sentence and keeps cards, te
       assert.match(html, /role="radiogroup"/);
       assert.match(html, /data-testid="p43-route-comparison"/);
       assert.match(html, /data-testid="p43-card-fast"/);
-      assert.match(html, new RegExp(`aria-checked="${activeRoute === "fast"}"[^>]*data-testid="p43-card-fast"`));
+      assert.match(html, new RegExp(`aria-checked="${!data.hasDistinctAlternative || activeRoute === "fast"}"[^>]*data-testid="p43-card-fast"`));
       if (data.hasDistinctAlternative) {
         assert.match(html, new RegExp(`aria-checked="${activeRoute === "safe"}"[^>]*data-testid="p43-card-safe"`));
       } else {
         assert.doesNotMatch(html, /data-testid="p43-card-safe"/);
-        assert.match(html, /Anti-pavé non disponibile/);
+        assert.match(html, /Nessuna alternativa distinta/);
       }
       // Distances use the Italian decimal comma, like the rest of the app.
       assert.match(html, new RegExp(`${formatKilometersIt(data.fast.distance)}`));
@@ -399,4 +399,27 @@ test("RouteComparisonPanel shows exactly the module sentence and keeps cards, te
       assert.doesNotMatch(shown[1], NEVER);
     }
   }
+});
+
+test("a single route card preserves the anti-pave objective when tapped", async () => {
+  const { RouteComparisonPanel } = await loadComponent("components/phase43/RouteComparisonPanel.tsx");
+  const data = JSON.parse(fs.readFileSync(new URL("tests/e2e/fixtures/milan-car-single.json", root), "utf8"));
+  let selected = null;
+  const tree = RouteComparisonPanel({ fastRoute: data.fast, safeRoute: data.safe,
+    hasDistinctAlternative: false, activeRoute: "safe", transportMode: "car",
+    onSelectRoute: (kind) => { selected = kind; } });
+  const find = (node) => {
+    if (!node || typeof node !== "object") return null;
+    if (node.props?.["data-testid"] === "p43-card-fast") return node;
+    for (const child of React.Children.toArray(node.props?.children)) {
+      const found = find(child); if (found) return found;
+    }
+    return null;
+  };
+  const card = find(tree);
+  assert.ok(card);
+  assert.equal(card.props["aria-checked"], true);
+  card.props.onClick();
+  assert.equal(selected, "safe");
+  assert.match(plain(renderToStaticMarkup(tree)), /Anti-pavé mantenuto/);
 });

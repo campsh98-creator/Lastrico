@@ -15,55 +15,31 @@ const root = new URL("../", import.meta.url);
 
 // --- P0: the anti-pavé objective survives reroutes -------------------------------------------
 
-test("the journey objective is anti-pavé unless the person chose the fastest over a real alternative", () => {
-  assert.equal(journeyObjective("safe", true), "safe");
-  assert.equal(journeyObjective("fast", true), "fast");
-  // No alternative at the start: the fastest card is shown, but the objective stays anti-pavé.
-  assert.equal(journeyObjective("fast", false), "safe");
+test("the journey objective preserves the selected mode independently of alternative availability", () => {
+  for (const mode of ["safe", "fast"]) for (const hasAlternative of [false, true]) {
+    assert.equal(journeyObjective(mode, hasAlternative), mode);
+    assert.equal(rerouteDisplayKind(mode, hasAlternative), mode);
+  }
 });
 
-test("a reroute without an alternative does not turn the next reroutes into fastest-only", () => {
+test("a reroute without an alternative keeps the selected anti-pave mode", () => {
   const objective = journeyObjective("safe", true);
-  // Reroute 1: no distinct alternative from here, so the fastest route is shown…
-  assert.equal(rerouteDisplayKind(objective, false), "fast");
-  assert.match(rerouteOutcomeNotice(objective, false), /nessuna alternativa con meno pavé/);
-  // …and reroute 2, which has one, shows it: the objective was not overwritten.
+  assert.equal(rerouteDisplayKind(objective, false), "safe");
+  assert.match(rerouteOutcomeNotice(objective, false), /Anti-pavé mantenuto/);
   assert.equal(rerouteDisplayKind(objective, true), "safe");
-  assert.match(rerouteOutcomeNotice(objective, true), /anti-pavé mantenuto/);
   assert.equal(rerouteDisplayKind("fast", true), "fast");
 });
 
-// Phase 4.37: a route with no known pavé must not be described as "no alternative with less pavé".
-test("status no-pave says the route has no known pavé, never that no alternative exists", () => {
+test("no-pave describes available evidence and does not call unknown surface smooth", () => {
   const text = rerouteOutcomeNotice("safe", false, "no-pave");
-  assert.match(text, /nei dati disponibili/, "the claim is about the available data: unknown surface is not smooth surface");
+  assert.match(text, /nei dati disponibili/);
   assert.match(text, /nessun tratto significativo di pavé rilevato/);
   assert.doesNotMatch(text, /nessuna alternativa/);
-  assert.doesNotMatch(text, /nessuna alternativa con meno pavé/);
-  assert.equal(text, "Nuovo percorso · nessun tratto significativo di pavé rilevato nei dati disponibili.");
-  // The objective and a real alternative still come first, exactly as before.
-  assert.equal(rerouteOutcomeNotice("fast", false, "no-pave"), "Nuovo percorso più rapido");
-  assert.equal(rerouteOutcomeNotice("safe", true, "no-pave"), "Nuovo percorso · anti-pavé mantenuto");
 });
 
-test("every other reroute notice keeps its exact text", () => {
-  const generic = "Nuovo percorso · da qui nessuna alternativa con meno pavé";
-  assert.equal(rerouteOutcomeNotice("fast", true), "Nuovo percorso più rapido");
-  assert.equal(rerouteOutcomeNotice("fast", false, "no-better-route"), "Nuovo percorso più rapido");
-  assert.equal(rerouteOutcomeNotice("safe", true), "Nuovo percorso · anti-pavé mantenuto");
-  assert.equal(rerouteOutcomeNotice("safe", true, "alternative"), "Nuovo percorso · anti-pavé mantenuto");
-  assert.equal(rerouteOutcomeNotice("safe", false, "fastest-avoids-pave"), "Nuovo percorso · anti-pavé mantenuto, ed è anche il più rapido");
-  for (const status of ["generation-failed", "generation-skipped"]) {
-    assert.equal(rerouteOutcomeNotice("safe", false, status), "Nuovo percorso più rapido · ricerca anti-pavé non riuscita, riprovo al prossimo ricalcolo");
-  }
-  for (const status of [undefined, "no-better-route", "over-extra-time", "access-restricted", "alternative"]) {
-    assert.equal(rerouteOutcomeNotice("safe", false, status), generic, String(status));
-  }
-});
-
-test("the page passes the server's anti-pavé status to the reroute notice", async () => {
-  const page = (await readFile(new URL("app/page.tsx", root), "utf8")).replace(/\r\n/g, "\n");
-  assert.match(page, /rerouteOutcomeNotice\(objective, data\.hasDistinctAlternative, data\.antiPave\?\.status\)/);
+test("the page passes the chosen route's remaining surface limitations to its reroute notice", async () => {
+  const page = await readFile(new URL("app/page.tsx", root), "utf8");
+  assert.ok(page.includes("rerouteOutcomeNotice(objective, data.hasDistinctAlternative, data.antiPave?.status, nextSelectedRoute)"));
 });
 
 test("the page sends the journey objective, not the route shown, with every reroute", async () => {
@@ -72,7 +48,6 @@ test("the page sends the journey objective, not the route shown, with every rero
   assert.doesNotMatch(page, /preserveRoute: activeRouteRef\.current/);
   assert.match(page, /journeyObjectiveRef\.current = journeyObjective\(activeRouteRef\.current, hasDistinctAlternative\)/);
 });
-
 // --- P1: popup words, verified names ----------------------------------------------------------
 
 const line = (meters, step = 10) => Array.from({ length: Math.round(meters / step) + 1 }, (_, i) => [9.18 + (i * step) / 78_000, 45.47]);

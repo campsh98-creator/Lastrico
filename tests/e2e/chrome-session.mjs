@@ -3,22 +3,35 @@
  * Taps are dispatched at an element's centre and fail if something else covers it, so an
  * overlay blocking a control fails the journey the way it would fail a person.
  */
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-// macOS locally; the Google Chrome preinstalled on GitHub's Ubuntu runners in CI. CHROME_PATH overrides.
+// macOS locally; Google Chrome on Linux CI; Chrome/Edge on Windows. CHROME_PATH overrides.
 const CHROME_CANDIDATES = [
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "/usr/bin/google-chrome",
   "/usr/bin/google-chrome-stable",
   "/usr/bin/chromium",
   "/usr/bin/chromium-browser",
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
 ];
 export const CHROME_PATH = process.env.CHROME_PATH
   ?? CHROME_CANDIDATES.find((candidate) => existsSync(candidate))
   ?? CHROME_CANDIDATES[0];
+export const CHROME_AVAILABLE = existsSync(CHROME_PATH);
+function killChromeProcess(pid, signal = "SIGTERM") {
+  if (!pid) return;
+  if (process.platform === "win32") {
+    try { execFileSync("taskkill", ["/T", "/F", "/PID", String(pid)], { stdio: "ignore" }); } catch { /* Already exited. */ }
+    return;
+  }
+  try { process.kill(-pid, signal); } catch { /* Already exited. */ }
+}
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function launchChrome({
@@ -58,7 +71,7 @@ export async function launchChrome({
     if (!target) await sleep(250);
   }
   const abandonChrome = () => {
-    try { process.kill(-chrome.pid, "SIGKILL"); } catch { /* Already exited. */ }
+    killChromeProcess(chrome.pid, "SIGKILL");
     try { rmSync(profile, { recursive: true, force: true }); } catch { /* Chrome may still hold files. */ }
   };
   if (!target) {
@@ -253,8 +266,9 @@ export async function launchChrome({
       await cdp("Input.insertText", { text });
     },
     async screenshot(path) {
+      const targetPath = process.platform === "win32" && /^\/[A-Za-z]:\//.test(path) ? decodeURIComponent(path.slice(1)) : path;
       const { data } = await cdp("Page.captureScreenshot", { format: "png" });
-      writeFileSync(path, Buffer.from(data, "base64"));
+      writeFileSync(targetPath, Buffer.from(data, "base64"));
     },
     async grantGeolocation(origin) {
       await cdp("Browser.grantPermissions", { origin, permissions: ["geolocation"] });
@@ -320,7 +334,7 @@ export async function launchChrome({
     },
     async close() {
       try { socket.close(); } catch { /* Already closed. */ }
-      try { process.kill(-chrome.pid, "SIGTERM"); } catch { /* Already exited. */ }
+      killChromeProcess(chrome.pid, "SIGTERM");
       await sleep(300);
       try { rmSync(profile, { recursive: true, force: true }); } catch { /* Chrome may still hold files. */ }
     },

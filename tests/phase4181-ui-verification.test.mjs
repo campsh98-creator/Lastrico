@@ -4,9 +4,10 @@ import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import test from "node:test";
 import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { launchChrome } from "./e2e/chrome-session.mjs";
 
-const projectRoot = new URL("../", import.meta.url).pathname;
+const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 
 // Phase 4.21: `--window-size` with `--dump-dom` did not give the named viewports (headless Chrome
 // rendered 320x568 as 500x425 and 667x375 as 667x232), so each viewport is now emulated exactly
@@ -202,7 +203,7 @@ test("Phase 4.18.1 DOM Verification: Landscape map visibility, touch targets, an
     const session = await openAt(vp.width, vp.height);
     let raw;
     try {
-      await session.goto(`file://${tmpHtml}`);
+      await session.goto(pathToFileURL(tmpHtml).href);
       raw = await session.evaluate(`document.body.getAttribute("data-test-eval")`);
     } finally {
       await session.close();

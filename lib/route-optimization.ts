@@ -153,10 +153,17 @@ export function selectOptimizedRoute<T extends OptimizationCandidate>(
     && !addsConfirmed(candidate)
     && rawPave(candidate) <= rawPave(fast)
     && candidate.riskMeters + policy.minimumPaveReduction <= fast.riskMeters
-    && burden(candidate) + policy.minimumPaveReduction <= burden(fast)
-    && utility(candidate) < utility(fast));
+    && burden(candidate) + policy.minimumPaveReduction <= burden(fast));
   reducing.sort((a, b) => utility(a) - utility(b) || compare(a, b));
-  const safe = reducing[0] ?? fast;
+  // An explicit extra-time budget authorises that time cost. When the weighted
+  // comfort/time utility would discard every improving route, retain the best
+  // surface alternative within that hard budget rather than silently reverting
+  // to fastest. Unknown-surface and legal-access safeguards above still apply.
+  const utilityWinner = reducing.find((candidate) => utility(candidate) < utility(fast));
+  const authorisedFallback = maximumExtraMinutes !== null
+    ? [...reducing].sort((a, b) => burden(a) - burden(b) || compare(a, b))[0]
+    : undefined;
+  const safe = utilityWinner ?? authorisedFallback ?? fast;
   // Phase 4.31: the first rule that keeps each candidate from being offered, in the order the
   // selection applies them, so a missing alternative can be explained rather than guessed.
   const verdicts = new Map<T, SelectionVerdict>();

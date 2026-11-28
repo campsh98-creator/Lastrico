@@ -206,9 +206,9 @@ test("P0-4: Corso di Porta Romana NW — real handler proves heading=311 elimina
   assert.equal(withHeading.payload.safe.confirmedPaveMeters, c.checks.safeConfirmedStoneMeters);
 
   // 3. Reroute and initial-plan objective logging consistency in helper and app/page.tsx
-  assert.equal(rerouteDisplayKind("safe", false), "fast");
+  assert.equal(rerouteDisplayKind("safe", false), "safe");
   assert.equal(journeyObjective("safe", false), "safe");
-  assert.equal(rerouteOutcomeNotice("safe", false), "Nuovo percorso · da qui nessuna alternativa con meno pavé");
+  assert.equal(rerouteOutcomeNotice("safe", false), "Anti-pavé mantenuto · nessuna alternativa migliore trovata nei limiti scelti");
   // The trace keeps the kind shown ("objective", it labels the GPX route) and now also what the journey asked for.
   const page = (await readFile(new URL("app/page.tsx", root), "utf8")).replace(/\r\n/g, "\n");
   assert.match(page, /\.\.\.traceRouteDetails\(routeForJourney, activeRouteRef\.current, journeyObjectiveRef\.current, routeGenerationRef\.current\)/,

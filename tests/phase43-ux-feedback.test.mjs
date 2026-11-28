@@ -2,13 +2,16 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import test from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
+import { CHROME_AVAILABLE, CHROME_PATH } from "./e2e/chrome-session.mjs";
 
-const CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const chromeAvailable = fs.existsSync(CHROME_PATH);
+const chromeAvailable = CHROME_AVAILABLE;
 
 const root = new URL("../", import.meta.url);
 
@@ -161,7 +164,7 @@ test("Phase 4.3: RouteComparisonPanel handles 'no distinct alternative' state cl
 
   // Verification 3: Disabled safe card
   assert.match(html, /p43-card-disabled/);
-  assert.match(html, /Anti-pavé non disponibile/);
+  assert.match(html, /Nessuna alternativa distinta/);
   assert.match(html, /Nessun percorso alternativo valido/);
 });
 
@@ -564,18 +567,25 @@ test("Phase 4.3: Real Chrome mobile layout, touch targets (>= 44px), 16px inputs
 </body>
 </html>`;
 
-  const tmpPath = "/tmp/phase43-chrome-viewport.html";
-  fs.writeFileSync(tmpPath, html);
+  const workDir = fs.mkdtempSync(join(tmpdir(), "lastrico-phase43-"));
+  let rawOut;
+  try {
+    const tmpPath = join(workDir, "viewport.html");
+    const profileDir = join(workDir, "profile");
+    fs.writeFileSync(tmpPath, html);
 
-  const rawOut = execFileSync(CHROME_PATH, [
-    "--headless=new",
-    "--no-sandbox",
-    "--disable-gpu",
-    "--user-data-dir=/tmp/chrome-phase43-profile",
-    "--window-size=390,844",
-    "--dump-dom",
-    `file://${tmpPath}`,
-  ], { encoding: "utf8" });
+    rawOut = execFileSync(CHROME_PATH, [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-gpu",
+      `--user-data-dir=${profileDir}`,
+      "--window-size=390,844",
+      "--dump-dom",
+      pathToFileURL(tmpPath).href,
+    ], { encoding: "utf8" });
+  } finally {
+    fs.rmSync(workDir, { recursive: true, force: true });
+  }
 
   const match = rawOut.match(/data-test-results="([^"]+)"/);
   assert.ok(match, "Chrome must evaluate script and produce data-test-results attribute");

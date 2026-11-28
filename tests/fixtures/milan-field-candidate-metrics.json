@@ -1,0 +1,11 @@
+{
+  "description": "Rounded candidate metrics from the 27 November 2026 car trace, final GPS reroute. No GPS coordinates or trip endpoints.",
+  "journeyObjective": "safe",
+  "displayedKind": "fast",
+  "candidates": [
+    {"source":"base-1","seconds":365,"meters":1452,"weightedPave":128,"confirmedPave":128,"unknown":365,"verdict":"fastest","legal":true,"uTurns":0},
+    {"source":"base-2","seconds":393,"meters":1826,"weightedPave":690,"confirmedPave":690,"unknown":0,"verdict":"adds-confirmed-pave","legal":true,"uTurns":0},
+    {"source":"base-3","seconds":443,"meters":2145,"weightedPave":133,"confirmedPave":133,"unknown":64,"verdict":"more-known-pave","legal":true,"uTurns":0},
+    {"source":"detour-1","seconds":545,"meters":2102,"weightedPave":128,"confirmedPave":128,"unknown":600,"verdict":"dominated","legal":true,"uTurns":0}
+  ]
+}

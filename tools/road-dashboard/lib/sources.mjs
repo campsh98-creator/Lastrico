@@ -2,7 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { segmentKey } from "./classify.mjs";
 
@@ -59,7 +59,7 @@ function collectRawKeys(responses) {
 export function verifyProvenance(root, { collectCitywideKeys = true } = {}) {
   const checks = [];
   const fileHashes = {};
-  const rel = (p) => p.replace(`${root}/`, "");
+  const rel = (p) => relative(root, p).replace(/\\/g, "/");
   const hashFile = (path) => {
     const bytes = readIfExists(path);
     if (!bytes) return null;

@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import test from "node:test";
+import { CHROME_AVAILABLE, CHROME_PATH } from "./e2e/chrome-session.mjs";
 import { NextRequest } from "next/server.js";
 import { loadApi, encodePolyline } from "./helpers/load-api.mjs";
 import {
@@ -32,12 +36,11 @@ import {
   validateReportShape,
 } from "../lib/report-request.ts";
 
-const CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const chromeAvailable = fs.existsSync(CHROME_PATH);
+const chromeAvailable = CHROME_AVAILABLE;
 
 test("Flow 1 & 8: Real Chrome mobile layout, touch targets, and viewport constraints (iPhone dimensions)", async (t) => {
   if (!chromeAvailable) {
-    t.skip("Google Chrome not found at /Applications/Google Chrome.app");
+    t.skip("Google Chrome not available in environment");
     return;
   }
 
@@ -223,18 +226,25 @@ test("Flow 1 & 8: Real Chrome mobile layout, touch targets, and viewport constra
 </body>
 </html>`;
 
-  const tmpPath = "/tmp/lastrico-chrome-test.html";
-  fs.writeFileSync(tmpPath, html);
+  const workDir = fs.mkdtempSync(join(tmpdir(), "lastrico-mobile-readiness-"));
+  let rawOut;
+  try {
+    const tmpPath = join(workDir, "viewport.html");
+    const profileDir = join(workDir, "profile");
+    fs.writeFileSync(tmpPath, html);
 
-  const rawOut = execFileSync(CHROME_PATH, [
-    "--headless=new",
-    "--no-sandbox",
-    "--disable-gpu",
-    "--user-data-dir=/tmp/chrome-mobile-readiness-profile",
-    "--window-size=390,844",
-    "--dump-dom",
-    `file://${tmpPath}`,
-  ], { encoding: "utf8" });
+    rawOut = execFileSync(CHROME_PATH, [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-gpu",
+      `--user-data-dir=${profileDir}`,
+      "--window-size=390,844",
+      "--dump-dom",
+      pathToFileURL(tmpPath).href,
+    ], { encoding: "utf8" });
+  } finally {
+    fs.rmSync(workDir, { recursive: true, force: true });
+  }
 
   const match = rawOut.match(/data-test-results="([^"]+)"/);
   assert.ok(match, "Chrome must evaluate script and write data-test-results attribute");

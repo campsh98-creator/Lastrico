@@ -8,7 +8,8 @@
 
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { basename, dirname, extname, join, normalize, resolve, sep } from "node:path";
+import { basename, dirname, extname, join, resolve, sep } from "node:path";
+import { normalize as posixNormalize } from "node:path/posix";
 import { fileURLToPath } from "node:url";
 
 export const DIST = join(dirname(fileURLToPath(import.meta.url)), "dist");
@@ -30,7 +31,7 @@ export function resolveRequestPath(root, urlPath) {
   try { p = decodeURIComponent(urlPath.split("?")[0].split("#")[0]); } catch { return null; }
   if (p.includes("\0")) return null;
   if (p.endsWith("/")) p += "index.html";
-  const full = resolve(root, `.${normalize(`/${p}`)}`);
+  const full = resolve(root, `.${posixNormalize(`/${p}`)}`);
   if (full !== root && !full.startsWith(root + sep)) return null;
   return full;
 }

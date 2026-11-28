@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { promisify } from "node:util";
+import { fileURLToPath } from "node:url";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
@@ -123,8 +124,8 @@ test("the synthetic fixture demonstrates that multipath no longer jumps or rerou
 
 test("the replay script reports on a trace file", async () => {
   const { stdout } = await promisify(execFile)(process.execPath, [
-    new URL("../scripts/replay-gps-trace.mjs", import.meta.url).pathname,
-    fixturePath.pathname,
+    fileURLToPath(new URL("../scripts/replay-gps-trace.mjs", import.meta.url)),
+    fileURLToPath(fixturePath),
   ]);
   const report = JSON.parse(stdout);
   assert.equal(report.synthetic, true);

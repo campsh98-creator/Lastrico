@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
+import { fileURLToPath } from "node:url";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
@@ -264,8 +265,8 @@ test("findings never call anything a routing bug and always say what to check", 
 });
 
 test("the replay script validates the file and prints findings as JSON or Italian text", async () => {
-  const fixture = new URL("tests/fixtures/gps-traces/synthetic-parallel-return.json", root).pathname;
-  const script = new URL("scripts/replay-gps-trace.mjs", root).pathname;
+  const fixture = fileURLToPath(new URL("tests/fixtures/gps-traces/synthetic-parallel-return.json", root));
+  const script = fileURLToPath(new URL("scripts/replay-gps-trace.mjs", root));
   const run = (...args) => promisify(execFile)(process.execPath, [script, fixture, ...args]);
   const json = JSON.parse((await run("--diagnose")).stdout);
   assert.equal(json.synthetic, true);
@@ -300,7 +301,7 @@ test("every outbound request names the project repository, not the retired beta 
       else if (/\.(ts|tsx|mjs|js)$/.test(entry)) runtime.push(path);
     }
   };
-  for (const directory of ["app", "lib", "components", "worker"]) walk(new URL(directory, root).pathname);
+  for (const directory of ["app", "lib", "components", "worker"]) walk(fileURLToPath(new URL(directory, root)));
   const offenders = runtime.filter((path) => /chatgpt\.site|Lastrico-Milano-Beta/.test(readFileSync(path, "utf8")));
   assert.deepEqual(offenders, []);
   const userAgents = runtime.flatMap((path) => [...readFileSync(path, "utf8").matchAll(/"User-Agent":\s*([^,\n]+)/g)].map((match) => match[1].trim()));

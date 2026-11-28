@@ -2,10 +2,13 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import test from "node:test";
+import { CHROME_AVAILABLE, CHROME_PATH } from "./e2e/chrome-session.mjs";
 
-const CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const chromeAvailable = fs.existsSync(CHROME_PATH);
+const chromeAvailable = CHROME_AVAILABLE;
 const root = new URL("../", import.meta.url);
 
 test("Phase 4.8: Roccella Road Intelligence coverage recovery with authentic provenance", async () => {
@@ -100,8 +103,8 @@ test("Phase 4.8: Headless Chrome responsive testing across iPhone SE, 13/14/15, 
     <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-      <link rel="stylesheet" href="file://${new URL("app/globals.css", root).pathname}" />
-      <link rel="stylesheet" href="file://${new URL("components/phase43/phase43.css", root).pathname}" />
+      <link rel="stylesheet" href="${new URL("app/globals.css", root).href}" />
+      <link rel="stylesheet" href="${new URL("components/phase43/phase43.css", root).href}" />
       <style>
         :root {
           --surface: #faf8f5;
@@ -182,29 +185,33 @@ test("Phase 4.8: Headless Chrome responsive testing across iPhone SE, 13/14/15, 
     </html>
   `;
 
-  for (const vp of viewports) {
-    const tmpHtmlPath = `/tmp/phase48-responsive-test-${vp.width}.html`;
-    fs.writeFileSync(tmpHtmlPath, htmlContent);
+  const workDir = fs.mkdtempSync(join(tmpdir(), "lastrico-phase48-"));
+  try {
+    for (const vp of viewports) {
+      const tmpHtmlPath = join(workDir, `phase48-responsive-test-${vp.width}.html`);
+      const profileDir = join(workDir, `profile-${vp.width}`);
+      fs.writeFileSync(tmpHtmlPath, htmlContent);
 
-    const evaluatedDom = execFileSync(CHROME_PATH, [
-      "--headless=new",
-      "--disable-gpu",
-      "--no-sandbox",
-      `--user-data-dir=/tmp/chrome-phase48-${vp.width}`,
-      `--window-size=${vp.width},${vp.height}`,
-      "--dump-dom",
-      `file://${tmpHtmlPath}`,
-    ], { encoding: "utf8" });
+      const evaluatedDom = execFileSync(CHROME_PATH, [
+        "--headless=new",
+        "--disable-gpu",
+        "--no-sandbox",
+        `--user-data-dir=${profileDir}`,
+        `--window-size=${vp.width},${vp.height}`,
+        "--dump-dom",
+        pathToFileURL(tmpHtmlPath).href,
+      ], { encoding: "utf8" });
 
-    const match = evaluatedDom.match(/data-test-results="([^"]+)"/);
-    assert.ok(match, `Chrome must produce evaluation results for ${vp.name}`);
-    const results = JSON.parse(match[1].replace(/&quot;/g, '"'));
+      const match = evaluatedDom.match(/data-test-results="([^"]+)"/);
+      assert.ok(match, `Chrome must produce evaluation results for ${vp.name}`);
+      const results = JSON.parse(match[1].replace(/&quot;/g, '"'));
 
-    assert.equal(results.appBarHiddenInJourney, true, `App bar must auto-hide during journey-active on ${vp.name}`);
-    assert.ok(results.instructionHeight >= 44, `Navigation instruction height (${results.instructionHeight}px) must be >= 44px on ${vp.name}`);
-    assert.ok(results.stopBtnHeight >= 44, `Stop navigation button height (${results.stopBtnHeight}px) must be >= 44px on ${vp.name}`);
-    assert.equal(results.hasHorizontalOverflow, false, `Viewport ${vp.name} (${vp.width}x${vp.height}) must have zero horizontal overflow`);
-
-    fs.unlinkSync(tmpHtmlPath);
+      assert.equal(results.appBarHiddenInJourney, true, `App bar must auto-hide during journey-active on ${vp.name}`);
+      assert.ok(results.instructionHeight >= 44, `Navigation instruction height (${results.instructionHeight}px) must be >= 44px on ${vp.name}`);
+      assert.ok(results.stopBtnHeight >= 44, `Stop navigation button height (${results.stopBtnHeight}px) must be >= 44px on ${vp.name}`);
+      assert.equal(results.hasHorizontalOverflow, false, `Viewport ${vp.name} (${vp.width}x${vp.height}) must have zero horizontal overflow`);
+    }
+  } finally {
+    fs.rmSync(workDir, { recursive: true, force: true });
   }
 });

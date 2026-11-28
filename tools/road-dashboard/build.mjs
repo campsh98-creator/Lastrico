@@ -10,7 +10,7 @@
 
 import { JIT_WORKAROUND } from "./lib/jit-guard.mjs"; // must stay the first import
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { CATEGORIES, CATEGORY_INFO, CONFIRMED_NOTICE, DISPLAY_ORDER, EVIDENCE_LEVELS, MATERIAL_TO_CATEGORY, ROUTING_CLASS_WEIGHT, decodeTuple, emptyBreakdown, segmentKey } from "./lib/classify.mjs";
@@ -176,7 +176,10 @@ function writeJson(path, obj) {
 export function build(options = {}) {
   const opts = { out: DEFAULT_OUT, predictions: true, topN: 25, ...options };
   const outDir = resolve(opts.out);
-  if (!outDir.startsWith(`${TOOL_DIR}/`)) throw new Error(`Refusing to write outside ${TOOL_DIR}: ${outDir}`);
+  const relOut = relative(TOOL_DIR, outDir);
+  if (!relOut || relOut.startsWith("..") || isAbsolute(relOut)) {
+    throw new Error(`Refusing to write outside ${TOOL_DIR}: ${outDir}`);
+  }
 
   const t0 = performance.now();
   const timings = {};

@@ -1640,15 +1640,15 @@ scenario("G1", "A reroute with no anti-pavé alternative keeps the objective for
     return appState(session);
   };
   const first = await leave(data.safe.coordinates, 40);
-  assert.equal(first.hudRoute, "Più rapido", "no alternative: the fastest route is shown");
-  assert.match(first.navState ?? "", /nessuna alternativa con meno pavé/);
+  assert.equal(first.hudRoute, "Anti-pavé", "no alternative: anti-pavé objective is retained");
+  assert.match(first.navState ?? "", /Anti-pavé mantenuto.*nessuna alternativa/);
   assert.equal(backend.routeCalls.at(-1).avoid, "strong");
   // The cooldown after a reroute is 15 s; drive along the new route meanwhile.
   await drive(session, data.fast.coordinates, { from: 60, to: 180, step: 10, intervalMs: 900 });
   await sleep(4_000);
   const second = await leave(data.fast.coordinates, 180);
   assert.equal(second.hudRoute, "Anti-pavé", "the second reroute shows the anti-pavé alternative");
-  assert.match(second.navState ?? "", /anti-pavé mantenuto/);
+  assert.match(second.navState ?? "", /Anti-pavé mantenuto/i);
   await session.screenshot(new URL("nav-reroute-objective-kept-light-390x844.png", AFTER).pathname);
   note(`reroute 1: ${first.hudRoute} · "${first.navState}"; reroute 2: ${second.hudRoute} · "${second.navState}"`);
 });

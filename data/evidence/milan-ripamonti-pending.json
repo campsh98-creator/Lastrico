@@ -1,0 +1,176 @@
+[
+  {
+    "id": "ripamonti-report-20261127-osm-286801535-edge-0",
+    "segmentHash": null,
+    "coordinates": [
+      [
+        9.19755,
+        45.4476867
+      ],
+      [
+        9.1976952,
+        45.4471505
+      ]
+    ],
+    "material": "cobblestone",
+    "status": "pending",
+    "source": "user-report:2026-11-27; candidate location inferred from GPS reroute corridor; osm:way:286801535; exact reported stone location unverified",
+    "confidence": 0.25,
+    "observedAt": null,
+    "ingestedAt": "2026-11-28T13:28:25.040Z",
+    "gpsEvidence": {
+      "kind": "corridor-proximity",
+      "traceId": "b01c4a84-c2b9-411f-af89-5036d551e059",
+      "routeIndex": 1,
+      "osmWayId": 286801535,
+      "osmSurface": "asphalt",
+      "localization": "tentative; planned reroute geometry is not proof of the observed surface or exact observation location",
+      "surfaceVerified": false
+    }
+  },
+  {
+    "id": "ripamonti-report-20261127-osm-289838478-edge-0",
+    "segmentHash": null,
+    "coordinates": [
+      [
+        9.1976952,
+        45.4471505
+      ],
+      [
+        9.1978218,
+        45.4467105
+      ]
+    ],
+    "material": "cobblestone",
+    "status": "pending",
+    "source": "user-report:2026-11-27; candidate location inferred from GPS reroute corridor; osm:way:289838478; exact reported stone location unverified",
+    "confidence": 0.25,
+    "observedAt": null,
+    "ingestedAt": "2026-11-28T13:28:25.040Z",
+    "gpsEvidence": {
+      "kind": "corridor-proximity",
+      "traceId": "b01c4a84-c2b9-411f-af89-5036d551e059",
+      "routeIndex": 1,
+      "osmWayId": 289838478,
+      "osmSurface": "asphalt",
+      "localization": "tentative; planned reroute geometry is not proof of the observed surface or exact observation location",
+      "surfaceVerified": false
+    }
+  },
+  {
+    "id": "ripamonti-report-20261127-osm-289838478-edge-1",
+    "segmentHash": null,
+    "coordinates": [
+      [
+        9.1978218,
+        45.4467105
+      ],
+      [
+        9.1978373,
+        45.4466611
+      ]
+    ],
+    "material": "cobblestone",
+    "status": "pending",
+    "source": "user-report:2026-11-27; candidate location inferred from GPS reroute corridor; osm:way:289838478; exact reported stone location unverified",
+    "confidence": 0.25,
+    "observedAt": null,
+    "ingestedAt": "2026-11-28T13:28:25.040Z",
+    "gpsEvidence": {
+      "kind": "corridor-proximity",
+      "traceId": "b01c4a84-c2b9-411f-af89-5036d551e059",
+      "routeIndex": 1,
+      "osmWayId": 289838478,
+      "osmSurface": "asphalt",
+      "localization": "tentative; planned reroute geometry is not proof of the observed surface or exact observation location",
+      "surfaceVerified": false
+    }
+  },
+  {
+    "id": "ripamonti-report-20261127-osm-289838478-edge-2",
+    "segmentHash": null,
+    "coordinates": [
+      [
+        9.1978373,
+        45.4466611
+      ],
+      [
+        9.1978583,
+        45.4465834
+      ]
+    ],
+    "material": "cobblestone",
+    "status": "pending",
+    "source": "user-report:2026-11-27; candidate location inferred from GPS reroute corridor; osm:way:289838478; exact reported stone location unverified",
+    "confidence": 0.25,
+    "observedAt": null,
+    "ingestedAt": "2026-11-28T13:28:25.040Z",
+    "gpsEvidence": {
+      "kind": "corridor-proximity",
+      "traceId": "b01c4a84-c2b9-411f-af89-5036d551e059",
+      "routeIndex": 1,
+      "osmWayId": 289838478,
+      "osmSurface": "asphalt",
+      "localization": "tentative; planned reroute geometry is not proof of the observed surface or exact observation location",
+      "surfaceVerified": false
+    }
+  },
+  {
+    "id": "ripamonti-report-20261127-osm-46661922-edge-0",
+    "segmentHash": null,
+    "coordinates": [
+      [
+        9.1978583,
+        45.4465834
+      ],
+      [
+        9.1979018,
+        45.4464801
+      ]
+    ],
+    "material": "cobblestone",
+    "status": "pending",
+    "source": "user-report:2026-11-27; candidate location inferred from GPS reroute corridor; osm:way:46661922; exact reported stone location unverified",
+    "confidence": 0.25,
+    "observedAt": null,
+    "ingestedAt": "2026-11-28T13:28:25.040Z",
+    "gpsEvidence": {
+      "kind": "corridor-proximity",
+      "traceId": "b01c4a84-c2b9-411f-af89-5036d551e059",
+      "routeIndex": 1,
+      "osmWayId": 46661922,
+      "osmSurface": "asphalt",
+      "localization": "tentative; planned reroute geometry is not proof of the observed surface or exact observation location",
+      "surfaceVerified": false
+    }
+  },
+  {
+    "id": "ripamonti-report-20261127-osm-286801530-edge-0",
+    "segmentHash": null,
+    "coordinates": [
+      [
+        9.1979018,
+        45.4464801
+      ],
+      [
+        9.1979454,
+        45.4463767
+      ]
+    ],
+    "material": "cobblestone",
+    "status": "pending",
+    "source": "user-report:2026-11-27; candidate location inferred from GPS reroute corridor; osm:way:286801530; exact reported stone location unverified",
+    "confidence": 0.25,
+    "observedAt": null,
+    "ingestedAt": "2026-11-28T13:28:25.040Z",
+    "gpsEvidence": {
+      "kind": "corridor-proximity",
+      "traceId": "b01c4a84-c2b9-411f-af89-5036d551e059",
+      "routeIndex": 1,
+      "osmWayId": 286801530,
+      "osmSurface": "asphalt",
+      "localization": "tentative; planned reroute geometry is not proof of the observed surface or exact observation location",
+      "surfaceVerified": false
+    }
+  }
+]

@@ -2523,8 +2523,8 @@ export default function Home() {
         || !isNavigableRouteGeometry(data.safe.coordinates)
       ) throw new PlannerMessage("Il percorso ricevuto non è navigabile. Riprova.");
       const nextRoute = isReroute
-        ? rerouteDisplayKind(options.preserveRoute ?? "safe", data.hasDistinctAlternative)
-        : selectRouteKind(options.preserveRoute, data.hasDistinctAlternative);
+        ? rerouteDisplayKind(journeyObjectiveRef.current, data.hasDistinctAlternative)
+        : selectRouteKind(options.preserveRoute);
       applyRouteData(data, nextRoute, requestedMode);
       const nextSelectedRoute = nextRoute === "safe" ? data.safe : data.fast;
       navigationFixStateRef.current = withReplacementRoute(navigationFixStateRef.current, 0);
@@ -2569,8 +2569,8 @@ export default function Home() {
       }
       routeSucceeded = true;
       if (isReroute) {
-        const objective = options.preserveRoute ?? "safe";
-        const notice = rerouteOutcomeNotice(objective, data.hasDistinctAlternative, data.antiPave?.status);
+        const objective = journeyObjectiveRef.current;
+        const notice = rerouteOutcomeNotice(objective, data.hasDistinctAlternative, data.antiPave?.status, nextSelectedRoute);
         setStatus(notice);
         showRerouteNotice(notice);
         traceRecorderRef.current?.recordEvent("reroute-success", `${objective}:${data.hasDistinctAlternative ? "alternative" : "no-alternative"}`);
@@ -2640,9 +2640,9 @@ export default function Home() {
     }
   }
 
-  /** The person's selection wins over any default; a missing alternative falls back honestly. */
-  function selectRouteKind(preserved: "safe" | "fast" | undefined, hasAlternative: boolean): "safe" | "fast" {
-    if (preserved === "fast" || !hasAlternative) return "fast";
+  /** The person's objective survives even when both cards share the same geometry. */
+  function selectRouteKind(preserved: "safe" | "fast" | undefined): "safe" | "fast" {
+    if (preserved === "fast") return "fast";
     if (preserved === "safe") return "safe";
     return promptPreferredRouteRef.current === "fast" ? "fast" : "safe";
   }
@@ -4117,7 +4117,7 @@ export default function Home() {
 
             <div className="hud-badges">
               <span className="hud-badge" data-testid="navigation-mode">{navigationModeLabel}</span>
-              <span className="hud-badge subtle">{activeRoute === "safe" ? "Anti-pavé" : antiPaveOutcome?.status === "fastest-avoids-pave" ? "Più rapido e anti-pavé" : "Più rapido"}</span>
+              <span className="hud-badge subtle">{!hasDistinctAlternative && antiPaveOutcome?.status === "fastest-avoids-pave" ? "Più rapido e anti-pavé" : activeRoute === "safe" ? "Anti-pavé" : "Più rapido"}</span>
               {traceStatus === "recording" && <span className="hud-badge subtle" data-testid="gps-trace-indicator">REC</span>}
               {traceStatus === "suspended" && <span className="hud-badge warning" data-testid="gps-trace-indicator">REC sospesa</span>}
               {traceStatus === "full" && <span className="hud-badge warning" data-testid="gps-trace-indicator">REC piena</span>}

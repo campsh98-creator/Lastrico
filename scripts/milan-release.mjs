@@ -115,10 +115,11 @@ export function findRomeInBuild(distDirectory) {
   const walk = (directory) => {
     for (const entry of readdirSync(directory)) {
       const path = join(directory, entry);
+      const relPath = path.slice(distDirectory.length + 1).replace(/\\/g, "/");
       if (statSync(path).isDirectory()) walk(path);
-      else if (entry.endsWith(".bin")) evidence.push(`data module ${path.slice(distDirectory.length + 1)}`);
+      else if (entry.endsWith(".bin")) evidence.push(`data module ${relPath}`);
       else if (/\.(m?js|html)$/.test(entry) && ROME_BUILD_LITERAL.test(readFileSync(path, "utf8"))) {
-        evidence.push(`"rome" literal in ${path.slice(distDirectory.length + 1)}`);
+        evidence.push(`"rome" literal in ${relPath}`);
       }
     }
   };

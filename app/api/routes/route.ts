@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSpatialRoadStore } from "@/lib/spatial-road-store";
 import { silRailVertexIndices, silShadowDiagnostics } from "@/lib/sil-shadow";
 import { chooseRailAware, silRailExperimentEnabled } from "@/lib/sil-rail-experiment";
+import { overlayRoadEvidence } from "@/lib/road-evidence";
+import { roadEvidenceSource } from "@/lib/road-evidence-store";
 import { areaForCoordinate, coordinateInArea } from "@/lib/pilot-areas";
 import {
   isTransportMode,
@@ -643,7 +645,17 @@ export async function GET(request: NextRequest) {
     await spatialRoadStore.preloadTiles(loadedTileKeys);
     await trafficLoading;
     for (const route of baseRoutes) applyTraffic(route);
-    const scoped = spatialRoadStore.getScopedIntelligence(corridorCoords, 50);
+    const baseScoped = spatialRoadStore.getScopedIntelligence(corridorCoords, 50);
+    // Read a consistent bounded snapshot for every candidate, including detours outside base corridors.
+    const persistentEvidence = await roadEvidenceSource.load();
+    const evidenceIndex = overlayRoadEvidence(baseScoped.surfaceIndex, persistentEvidence.evidence);
+    // Keep tile coverage lazy; every scoring and candidate-generation lookup uses the same overlay.
+    const scoped = {
+      surfaceIndex: evidenceIndex,
+      get paveDetails() { return baseScoped.paveDetails; },
+      get paveIndex() { return baseScoped.paveIndex; },
+      addTileKey: (key: string) => baseScoped.addTileKey?.(key),
+    };
 
     const ensureRouteCovered = async (routeCoordinates: Coordinate[]) => {
       const missing = spatialRoadStore.getMissingTileKeys(loadedTileKeys, routeCoordinates, 50);
@@ -1216,6 +1228,11 @@ export async function GET(request: NextRequest) {
       surfaceDataAvailable: (
         fast.surfaceScore.matchedFeatures + safe.surfaceScore.matchedFeatures
       ) > 0,
+      roadIntelligence: {
+        persistenceStatus: persistentEvidence.status,
+        verifiedObservationsLoaded: persistentEvidence.evidence.length,
+        gpsOnlyClassifiesSurface: false,
+      },
       mode,
       transportMode: mode,
       routingProfile,
@@ -1325,6 +1342,11 @@ export async function GET(request: NextRequest) {
               )} way OSM abbinate al percorso (archivio OSM locale)`
             : `${routeCountLabel} ${checkedLabel}: nessuna deviazione migliora il compromesso tra tempo, pavé noto e tratti sconosciuti (archivio OSM locale)`
       ) + bicycleCoverageNotice + terminalAccessNotice + terminalWalkNotice + ztlNotice(safe.surfaceScore, departure)
+        + (persistentEvidence.status === "available"
+          ? ". Segnalazioni verificate e osservazioni persistenti incluse dove corrispondono alla geometria OSM"
+          : persistentEvidence.status === "partial"
+            ? ". Archivio osservazioni parzialmente disponibile: incluse le segnalazioni verificate, altre osservazioni non disponibili"
+            : ". Archivio osservazioni non disponibile: utilizzo i dati OSM locali")
         + ". I tratti senza classificazione restano sconosciuti: zero pavé noto non significa fondo liscio"
         + (area.id === "rome"
           ? mode === "bicycle"
