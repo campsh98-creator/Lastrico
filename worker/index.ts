@@ -4,6 +4,7 @@ import handler from "vinext/server/app-router-entry";
 import { journeyRandom, tagRouteEngineResponse, viaRouteEngine } from "./route-engine";
 import { SqlLedgerStorage, TRAFFIC_HUB_HOST, TrafficHub } from "./traffic-hub";
 import { registerTrafficNamespace } from "../lib/traffic/client";
+import { registerEvidenceDb } from "../lib/road-evidence-store";
 
 interface Env {
   ASSETS: Fetcher;
@@ -51,6 +52,7 @@ export class RouteEngine {
 
   async fetch(request: Request): Promise<Response> {
     registerTrafficNamespace(this.env.ROUTE_ENGINE);
+    registerEvidenceDb(this.env.DB as never);
     // The "traffic-ledger" instance is the only one that talks to the traffic provider (see traffic-hub.ts).
     if (new URL(request.url).hostname === TRAFFIC_HUB_HOST) {
       this.hub ??= new TrafficHub({
@@ -72,6 +74,7 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     registerTrafficNamespace(env.ROUTE_ENGINE);
+    registerEvidenceDb(env.DB as never);
 
     // Phase 4.33: route planning and reroutes are computed in a Durable Object, never here when the
     // binding exists; a failure is an explicit 503 (see route-engine.ts).

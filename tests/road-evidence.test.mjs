@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { normalizeOsmFeature } from "../scripts/osm/normalize.mjs";
 import { createRoadIntelligenceIndex, scoreRoadIntelligence } from "../lib/road-intelligence-scoring.ts";
 import { applyRoadEvidence, overlayRoadEvidence, validateRoadEvidence } from "../lib/road-evidence.ts";
-import { evidenceFromRow } from "../lib/road-evidence-store.ts";
+import { evidenceFromRow, loadPersistentRoadEvidence, registerEvidenceDb } from "../lib/road-evidence-store.ts";
 
 const coordinates = [[9.183,45.463], [9.183,45.464]];
 const makeRoad = (surface) => normalizeOsmFeature({ id: 456, tags: { highway: "residential", surface, oneway: "yes" }, geometry: coordinates.map(([lon,lat]) => ({lon,lat})) }, {ingestedAt:"2026-11-28T00:00:00Z"}).segments[0];
@@ -80,4 +80,57 @@ test("CLI persists attributed surfaces and GPS across separate processes and reu
     assert.ok(scoreRoadIntelligence(coordinates,overlayRoadEvidence(createRoadIntelligenceIndex([makeRoad("asphalt")]),saved),12,"car").paveMeters>90);
     db.close();
   } finally { rmSync(dir,{recursive:true,force:true}); }
+});
+
+test("registerEvidenceDb loads verified observations from D1 tables and reports available/partial/unavailable accurately", async () => {
+  const makeDb = ({ reportsError = false, evidenceError = false } = {}) => ({
+    prepare(sql) {
+      return {
+        bind() { return this; },
+        async run() { return { success: true }; },
+        async all() {
+          if (sql.includes("FROM road_reports")) {
+            if (reportsError) throw new Error("no such table: road_reports");
+            return {
+              results: [{
+                id: 7, start_lng: 9.183, start_lat: 45.463, end_lng: 9.183, end_lat: 45.464,
+                kind: "rough_cobblestone", status: "verified", created_at: "2026-11-28T10:00:00Z",
+              }],
+            };
+          }
+          if (evidenceError) throw new Error("no such table: road_evidence");
+          return {
+            results: [{
+              id: "ev-1", segment_hash: null, start_lng: 9.184, start_lat: 45.463, end_lng: 9.184, end_lat: 45.464,
+              material: "sett", status: "verified", source: "survey:d1", confidence: 0.9,
+              observed_at: null, ingested_at: "2026-11-28T10:00:00Z", gps_evidence: null,
+            }],
+          };
+        },
+      };
+    },
+  });
+  try {
+    registerEvidenceDb(makeDb());
+    const both = await loadPersistentRoadEvidence();
+    assert.equal(both.status, "available");
+    assert.equal(both.evidence.length, 2);
+
+    registerEvidenceDb(makeDb({ reportsError: true }));
+    const onlyEvidence = await loadPersistentRoadEvidence();
+    assert.equal(onlyEvidence.status, "partial");
+    assert.equal(onlyEvidence.evidence.length, 1);
+
+    registerEvidenceDb(makeDb({ evidenceError: true }));
+    const onlyReports = await loadPersistentRoadEvidence();
+    assert.equal(onlyReports.status, "partial");
+    assert.equal(onlyReports.evidence.length, 1);
+
+    registerEvidenceDb(makeDb({ reportsError: true, evidenceError: true }));
+    const neither = await loadPersistentRoadEvidence();
+    assert.equal(neither.status, "unavailable");
+    assert.equal(neither.evidence.length, 0);
+  } finally {
+    registerEvidenceDb(undefined);
+  }
 });

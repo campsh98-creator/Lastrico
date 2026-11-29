@@ -170,3 +170,59 @@ test("course evidence never reroutes from a single fix and respects the cooldown
     else assert.equal(reasons.length, 0, "a calculation 5 s ago blocks every reroute");
   }
 });
+
+test("isolated inaccurate GPS readings and single off-route spikes never trigger false rerouting", () => {
+  const coordinates = line(1200);
+  const model = buildRouteProgressModel(coordinates, [], distanceMeters);
+  const route = { model, minutes: 4, distanceKm: 1.2 };
+  const bounds = { west: 9, east: 9.4, south: 45.3, north: 45.6 };
+  const startMs = 1_700_000_000_000;
+  let state = createNavigationFixState();
+
+  const stepFix = (tOffsetSec, coord, accuracy, heading = 90, speed = 8) => {
+    const timestamp = startMs + tOffsetSec * 1_000;
+    const decision = processGpsFix(
+      state,
+      { coordinate: coord, accuracy, timestamp, heading, speed },
+      { now: timestamp, mode: "car", bounds, route, lastCalculationAt: startMs - 60_000, calculationInProgress: false },
+    );
+    state = decision.state;
+    return decision;
+  };
+
+  // Establish confident lock along the route (5 accurate fixes).
+  for (let i = 0; i < 5; i++) {
+    const d = stepFix(i * 2, [9.18 + (i * 16) / 78_000, 45.47], 8);
+    assert.equal(d.outcome, "accepted");
+    assert.equal(d.shouldRecalculate, false);
+  }
+  assert.equal(state.acquisition.confident, true);
+
+  // Coarse accepted fixes (35-115 m, > ACCURATE_FIX_METERS and <= 120 m): accepted as approximate, never reroute.
+  for (const [idx, acc] of [[5, 45], [6, 85], [7, 115]]) {
+    const d = stepFix(idx * 2, [9.18 + (idx * 16) / 78_000, 45.47 + 90 / 110_540], acc, 10, 8);
+    assert.equal(d.outcome, "accepted");
+    assert.equal(d.quality, "approximate");
+    assert.equal(d.shouldRecalculate, false, `coarse reading (${acc} m) must not trigger reroute`);
+  }
+
+  // Very inaccurate fixes (> 120 m, matching Nov 27 canyon spikes): rejected cleanly without reroute.
+  for (const [idx, acc] of [[8, 152], [9, 164]]) {
+    const d = stepFix(idx * 2, [9.18 + (idx * 16) / 78_000, 45.47 + 90 / 110_540], acc, 10, 8);
+    assert.equal(d.outcome, "rejected");
+    assert.equal(d.reason, "invalid");
+  }
+
+  // Single accurate off-route spike 75 m north, immediately followed by on-route fixes: never reroute.
+  const spike = stepFix(20, [9.18 + 160 / 78_000, 45.47 + 75 / 110_540], 9, 90, 8);
+  assert.equal(spike.shouldRecalculate, false, "single off-route spike must not reroute");
+  const recovered = stepFix(22, [9.18 + 176 / 78_000, 45.47], 8, 90, 8);
+  assert.equal(recovered.shouldRecalculate, false);
+  assert.equal(recovered.state.offRouteReadings, 0);
+
+  // Genuine sustained deviation (two accurate fixes > 60 m off-route): triggers reroute.
+  const dev1 = stepFix(24, [9.18 + 192 / 78_000, 45.47 + 75 / 110_540], 8, 0, 8);
+  assert.equal(dev1.shouldRecalculate, false);
+  const dev2 = stepFix(26, [9.18 + 192 / 78_000, 45.47 + 90 / 110_540], 8, 0, 8);
+  assert.equal(dev2.shouldRecalculate, true, "genuine deviation still triggers reroute");
+});

@@ -22,6 +22,7 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
+    "db:local:init": "node scripts/db-local-init.mjs",
     "deploy:pilot": "node scripts/deploy-pilot.mjs",
     "test:e2e": "node tests/e2e/acceptance.mjs",
     "dashboard:build": "node tools/road-dashboard/build.mjs",

@@ -46,23 +46,55 @@ export async function readRoadEvidence(db: EvidenceDatabase, bounds?: EvidenceBo
   return (rows.results ?? []).map(evidenceFromRow);
 }
 
+let registeredDb: EvidenceDatabase | undefined;
+
+/** Worker and Durable Object entries register `env.DB` once per request so scoring shares the binding. */
+export function registerEvidenceDb(db: EvidenceDatabase | undefined): void {
+  registeredDb = db;
+}
+
 export async function loadPersistentRoadEvidence(bounds?: EvidenceBounds): Promise<{ evidence: RoadEvidence[]; status: "available" | "partial" | "unavailable" }> {
   try {
-    const { env } = await import("cloudflare:workers");
-    const db = env.DB as unknown as EvidenceDatabase | undefined;
+    let db = registeredDb;
+    if (!db) {
+      try {
+        const { env } = await import("cloudflare:workers");
+        db = env.DB as unknown as EvidenceDatabase | undefined;
+      } catch {
+        db = undefined;
+      }
+    }
     if (!db) return { evidence: [], status: "unavailable" };
-    // Existing verified reports are reusable even before the new migration is installed.
-    const reportRows = await scopedStatement(db, "SELECT * FROM road_reports WHERE status = 'verified' AND kind IN ('pave','rough_cobblestone','recently_asphalted')", bounds).all();
-    if ((reportRows.results?.length ?? 0) > 1000) throw new Error("Report scope exceeds safe read bound");
-    const reports: RoadEvidence[] = (reportRows.results ?? []).map((r) => ({
-      id: `report:${r.id}`, segmentHash: null,
-      coordinates: [[Number(r.start_lng), Number(r.start_lat)], [Number(r.end_lng), Number(r.end_lat)]],
-      material: r.kind === "rough_cobblestone" ? "cobblestone" : r.kind === "pave" ? "sett" : "asphalt",
-      status: "verified", source: `community:report:${r.id}`, confidence: 0.8,
-      observedAt: null, ingestedAt: String(r.created_at),
-    }));
-    try { return { evidence: [...reports, ...await readRoadEvidence(db, bounds)], status: "available" }; }
-    catch { return { evidence: reports, status: "partial" }; }
+
+    let reportsOk = false;
+    let reports: RoadEvidence[] = [];
+    try {
+      const reportRows = await scopedStatement(db, "SELECT * FROM road_reports WHERE status = 'verified' AND kind IN ('pave','rough_cobblestone','recently_asphalted')", bounds).all();
+      if ((reportRows.results?.length ?? 0) > 1000) throw new Error("Report scope exceeds safe read bound");
+      reports = (reportRows.results ?? []).map((r) => ({
+        id: `report:${r.id}`, segmentHash: null,
+        coordinates: [[Number(r.start_lng), Number(r.start_lat)], [Number(r.end_lng), Number(r.end_lat)]],
+        material: r.kind === "rough_cobblestone" ? "cobblestone" : r.kind === "pave" ? "sett" : "asphalt",
+        status: "verified", source: `community:report:${r.id}`, confidence: 0.8,
+        observedAt: null, ingestedAt: String(r.created_at),
+      }));
+      reportsOk = true;
+    } catch {
+      reportsOk = false;
+    }
+
+    let evidenceOk = false;
+    let evidenceRows: RoadEvidence[] = [];
+    try {
+      evidenceRows = await readRoadEvidence(db, bounds);
+      evidenceOk = true;
+    } catch {
+      evidenceOk = false;
+    }
+
+    if (reportsOk && evidenceOk) return { evidence: [...reports, ...evidenceRows], status: "available" };
+    if (reportsOk || evidenceOk) return { evidence: [...reports, ...evidenceRows], status: "partial" };
+    return { evidence: [], status: "unavailable" };
   } catch { return { evidence: [], status: "unavailable" }; }
 }
 
