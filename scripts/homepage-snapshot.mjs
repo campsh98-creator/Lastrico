@@ -61,7 +61,10 @@ export async function snapshotHomepage(rootPath) {
   rmSync(snapshotPath, { force: true });
   const port = await freePort();
   const origin = `http://127.0.0.1:${port}`;
-  const worker = spawn("npx", ["wrangler", "dev", "--config", "dist/server/wrangler.json", "--local", "--ip", "127.0.0.1", "--port", String(port)], {
+  // Wrangler's own entry run by this Node, not `npx` (Windows cannot spawn it) and not its launcher, so that stopping
+  // this one process stops the server on every platform.
+  const wranglerCli = join(rootPath, "node_modules", "wrangler", "wrangler-dist", "cli.js");
+  const worker = spawn(process.execPath, [wranglerCli, "dev", "--config", "dist/server/wrangler.json", "--local", "--ip", "127.0.0.1", "--port", String(port)], {
     cwd: rootPath,
     env: { ...process.env, WRANGLER_LOG_PATH: join(rootPath, ".wrangler", "logs"), WRANGLER_SEND_METRICS: "false" },
     stdio: ["ignore", "pipe", "pipe"],
