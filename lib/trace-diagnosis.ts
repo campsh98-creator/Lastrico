@@ -10,7 +10,7 @@
  * trace always gives the same report (tests/phase434-diagnostics.test.mjs).
  */
 import { ACCURATE_FIX_METERS, distanceMeters, NAVIGATION_POLICY, type NavigationTransportMode } from "./navigation-fix-processor.ts";
-import { replayGpsTrace, type GpsTrace, type TraceDecision, type TraceRoute } from "./gps-trace.ts";
+import { distinctTraceEvents, replayGpsTrace, type GpsTrace, type TraceDecision, type TraceRoute } from "./gps-trace.ts";
 import { PAVE_WARNING_POLICY } from "./pave-warnings.ts";
 import { buildRouteProgressModel, type ProgressInstruction } from "./route-progress.ts";
 
@@ -168,6 +168,7 @@ export function diagnoseGpsTrace(trace: GpsTrace): TraceDiagnosis {
   }
 
   // 2. App interruption: silences between fixes, with what the page reported meanwhile.
+  const rerouteEvents = distinctTraceEvents(trace.events);
   const eventsBetween = (from: number, to: number, type: string) => trace.events.filter((event) => event.type === type && event.atFix > from && event.atFix <= to).length;
   for (let index = 1; index < trace.fixes.length; index += 1) {
     const seconds = (trace.fixes[index][0] - trace.fixes[index - 1][0]) / 1000;
@@ -274,7 +275,7 @@ export function diagnoseGpsTrace(trace: GpsTrace): TraceDiagnosis {
   }
 
   // 5. Routing API: failures and slow answers.
-  for (const event of trace.events.filter((item) => item.type === "reroute-failure")) {
+  for (const event of rerouteEvents.filter((item) => item.type === "reroute-failure")) {
     add({
       category: "routing-api", certainty: "measured", fromFix: eventFix(event.atFix), toFix: eventFix(event.atFix),
       evidence: { result: event.detail ?? "unknown" },
@@ -283,9 +284,9 @@ export function diagnoseGpsTrace(trace: GpsTrace): TraceDiagnosis {
         : `Il ricalcolo è fallito (${event.detail ?? "errore"}): problema del servizio o della rete, non del percorso.`,
     });
   }
-  const starts = trace.events.filter((item) => item.type === "reroute-start");
+  const starts = rerouteEvents.filter((item) => item.type === "reroute-start");
   for (const start of starts) {
-    const answer = trace.events.find((item) => (item.type === "reroute-success" || item.type === "reroute-failure") && item.atFix >= start.atFix);
+    const answer = rerouteEvents.find((item) => (item.type === "reroute-success" || item.type === "reroute-failure") && item.atFix >= start.atFix);
     if (!answer || answer.type !== "reroute-success") continue;
     const begin = eventTime(start.atFix), end = eventTime(answer.atFix);
     if (begin === null || end === null) continue;

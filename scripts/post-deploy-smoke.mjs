@@ -46,6 +46,11 @@ function assertHonestRoute(data, mode, area) {
   if (data.hasDistinctAlternative) {
     const saved = data.fast.paveMeters - data.safe.paveMeters;
     if (!(saved > 0)) throw new Error(`Alternative offered without less known pavé (saved ${saved} m)`);
+  } else if (data.shorterRoute) {
+    // A reroute's shorter route: shorter than the fastest, with no more known pavé.
+    if (!(data.safe.distance < data.fast.distance) || data.safe.paveMeters > data.fast.paveMeters) {
+      throw new Error("Shorter route declared, yet it is not shorter or has more known pavé");
+    }
   } else if (data.safe.paveMeters !== data.fast.paveMeters || data.safe.distance !== data.fast.distance) {
     throw new Error("No alternative declared, yet the two routes differ");
   }

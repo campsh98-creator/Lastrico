@@ -1,6 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ROUTE_LAYER_ORDER, ROUTE_STYLE, routePaint } from "../lib/map-route-style.ts";
+import { readFile } from "node:fs/promises";
+import { drawsSafeRoute, ROUTE_LAYER_ORDER, ROUTE_STYLE, routePaint } from "../lib/map-route-style.ts";
+
+test("the followed anti-pavé route is drawn even without a distinct alternative", async () => {
+  // The active style goes to the followed card's line: an empty source left only the faint grey fastest line.
+  assert.equal(drawsSafeRoute("safe", false), true);
+  assert.equal(drawsSafeRoute("safe", true), true);
+  assert.equal(drawsSafeRoute("fast", true), true, "shown as the alternative");
+  assert.equal(drawsSafeRoute("fast", false), false);
+  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /drawsSafeRoute\(activeRoute, showsBothRoutes\) \? routeGeoJSON\(safeRoute\)/);
+  assert.match(page, /const showsBothRoutes = hasDistinctAlternative \|\| shorterRoute !== null;/);
+});
 
 test("the active route is green, opaque and wider than alternatives", () => {
   assert.equal(ROUTE_STYLE.active.color, "#00a878");

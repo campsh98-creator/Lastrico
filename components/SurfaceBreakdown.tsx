@@ -4,6 +4,8 @@ export type SurfaceMetrics = {
   probablePaveMeters?: number;
   smoothSurfaceMeters?: number;
   unknownSurfaceMeters?: number;
+  /** Part of the unknown metres where there is no surface data at all. */
+  outsideSurfaceDataMeters?: number;
   unpavedSurfaceMeters?: number;
   cyclewayMeters?: number;
   surfaceTotalMeters?: number;
@@ -81,6 +83,9 @@ export function SurfaceBreakdown({ route, isLiveResult, activeRoute, transportMo
           <span className="metric-tag"><i className="surface-indicator unknown" aria-hidden="true" />Non verificato</span>
           <strong>{distance(metrics.unknownMeters)}</strong>
           <span className="surface-pct">{percentage(metrics.unknownPercent)}</span>
+          {!demo && validMeters(route.outsideSurfaceDataMeters) && route.outsideSurfaceDataMeters > 0 && (
+            <span className="surface-pct" data-testid="metric-outside-data">di cui {distance(route.outsideSurfaceDataMeters)} fuori zona dati</span>
+          )}
         </div>
       </div>
       {metrics.unpavedMeters > 0 && (
@@ -100,7 +105,7 @@ export function SurfaceBreakdown({ route, isLiveResult, activeRoute, transportMo
       )}
       <div className="surface-disclaimer">
         {demo ? "Dati simulati per la demo: non sono rilievi OSM del percorso."
-          : "I tratti non verificati non hanno una classificazione OSM utilizzabile: l’assenza di pavé noto non garantisce fondo liscio o sicuro. Il materiale non certifica la regolarità del fondo."}
+          : "I tratti non verificati non hanno dati utilizzabili sul fondo (manca la classificazione, o sono fuori dalla zona caricata): l’assenza di pavé noto non garantisce fondo liscio o sicuro. Il materiale non certifica la regolarità del fondo."}
       </div>
     </div>
   );

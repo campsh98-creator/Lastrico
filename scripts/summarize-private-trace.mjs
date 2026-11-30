@@ -8,7 +8,7 @@
  * reroute is from it, rounded to 5 m, to tie a public replica to the journey without publishing where the journey was.
  */
 import { readFile } from "node:fs/promises";
-import { parseGpsTrace, replayGpsTrace } from "../lib/gps-trace.ts";
+import { distinctTraceEvents, parseGpsTrace, replayGpsTrace } from "../lib/gps-trace.ts";
 import { bearingBetween, distanceMeters } from "../lib/navigation-fix-processor.ts";
 
 const args = process.argv.slice(2);
@@ -76,8 +76,8 @@ console.log(JSON.stringify({
     atFix: route.atFix, minutes: Math.round(route.minutes * 10) / 10, distanceKm: route.distanceKm,
     kindShown: route.objective ?? null, pave: route.pave ?? null, generation: route.generation ?? null,
   })),
-  rerouteEvents: trace.events.filter((event) => event.type === "reroute-start").length,
-  offRouteEvents: trace.events.filter((event) => event.type === "off-route" || event.type === "deviation").length,
+  rerouteEvents: distinctTraceEvents(trace.events).filter((event) => event.type === "reroute-start").length,
+  offRouteEvents: distinctTraceEvents(trace.events).filter((event) => event.type === "off-route" || event.type === "deviation").length,
   replayDifferences: replay.differences.length,
   reroutes,
 }, null, 1));

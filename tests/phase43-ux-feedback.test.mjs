@@ -168,6 +168,27 @@ test("Phase 4.3: RouteComparisonPanel handles 'no distinct alternative' state cl
   assert.match(html, /Nessun percorso alternativo valido/);
 });
 
+test("Phase 4.42: a reroute's shorter route is the followed card and the fastest stays selectable", async () => {
+  const { RouteComparisonPanel } = await loadComponent("components/phase43/RouteComparisonPanel.tsx");
+
+  const html = renderToStaticMarkup(React.createElement(RouteComparisonPanel, {
+    fastRoute: { distance: 21, minutes: 14.8, paveMeters: 0, unknownSurfaceMeters: 19_183, surfaceTotalMeters: 21_000 },
+    safeRoute: { distance: 10.3, minutes: 18.2, paveMeters: 0, unknownSurfaceMeters: 4_151, surfaceTotalMeters: 10_300 },
+    hasDistinctAlternative: false,
+    shorterRoute: { savedMeters: 10_700, extraSeconds: 208 },
+    antiPave: { status: "generation-failed", standard: null, avoidedVsStandardMeters: null, search: { attempted: true, failed: true, generated: 0 } },
+    activeRoute: "safe",
+    transportMode: "car",
+  }));
+
+  assert.match(html, /Percorso più corto: 10,3 km invece di 21,0 km, con 3,4 min in più del più rapido\./);
+  assert.match(html, /aria-checked="true" class="p43-route-card p43-card-safe p43-selected"/);
+  assert.match(html, /Anti-pavé · percorso più corto · (<!-- -->)?Auto/);
+  assert.match(html, /aria-checked="false" class="p43-route-card p43-card-fast "/);
+  assert.match(html, /Più rapido(<!-- -->)? · (<!-- -->)?Auto/);
+  assert.doesNotMatch(html, /questo è il più rapido|Nessuna alternativa distinta/);
+});
+
 test("Phase 4.3: RouteComparisonPanel triggers uncertainty alert when unknown surface > 25%", async () => {
   const mod = await loadComponent("components/phase43/RouteComparisonPanel.tsx");
   const { RouteComparisonPanel } = mod;

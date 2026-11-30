@@ -39,7 +39,8 @@ test("no-pave describes available evidence and does not call unknown surface smo
 
 test("the page passes the chosen route's remaining surface limitations to its reroute notice", async () => {
   const page = await readFile(new URL("app/page.tsx", root), "utf8");
-  assert.ok(page.includes("rerouteOutcomeNotice(objective, data.hasDistinctAlternative, data.antiPave?.status, nextSelectedRoute)"));
+  // The shown route's surfaces, then the shorter-route note of Phase 4.42.
+  assert.ok(page.includes("rerouteOutcomeNotice(objective, data.hasDistinctAlternative, data.antiPave?.status, nextSelectedRoute, data.shorterRoute)"));
 });
 
 test("the page sends the journey objective, not the route shown, with every reroute", async () => {

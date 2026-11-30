@@ -14,6 +14,7 @@ export function RouteComparisonPanel({
   fastRoute,
   safeRoute,
   hasDistinctAlternative,
+  shorterRoute = null,
   activeRoute,
   onSelectRoute,
   transportMode,
@@ -27,12 +28,18 @@ export function RouteComparisonPanel({
   // Measured against the fastest legal route (`fast`); route selection itself happens on the server.
   const tradeoff = computeRouteTradeoff(fastRoute, safeRoute, hasDistinctAlternative);
   const offersAlternative = tradeoff.kind === "alternative";
-  const extraMinutes = tradeoff.kind === "alternative" ? Math.max(0, tradeoff.extraMinutes) : 0;
+  // A reroute's anti-pavé card can be a much shorter route instead of a pavé alternative: both are offered and said as such.
+  const offersShorter = !offersAlternative && Boolean(shorterRoute);
+  const offersBoth = offersAlternative || offersShorter;
+  const extraMinutes = offersShorter ? Math.max(0, safeRoute.minutes - fastRoute.minutes)
+    : tradeoff.kind === "alternative" ? Math.max(0, tradeoff.extraMinutes) : 0;
   // Phase 4.31: a single route says why it is single (or that it is itself the anti-pavé result).
-  const selectionRationale = (!offersAlternative && describeSingleRouteOutcome(antiPave, extraTimeBudgetMinutes ?? null))
-    || describeRouteTradeoff(tradeoff, activeRoute);
-  const fastIsAntiPave = !offersAlternative && antiPave?.status === "fastest-avoids-pave";
-  const fastCardSelected = !offersAlternative || activeRoute === "fast";
+  const selectionRationale = offersShorter
+    ? `Percorso più corto: ${formatKilometers(safeRoute.distance)} invece di ${formatKilometers(fastRoute.distance)}, con ${formatMinutes(extraMinutes)} min in più del più rapido.`
+    : (!offersAlternative && describeSingleRouteOutcome(antiPave, extraTimeBudgetMinutes ?? null))
+      || describeRouteTradeoff(tradeoff, activeRoute);
+  const fastIsAntiPave = !offersBoth && antiPave?.status === "fastest-avoids-pave";
+  const fastCardSelected = !offersBoth || activeRoute === "fast";
 
   const fastTotalMeters = fastRoute.surfaceTotalMeters ?? (fastRoute.distance * 1000);
   const safeTotalMeters = safeRoute.surfaceTotalMeters ?? (safeRoute.distance * 1000);
@@ -85,7 +92,7 @@ export function RouteComparisonPanel({
         aria-label={`Scegli il percorso ${modeLabel}`}
       >
         {/* Anti-pavé Route Option */}
-        {offersAlternative ? (
+        {offersBoth ? (
           <button
             type="button"
             role="radio"
@@ -97,10 +104,11 @@ export function RouteComparisonPanel({
             <div className="p43-card-head">
               <span className="p43-card-indicator p43-indicator-safe" />
               <div className="p43-card-names">
-                <strong>Anti-pavé · {modeLabel}</strong>
+                <strong>{offersShorter ? "Anti-pavé · percorso più corto" : "Anti-pavé"} · {modeLabel}</strong>
                 <small>
                   {formatKilometers(safeRoute.distance)}
                   {safeUnknownPercent >= 25 ? ` · ${safeUnknownPercent}% del fondo non verificato` : ""}
+                  {(safeRoute.outsideSurfaceDataMeters ?? 0) > 0 ? ` · ${formatMeters(safeRoute.outsideSurfaceDataMeters!)} fuori zona dati` : ""}
                 </small>
               </div>
               <div className="p43-card-time">
@@ -161,16 +169,17 @@ export function RouteComparisonPanel({
           role="radio"
           aria-checked={fastCardSelected}
           className={`p43-route-card p43-card-fast ${fastCardSelected ? "p43-selected" : ""}`}
-          onClick={() => onSelectRoute?.(offersAlternative ? "fast" : activeRoute)}
+          onClick={() => onSelectRoute?.(offersBoth ? "fast" : activeRoute)}
           data-testid="p43-card-fast"
         >
           <div className="p43-card-head">
             <span className="p43-card-indicator p43-indicator-fast" />
             <div className="p43-card-names">
-              <strong>{fastIsAntiPave ? "Più rapido e anti-pavé" : !offersAlternative && activeRoute === "safe" ? "Anti-pavé mantenuto" : "Più rapido"} · {modeLabel}</strong>
+              <strong>{fastIsAntiPave ? "Più rapido e anti-pavé" : !offersBoth && activeRoute === "safe" ? "Anti-pavé mantenuto" : "Più rapido"} · {modeLabel}</strong>
               <small>
                 {formatKilometers(fastRoute.distance)}
                 {fastUnknownPercent >= 25 ? ` · ${fastUnknownPercent}% del fondo non verificato` : ""}
+                {(fastRoute.outsideSurfaceDataMeters ?? 0) > 0 ? ` · ${formatMeters(fastRoute.outsideSurfaceDataMeters!)} fuori zona dati` : ""}
               </small>
             </div>
             <div className="p43-card-time">

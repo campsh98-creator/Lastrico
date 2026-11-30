@@ -26,6 +26,11 @@ export const ROUTE_STYLE = {
   },
 } as const;
 
+/** The anti-pavé line is drawn when it is a distinct alternative or the one being followed. */
+export function drawsSafeRoute(activeRoute: "safe" | "fast", hasDistinctAlternative: boolean) {
+  return hasDistinctAlternative || activeRoute === "safe";
+}
+
 export function routePaint(role: RouteVisualRole) {
   const style = ROUTE_STYLE[role];
   return {

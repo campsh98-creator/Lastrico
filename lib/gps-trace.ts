@@ -178,6 +178,27 @@ export type TraceRecorderStatus = "idle" | "recording" | "suspended" | "full";
 
 export const READINGS_CLEARED_EVENT = "readings-cleared";
 
+const REROUTE_EVENT_TYPES: ReadonlySet<string> = new Set(["reroute-start", "reroute-success", "reroute-failure"]);
+/** About a minute of fixes: an answer that never arrived does not hide later off-route episodes. */
+const PENDING_REROUTE_FIXES = 60;
+
+/**
+ * Traces recorded before November 2026 hold every reroute event twice (once without a detail) and a
+ * second "off-route" while the answer was pending. Whatever counts events reads them through this.
+ */
+export function distinctTraceEvents(events: readonly TraceEvent[]): TraceEvent[] {
+  const key = (event: TraceEvent) => `${event.atFix}:${event.type}`;
+  const detailed = new Set(events.filter((event) => event.detail).map(key));
+  let pendingSince: number | null = null;
+  return events.filter((event) => {
+    if (!event.detail && REROUTE_EVENT_TYPES.has(event.type) && detailed.has(key(event))) return false;
+    if (event.type === "reroute-start") pendingSince = event.atFix;
+    else if (REROUTE_EVENT_TYPES.has(event.type)) pendingSince = null;
+    else if (event.type === "off-route" && pendingSince !== null) return event.atFix - pendingSince > PENDING_REROUTE_FIXES;
+    return true;
+  });
+}
+
 /**
  * Events a trace may contain. Details never hold free text typed by the person: field notes record
  * only their kind.
@@ -350,7 +371,7 @@ export const TRACE_GENERATION_STATUSES: readonly string[] = [
 export const TRACE_GENERATION_VERDICTS: readonly string[] = [
   "selected", "fastest", "illegal", "equivalent-to-fastest", "over-avoidance-time-limit", "over-extra-minutes",
   "dominated", "adds-confirmed-pave", "more-known-pave", "risk-reduction-too-small", "unknown-surface-burden",
-  "time-cost-exceeds-saving", "a-better-alternative-was-chosen", "none", "other",
+  "time-cost-exceeds-saving", "a-better-alternative-was-chosen", "shorter-than-fastest", "none", "other",
 ];
 /** Candidate sources the routes API names (app/api/routes/route.ts); extend here if it gains a new one. */
 export const TRACE_GENERATION_SOURCE_PATTERN = /^(?:base-[1-9]\d?|detour-[1-9]\d?|surface-aware-valhalla(?:-[1-9]\d?)?|other)$/;
@@ -435,7 +456,7 @@ export function summarizeRouteGeneration(
     return candidate ? [{ candidate, order }] : [];
   });
   const priority = ({ candidate }: { candidate: TraceGenerationCandidate }) =>
-    candidate.verdict === "selected" || candidate.verdict === "fastest" ? 0
+    ["selected", "fastest", "shorter-than-fastest"].includes(candidate.verdict) ? 0
       : candidate.source.startsWith("surface-aware-valhalla") ? 1 : candidate.legal ? 2 : 3;
   const kept = [...summarized]
     .sort((a, b) => priority(a) - priority(b) || a.order - b.order)

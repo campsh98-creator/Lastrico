@@ -188,4 +188,54 @@ export function selectOptimizedRoute<T extends OptimizationCandidate>(
 
 export type SelectionVerdict = "selected" | "fastest" | "illegal" | "equivalent-to-fastest" | "over-avoidance-time-limit"
   | "over-extra-minutes" | "dominated" | "adds-confirmed-pave" | "more-known-pave" | "risk-reduction-too-small"
-  | "unknown-surface-burden" | "time-cost-exceeds-saving" | "a-better-alternative-was-chosen";
+  | "unknown-surface-burden" | "time-cost-exceeds-saving" | "a-better-alternative-was-chosen" | "shorter-than-fastest";
+
+/**
+ * Phase 4.42 (field trace of 29 November): after a missed motorway exit the fastest reroute was a 21 km loop to a
+ * destination 6 km away, while a 10 km route took three and a half minutes more. The selection above compares time and
+ * surface only. These thresholds are judgement values from that one case, not calibrated ones.
+ */
+export const SHORTER_ROUTE_POLICY = {
+  minimumSavedMeters: 3_000,
+  minimumSavedShare: 0.35,
+  maximumExtraSeconds: 240,
+  maximumExtraShare: 0.3,
+  minimumSavedMetersPerExtraMinute: 2_000,
+} as const;
+
+/** Never worse on any surface measure the selection knows, nor in U-turns. Unknown is not smooth. */
+function noWorseThan(candidate: OptimizationCandidate, reference: OptimizationCandidate) {
+  const pave = (item: OptimizationCandidate) => item.paveMeters ?? item.surfaceScore.paveMeters ?? item.riskMeters;
+  return candidate.riskMeters <= reference.riskMeters
+    && pave(candidate) <= pave(reference)
+    && (candidate.surfaceScore.confirmedMeters ?? 0) <= (reference.surfaceScore.confirmedMeters ?? 0)
+    && candidate.surfaceScore.unknownMeters <= reference.surfaceScore.unknownMeters
+    && uTurnCount(candidate.route) <= uTurnCount(reference.route);
+}
+
+/**
+ * A much shorter legal route that costs little more time than `fastest` and is no worse than it, within the person's
+ * time limits; undefined when there is none. For reroutes that found no anti-pavé alternative.
+ */
+export function shorterRouteInstead<T extends OptimizationCandidate>(
+  candidates: T[], fastest: T, mode: TransportMode, avoidance: "balanced" | "strong" | "maximum",
+  maximumExtraMinutes: number | null, policy: OptimizationPolicy,
+  equivalent: (a: EngineRoute, b: EngineRoute) => boolean,
+): T | undefined {
+  const rule = SHORTER_ROUTE_POLICY;
+  const limit = policy.limits[avoidance];
+  const { distance, duration } = fastest.route;
+  return candidates.filter((candidate) => {
+    const savedMeters = distance - candidate.route.distance;
+    const extraSeconds = candidate.route.duration - duration;
+    return candidate !== fastest
+      && isLegalCandidate(candidate, mode)
+      && !equivalent(candidate.route, fastest.route)
+      && savedMeters >= Math.max(rule.minimumSavedMeters, distance * rule.minimumSavedShare)
+      && extraSeconds <= Math.min(rule.maximumExtraSeconds, duration * rule.maximumExtraShare)
+      && savedMeters * 60 >= extraSeconds * rule.minimumSavedMetersPerExtraMinute
+      && candidate.route.duration <= duration * limit.factor + limit.seconds
+      && routeFitsExtraMinutes(candidate.route.duration, duration, maximumExtraMinutes)
+      && noWorseThan(candidate, fastest);
+  }).sort(compare)[0];
+}

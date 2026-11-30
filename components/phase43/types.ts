@@ -13,6 +13,8 @@ export type ComparableRoute = {
   probablePaveMeters?: number;
   smoothSurfaceMeters?: number;
   unknownSurfaceMeters?: number;
+  /** Part of the unknown metres where there is no surface data at all. */
+  outsideSurfaceDataMeters?: number;
   unpavedSurfaceMeters?: number;
   surfaceTotalMeters?: number;
   surfaceSource?: "osm" | "demo";
@@ -23,6 +25,8 @@ export type RouteComparisonProps = {
   fastRoute: ComparableRoute;
   safeRoute: ComparableRoute;
   hasDistinctAlternative: boolean;
+  /** A reroute whose anti-pavé card is a much shorter route than the fastest one. */
+  shorterRoute?: import("@/lib/reroute-objective").ShorterRoute | null;
   activeRoute: "fast" | "safe";
   onSelectRoute?: (route: "fast" | "safe") => void;
   transportMode: TransportMode;

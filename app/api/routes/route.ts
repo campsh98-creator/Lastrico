@@ -42,10 +42,12 @@ import { routesShareCorridor, deduplicateRoutes as uniqueRoutes } from "@/lib/ro
 import { roadFeaturesAlongRoute } from "@/lib/road-features";
 import { formatDeparture, parseLocalDeparture, romeDeparture, type DepartureTime } from "@/lib/access-conditions";
 import { MILAN_ZTL_AREAS } from "@/lib/ztl-access";
+import { metersOutsideSurfaceData } from "@/lib/surface-coverage";
 import {
   fastestLegalCandidate,
   isLegalCandidate,
   selectOptimizedRoute,
+  shorterRouteInstead,
   addsConfirmedPave,
   uTurnCount,
   U_TURN_PENALTY_SECONDS,
@@ -383,8 +385,11 @@ function routePayload(
   areaId = "",
   traffic?: RouteTrafficPayload,
 ) {
+  // Part of the unknown metres, where there is no surface data at all (lib/surface-coverage.ts).
+  const outsideSurfaceDataMeters = Math.min(surfaceScore.unknownMeters, metersOutsideSurfaceData(route.coordinates, areaId));
   return {
     ...(traffic ? { traffic } : {}),
+    ...(outsideSurfaceDataMeters > 0 ? { outsideSurfaceDataMeters } : {}),
     coordinates: route.coordinates,
     distance: route.distance / 1_000,
     minutes: route.duration / 60,
@@ -1101,6 +1106,11 @@ export async function GET(request: NextRequest) {
         if (choice.replaced) safe = legal[choice.chosen];
       } else railExperiment = { replaced: false, reason: evidence ? "layers-" + evidence.status : "layers-off", generation: railGeneration };
     }
+    // Phase 4.42: a reroute with no anti-pavé alternative may take a much shorter route instead of a long fastest loop.
+    const shorter = navigationRequest && !hasDistinctAlternative && safe === fast
+      ? shorterRouteInstead(scored, fast, mode, avoidance, maximumExtraMinutes, policy, (a, b) => routesAreEquivalent(a, b, mode))
+      : undefined;
+    if (shorter) safe = shorter;
     // Phase 4.31 release gate: why the shown route is what it is, in terms the person can act on.
     const standard = baseScored[0];
     const standardLegal = Boolean(standard) && isLegalCandidate(standard, mode);
@@ -1225,6 +1235,12 @@ export async function GET(request: NextRequest) {
         : [...fastProblemSegments, ...safeProblemSegments],
       alternativesAnalyzed: scored.length,
       hasDistinctAlternative,
+      ...(shorter ? {
+        shorterRoute: {
+          savedMeters: Math.round(fast.route.distance - shorter.route.distance),
+          extraSeconds: Math.round(shorter.route.duration - fast.route.duration),
+        },
+      } : {}),
       surfaceDataAvailable: (
         fast.surfaceScore.matchedFeatures + safe.surfaceScore.matchedFeatures
       ) > 0,
@@ -1303,7 +1319,7 @@ export async function GET(request: NextRequest) {
         // Phase 4.31: the surface split and the selection rule that decided this candidate.
         confirmedPaveMeters: candidate.surfaceScore.confirmedMeters,
         probablePaveMeters: candidate.surfaceScore.probableMeters,
-        selectionVerdict: selection.verdicts.get(candidate) ?? null,
+        selectionVerdict: candidate === shorter ? "shorter-than-fastest" : selection.verdicts.get(candidate) ?? null,
         selectionBurden: Math.round(selection.scores.get(candidate)?.burden ?? 0),
         selectionUtility: Math.round(selection.scores.get(candidate)?.utility ?? 0),
         surfaceCoveragePercent: candidate.surfaceScore.matchedCoveragePercent,
@@ -1333,6 +1349,8 @@ export async function GET(request: NextRequest) {
       dataNotice: (
         fast.surfaceScore.matchedFeatures + safe.surfaceScore.matchedFeatures === 0
           ? "Dati sul pavé non disponibili: mostro soltanto il percorso rapido"
+          : shorter
+            ? `${routeCountLabel} ${comparedLabel}: preso un percorso più corto del più rapido, a parità di fondo noto`
           : budgetExcludedLowerExposureRoute
             ? `Nessuna deviazione con meno pavé rispetta il limite di +${maximumExtraMinutes} minuti: mantengo il percorso rapido`
           : hasDistinctAlternative

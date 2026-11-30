@@ -50,7 +50,7 @@ import {
   type ReportStats,
   type RoadReport,
 } from "@/lib/reporting";
-import { routePaint } from "@/lib/map-route-style";
+import { drawsSafeRoute, routePaint } from "@/lib/map-route-style";
 import {
   parsePromptRoutePreferences,
   type PromptRoutePreferenceResult,
@@ -69,7 +69,7 @@ import {
 } from "@/lib/route-progress";
 import { motionAt, planMarkerMotion, routeSliceBetween, type MarkerMotionPlan } from "@/lib/marker-motion";
 import { evaluatePaveWarning, type AnnouncedSection } from "@/lib/pave-warnings";
-import { journeyObjective, rerouteDisplayKind, rerouteOutcomeNotice, type RouteKind } from "@/lib/reroute-objective";
+import { journeyObjective, rerouteDisplayKind, rerouteOutcomeNotice, type RouteKind, type ShorterRoute } from "@/lib/reroute-objective";
 import type { RouteRoadFeatures } from "@/lib/road-features";
 import type { AntiPaveOutcome } from "@/lib/route-tradeoff";
 import { ztlAreaSummaries } from "@/lib/ztl-access";
@@ -182,6 +182,7 @@ type RouteResult = {
   surfaceSource?: "osm" | "demo";
   cyclewayMeters?: number;
   unknownSurfaceMeters?: number;
+  outsideSurfaceDataMeters?: number;
   surfaceCoveragePercent?: number;
   confirmedPaveMeters?: number;
   probablePaveMeters?: number;
@@ -234,6 +235,8 @@ type RouteApiResponse = {
   problemSegments: Coordinate[][];
   alternativesAnalyzed: number;
   hasDistinctAlternative: boolean;
+  /** Reroutes only: the anti-pavé card is a much shorter route than the fastest one. */
+  shorterRoute?: ShorterRoute;
   surfaceDataAvailable: boolean;
   dataNotice: string;
   transportMode: TransportMode;
@@ -608,6 +611,9 @@ export default function Home() {
   const [routeReady, setRouteReady] = useState(false);
   const [alternativesAnalyzed, setAlternativesAnalyzed] = useState(0);
   const [hasDistinctAlternative, setHasDistinctAlternative] = useState(false);
+  const [shorterRoute, setShorterRoute] = useState<ShorterRoute | null>(null);
+  // Two different routes are on offer: an anti-pavé alternative, or a reroute's shorter route next to the fastest.
+  const showsBothRoutes = hasDistinctAlternative || shorterRoute !== null;
   const [activePanel, setActivePanel] = useState<"plan" | "routes" | "community">("plan");
   const [isJourneyActive, setIsJourneyActive] = useState(false);
   const [journeyMode, setJourneyMode] = useState<JourneyMode | null>(null);
@@ -681,10 +687,11 @@ export default function Home() {
   const [traceStatus, setTraceStatus] = useState<TraceRecorderStatus>("idle");
   const [traces, setTraces] = useState<TraceSummary[]>([]);
   const [navigationDiagnostics, setNavigationDiagnostics] = useState<NavigationDiagnostics>(() => createNavigationDiagnostics());
-  const recordDiagnostic = useCallback((event: NavigationDiagnosticEvent) => {
+  // The only path from a diagnostic to the trace: one occurrence, one entry.
+  const recordDiagnostic = useCallback((event: NavigationDiagnosticEvent, detail?: string) => {
     setNavigationDiagnostics((current) => recordNavigationDiagnosticEvent(current, event));
     if (event.type !== "fix-accepted" && event.type !== "fix-rejected") {
-      traceRecorderRef.current?.recordEvent(event.type, event.type === "wake-lock" ? String(event.active) : undefined);
+      traceRecorderRef.current?.recordEvent(event.type, event.type === "wake-lock" ? String(event.active) : detail);
     }
   }, []);
   const selectedRoute = activeRoute === "safe" ? safeRoute : fastRoute;
@@ -1378,7 +1385,7 @@ export default function Home() {
     (map.getSource("road-features") as GeoJSONSource)?.setData(roadFeaturesGeoJSON(selectedRoute.roadFeatures));
     (map.getSource("fast-route") as GeoJSONSource)?.setData(routeGeoJSON(fastRoute));
     (map.getSource("safe-route") as GeoJSONSource)?.setData(
-      hasDistinctAlternative ? routeGeoJSON(safeRoute) : emptyFeatureCollection,
+      drawsSafeRoute(activeRoute, showsBothRoutes) ? routeGeoJSON(safeRoute) : emptyFeatureCollection,
     );
     (map.getSource("problem-segments") as GeoJSONSource)?.setData(problemGeoJSON([selectedRoute]));
     const selectedLine = `${activeRoute}-line`;
@@ -1410,7 +1417,7 @@ export default function Home() {
       maxZoom: 14.7,
       duration: 650,
     });
-  }, [fastRoute, safeRoute, selectedRoute, activeRoute, hasDistinctAlternative, isLiveResult, mapReady, viewportRevision]);
+  }, [fastRoute, safeRoute, selectedRoute, activeRoute, showsBothRoutes, isLiveResult, mapReady, viewportRevision]);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -1771,6 +1778,7 @@ export default function Home() {
     setActiveRoute("fast");
     setIsLiveResult(false);
     setHasDistinctAlternative(false);
+    setShorterRoute(null);
     setAlternativesAnalyzed(0);
     setLastRecalculatedAt(null);
     setRoutingProfile({ provider: "pending", profile: transportModeRef.current, approximate: false, notice: "Da calcolare" });
@@ -1833,6 +1841,7 @@ export default function Home() {
     if (!isLiveResult && !fastRoute.coordinates.length) return;
     setIsLiveResult(false);
     setHasDistinctAlternative(false);
+    setShorterRoute(null);
     setFastRoute(emptyRoute);
     setSafeRoute(emptyRoute);
     selectedRouteRef.current = null;
@@ -2386,7 +2395,7 @@ export default function Home() {
         recalculatingRef.current = false;
         setIsRecalculating(false);
         setGpsState("offroute");
-        recordDiagnostic({ type: "reroute-failure" });
+        recordDiagnostic({ type: "reroute-failure" }, "offline");
         setRerouteIssue(true);
       }
       setStatus("Connessione assente.");
@@ -2570,14 +2579,13 @@ export default function Home() {
       routeSucceeded = true;
       if (isReroute) {
         const objective = journeyObjectiveRef.current;
-        const notice = rerouteOutcomeNotice(objective, data.hasDistinctAlternative, data.antiPave?.status, nextSelectedRoute);
+        const notice = rerouteOutcomeNotice(objective, data.hasDistinctAlternative, data.antiPave?.status, nextSelectedRoute, data.shorterRoute);
         setStatus(notice);
         showRerouteNotice(notice);
-        traceRecorderRef.current?.recordEvent("reroute-success", `${objective}:${data.hasDistinctAlternative ? "alternative" : "no-alternative"}`);
         recalculatingRef.current = false;
         rerouteFailuresRef.current = 0;
         setRerouteIssue(false);
-        recordDiagnostic({ type: "reroute-success" });
+        recordDiagnostic({ type: "reroute-success" }, `${objective}:${data.hasDistinctAlternative ? "alternative" : "no-alternative"}`);
         setGpsState("live");
       } else {
         setStatus(data.dataNotice);
@@ -2618,8 +2626,7 @@ export default function Home() {
           rerouteFailuresRef.current += 1;
           // Phase 4.31: why it failed, so a field trace tells a Worker error from a timeout.
           const timedOut = controller.signal.reason instanceof DOMException && controller.signal.reason.name === "TimeoutError";
-          traceRecorderRef.current?.recordEvent("reroute-failure", timedOut ? "timeout" : responseStatus !== null ? `http-${responseStatus}` : "network");
-          recordDiagnostic({ type: "reroute-failure" });
+          recordDiagnostic({ type: "reroute-failure" }, timedOut ? "timeout" : responseStatus !== null ? `http-${responseStatus}` : "network");
           setRerouteIssue(true);
           setGpsState("offroute");
         }
@@ -2652,6 +2659,7 @@ export default function Home() {
     setSafeRoute(data.safe);
     setAlternativesAnalyzed(data.alternativesAnalyzed);
     setHasDistinctAlternative(data.hasDistinctAlternative);
+    setShorterRoute(data.shorterRoute ?? null);
     setRoutingProfile(data.routingProfile);
     setAntiPaveOutcome(data.antiPave ?? null);
     setTrafficInfo(data.traffic ?? null);
@@ -3044,7 +3052,8 @@ export default function Home() {
       return;
     }
 
-    if (decision.offRouteStarted) recordDiagnostic({ type: "off-route" });
+    // While a new route is being calculated the vehicle is still off the old one: not a new episode.
+    if (decision.offRouteStarted && !recalculatingRef.current) recordDiagnostic({ type: "off-route" });
     if (decision.state.offRouteReadings > 0 && !recalculatingRef.current) {
       setGpsState("offroute");
     } else if (decision.progress.offRouteMeters < 30) {
@@ -3057,7 +3066,7 @@ export default function Home() {
         recalculatingRef.current = false;
         setIsRecalculating(false);
         setGpsState("offroute");
-        recordDiagnostic({ type: "reroute-failure" });
+        recordDiagnostic({ type: "reroute-failure" }, "offline");
         setRerouteIssue(true);
         setStatus("Fuori percorso, ma sei offline. Mantengo l’ultimo percorso.");
         return;
@@ -3067,8 +3076,7 @@ export default function Home() {
       recalculatingRef.current = true;
       setIsRecalculating(true);
       setGpsState("recalculating");
-      recordDiagnostic({ type: "reroute-start" });
-      traceRecorderRef.current?.recordEvent("reroute-start", decision.deviationReason);
+      recordDiagnostic({ type: "reroute-start" }, decision.deviationReason);
       setRerouteIssue(false);
       showRerouteNotice(null);
       setStatus(`Fuori percorso · ricalcolo per ${transportMeta[mode].article}…`);
@@ -3507,7 +3515,7 @@ export default function Home() {
         {isLiveResult && !isJourneyActive && !picking && (
           <div className="map-key" aria-label="Legenda della mappa" data-map-overlay={mapKeyAtBottom ? undefined : "top"}>
             <span><i className="line selected" /> Selezionato</span>
-            {hasDistinctAlternative && <span><i className="line alternative" /> Alternativa</span>}
+            {showsBothRoutes && <span><i className="line alternative" /> Alternativa</span>}
             <span><i className="line pave" /> Pavé</span>
             {reports.length > 0 && areaId === "milan" && <span><i className="line community" /> Segnalazioni</span>}
           </div>
@@ -3936,6 +3944,7 @@ export default function Home() {
                   fastRoute={fastRoute}
                   safeRoute={safeRoute}
                   hasDistinctAlternative={hasDistinctAlternative}
+                  shorterRoute={shorterRoute}
                   activeRoute={activeRoute}
                   onSelectRoute={selectActiveRoute}
                   transportMode={transportMode}
@@ -4117,7 +4126,7 @@ export default function Home() {
 
             <div className="hud-badges">
               <span className="hud-badge" data-testid="navigation-mode">{navigationModeLabel}</span>
-              <span className="hud-badge subtle">{!hasDistinctAlternative && antiPaveOutcome?.status === "fastest-avoids-pave" ? "Più rapido e anti-pavé" : activeRoute === "safe" ? "Anti-pavé" : "Più rapido"}</span>
+              <span className="hud-badge subtle">{!showsBothRoutes && antiPaveOutcome?.status === "fastest-avoids-pave" ? "Più rapido e anti-pavé" : activeRoute === "safe" ? "Anti-pavé" : "Più rapido"}</span>
               {traceStatus === "recording" && <span className="hud-badge subtle" data-testid="gps-trace-indicator">REC</span>}
               {traceStatus === "suspended" && <span className="hud-badge warning" data-testid="gps-trace-indicator">REC sospesa</span>}
               {traceStatus === "full" && <span className="hud-badge warning" data-testid="gps-trace-indicator">REC piena</span>}
