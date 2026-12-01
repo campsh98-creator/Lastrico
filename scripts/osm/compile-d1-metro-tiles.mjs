@@ -319,8 +319,9 @@ async function main() {
     });
   }
 
-  // Write batched SQL files (~1.2 MB max per batch for reliable remote D1 upload)
-  const MAX_BATCH_BYTES = 1_200_000;
+  // Write batched SQL files (~900 KB max per batch, <= 65k payload chars per statement for D1's 100 KB SQL limit).
+  const MAX_BATCH_BYTES = 900_000;
+  const MAX_PAYLOAD_CHUNK_CHARS = 65_000;
   let batchIndex = 1;
   let currentSql = [];
   let currentBytes = 0;
@@ -337,13 +338,22 @@ async function main() {
   };
 
   for (const r of rows) {
-    const stmt = `INSERT INTO road_surface_tiles (area, tile_key, payload, segment_count, known_meters, unknown_meters, source, license, source_timestamp, ingested_at) VALUES (${sqlLit(r.area)}, ${sqlLit(r.tileKey)}, ${sqlLit(r.payload)}, ${r.segmentCount}, ${r.knownMeters}, ${r.unknownMeters}, ${sqlLit(r.source)}, ${sqlLit(r.license)}, ${sqlLit(r.sourceTimestamp)}, ${sqlLit(r.ingestedAt)}) ON CONFLICT(area, tile_key) DO UPDATE SET payload=excluded.payload, segment_count=excluded.segment_count, known_meters=excluded.known_meters, unknown_meters=excluded.unknown_meters, source=excluded.source, license=excluded.license, source_timestamp=excluded.source_timestamp, ingested_at=excluded.ingested_at;`;
-    const stmtBytes = Buffer.byteLength(stmt, "utf8");
-    if (currentSql.length > 0 && currentBytes + stmtBytes > MAX_BATCH_BYTES) {
+    const chunks = [];
+    for (let offset = 0; offset < r.payload.length; offset += MAX_PAYLOAD_CHUNK_CHARS) {
+      chunks.push(r.payload.slice(offset, offset + MAX_PAYLOAD_CHUNK_CHARS));
+    }
+    const stmts = [
+      `INSERT INTO road_surface_tiles (area, tile_key, payload, segment_count, known_meters, unknown_meters, source, license, source_timestamp, ingested_at) VALUES (${sqlLit(r.area)}, ${sqlLit(r.tileKey)}, ${sqlLit(chunks[0] ?? "")}, ${r.segmentCount}, ${r.knownMeters}, ${r.unknownMeters}, ${sqlLit(r.source)}, ${sqlLit(r.license)}, ${sqlLit(r.sourceTimestamp)}, ${sqlLit(r.ingestedAt)}) ON CONFLICT(area, tile_key) DO UPDATE SET payload=excluded.payload, segment_count=excluded.segment_count, known_meters=excluded.known_meters, unknown_meters=excluded.unknown_meters, source=excluded.source, license=excluded.license, source_timestamp=excluded.source_timestamp, ingested_at=excluded.ingested_at;`,
+    ];
+    for (let k = 1; k < chunks.length; k += 1) {
+      stmts.push(`UPDATE road_surface_tiles SET payload = payload || ${sqlLit(chunks[k])} WHERE area = ${sqlLit(r.area)} AND tile_key = ${sqlLit(r.tileKey)};`);
+    }
+    const blockBytes = stmts.reduce((acc, s) => acc + Buffer.byteLength(s, "utf8") + 1, 0);
+    if (currentSql.length > 0 && currentBytes + blockBytes > MAX_BATCH_BYTES) {
       flushBatch();
     }
-    currentSql.push(stmt);
-    currentBytes += stmtBytes;
+    currentSql.push(...stmts);
+    currentBytes += blockBytes;
   }
   flushBatch();
 
