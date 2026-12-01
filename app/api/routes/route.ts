@@ -4,6 +4,13 @@ import { silRailVertexIndices, silShadowDiagnostics } from "@/lib/sil-shadow";
 import { chooseRailAware, silRailExperimentEnabled } from "@/lib/sil-rail-experiment";
 import { overlayRoadEvidence } from "@/lib/road-evidence";
 import { roadEvidenceSource } from "@/lib/road-evidence-store";
+import {
+  MAX_D1_TILES_PER_REQUEST,
+  createD1OverlayIndex,
+  d1RoadIntelligenceSource,
+  getMetroTileKeysForCoordinates,
+} from "@/lib/d1-road-tiles";
+import { MILAN_METRO_COVERAGE_BOUNDS, metersOutsideSurfaceData } from "@/lib/surface-coverage";
 import { areaForCoordinate, coordinateInArea } from "@/lib/pilot-areas";
 import {
   isTransportMode,
@@ -42,7 +49,6 @@ import { routesShareCorridor, deduplicateRoutes as uniqueRoutes } from "@/lib/ro
 import { roadFeaturesAlongRoute } from "@/lib/road-features";
 import { formatDeparture, parseLocalDeparture, romeDeparture, type DepartureTime } from "@/lib/access-conditions";
 import { MILAN_ZTL_AREAS } from "@/lib/ztl-access";
-import { metersOutsideSurfaceData } from "@/lib/surface-coverage";
 import {
   fastestLegalCandidate,
   isLegalCandidate,
@@ -384,9 +390,10 @@ function routePayload(
   problemSegments: Coordinate[][] = [],
   areaId = "",
   traffic?: RouteTrafficPayload,
+  expandedSurfaceCoverage = false,
 ) {
   // Part of the unknown metres, where there is no surface data at all (lib/surface-coverage.ts).
-  const outsideSurfaceDataMeters = Math.min(surfaceScore.unknownMeters, metersOutsideSurfaceData(route.coordinates, areaId));
+  const outsideSurfaceDataMeters = Math.min(surfaceScore.unknownMeters, metersOutsideSurfaceData(route.coordinates, areaId, expandedSurfaceCoverage));
   return {
     ...(traffic ? { traffic } : {}),
     ...(outsideSurfaceDataMeters > 0 ? { outsideSurfaceDataMeters } : {}),
@@ -646,22 +653,41 @@ export async function GET(request: NextRequest) {
 
     const corridorCoords: Coordinate[] = baseRoutes.flatMap((r) => r.coordinates);
     const loadedTileKeys = spatialRoadStore.getTileKeysForCoordinates(corridorCoords, 50);
-    // Preload only the tiles intersecting the initial base route corridors
-    await spatialRoadStore.preloadTiles(loadedTileKeys);
+    const metroTileKeys = area.id === "milan"
+      ? getMetroTileKeysForCoordinates(corridorCoords, MILAN_METRO_COVERAGE_BOUNDS, 50)
+      : [];
+    // Preload static tiles intersecting base corridors alongside D1 metro tiles and probable predictions.
+    const [, persistentEvidence, initialD1Tiles, initialD1Preds] = await Promise.all([
+      spatialRoadStore.preloadTiles(loadedTileKeys),
+      roadEvidenceSource.load(area.bounds),
+      area.id === "milan"
+        ? d1RoadIntelligenceSource.loadTiles("milan", metroTileKeys)
+        : Promise.resolve({ tiles: [], status: "unavailable" as const }),
+      area.id === "milan"
+        ? d1RoadIntelligenceSource.loadPredictions("milan", metroTileKeys)
+        : Promise.resolve({ predictions: [], status: "unavailable" as const }),
+    ]);
     await trafficLoading;
     for (const route of baseRoutes) applyTraffic(route);
     const baseScoped = spatialRoadStore.getScopedIntelligence(corridorCoords, 50);
     // Read a consistent bounded snapshot for every candidate, including detours outside base corridors.
-    const persistentEvidence = await roadEvidenceSource.load();
     const evidenceIndex = overlayRoadEvidence(baseScoped.surfaceIndex, persistentEvidence.evidence);
+    const d1QueriedTileKeys = new Set<string>(metroTileKeys.slice(0, MAX_D1_TILES_PER_REQUEST));
+    const d1LoadedTileKeys = new Set<string>(initialD1Tiles.tiles.map((t) => t.tileKey));
+    const d1TilesStatus = initialD1Tiles.status;
+    let probablePredictionsLoaded = initialD1Preds.predictions.length;
+    const d1Overlay = area.id === "milan"
+      ? createD1OverlayIndex(evidenceIndex, initialD1Tiles.tiles, initialD1Preds.predictions, persistentEvidence.evidence)
+      : null;
     // Keep tile coverage lazy; every scoring and candidate-generation lookup uses the same overlay.
     const scoped = {
-      surfaceIndex: evidenceIndex,
+      surfaceIndex: d1Overlay ?? evidenceIndex,
       get paveDetails() { return baseScoped.paveDetails; },
       get paveIndex() { return baseScoped.paveIndex; },
       addTileKey: (key: string) => baseScoped.addTileKey?.(key),
     };
 
+    const edgeMemo = new EdgeMemo();
     const ensureRouteCovered = async (routeCoordinates: Coordinate[]) => {
       const missing = spatialRoadStore.getMissingTileKeys(loadedTileKeys, routeCoordinates, 50);
       if (missing.length > 0) {
@@ -670,6 +696,22 @@ export async function GET(request: NextRequest) {
           loadedTileKeys.push(key);
           if (typeof scoped.addTileKey === "function") {
             scoped.addTileKey(key);
+          }
+        }
+      }
+      if (d1Overlay && area.id === "milan" && d1TilesStatus === "available") {
+        const missingMetro = getMetroTileKeysForCoordinates(routeCoordinates, MILAN_METRO_COVERAGE_BOUNDS, 50)
+          .filter((key) => !d1QueriedTileKeys.has(key));
+        if (missingMetro.length > 0) {
+          for (const key of missingMetro.slice(0, MAX_D1_TILES_PER_REQUEST)) d1QueriedTileKeys.add(key);
+          const [moreTiles, morePreds] = await Promise.all([
+            d1RoadIntelligenceSource.loadTiles("milan", missingMetro),
+            d1RoadIntelligenceSource.loadPredictions("milan", missingMetro),
+          ]);
+          for (const t of moreTiles.tiles) d1LoadedTileKeys.add(t.tileKey);
+          probablePredictionsLoaded += morePreds.predictions.length;
+          if (d1Overlay.addD1Data(moreTiles.tiles, morePreds.predictions)) {
+            edgeMemo.clear();
           }
         }
       }
@@ -686,7 +728,6 @@ export async function GET(request: NextRequest) {
     const scoreCache = new Map<EngineRoute, SurfaceScore>();
     // Phase 4.33: candidates share most of their edges (46 % of sampled work on the Milan
     // benchmark); each shared edge is matched once per request, with identical results.
-    const edgeMemo = new EdgeMemo();
     const scoreOptions = { terminalWalkingForBicycle: area.id === "milan", departure, authorisedZtl, edgeMemo };
     const scoreCandidate = (route: EngineRoute) => {
       const cached = scoreCache.get(route);
@@ -1225,10 +1266,20 @@ export async function GET(request: NextRequest) {
       routes: { fast: fast.route.coordinates, safe: safe.route.coordinates },
     });
 
+    const expandedSurfaceCoverage = area.id === "milan" && d1TilesStatus === "available" && d1LoadedTileKeys.size > 0;
+    const safeInferredRough = Math.min(safe.surfaceScore.probableMeters, safe.surfaceScore.inferredProbableRoughMeters ?? 0);
+    const safeProbableSmooth = Math.min(safe.surfaceScore.unknownMeters, safe.surfaceScore.probableSmoothMeters ?? 0);
+    const verifiedMeters = safe.surfaceScore.confirmedMeters
+      + safe.surfaceScore.smoothMeters
+      + safe.surfaceScore.unpavedMeters
+      + Math.max(0, safe.surfaceScore.probableMeters - safeInferredRough);
+    const probableMeters = safeInferredRough + safeProbableSmooth;
+    const genuinelyUnknownMeters = Math.max(0, safe.surfaceScore.unknownMeters - safeProbableSmooth);
+
     return NextResponse.json({
       area: area.id,
-      fast: routePayload(fast.route, fast.surfaceScore, fastProblemSegments, area.id, trafficPayloadFor(fast.route)),
-      safe: routePayload(safe.route, safe.surfaceScore, safeProblemSegments, area.id, trafficPayloadFor(safe.route)),
+      fast: routePayload(fast.route, fast.surfaceScore, fastProblemSegments, area.id, trafficPayloadFor(fast.route), expandedSurfaceCoverage),
+      safe: routePayload(safe.route, safe.surfaceScore, safeProblemSegments, area.id, trafficPayloadFor(safe.route), expandedSurfaceCoverage),
       ...(trafficBlock ? { traffic: trafficBlock } : {}),
       problemSegments: safe.route === fast.route
         ? fastProblemSegments
@@ -1248,6 +1299,20 @@ export async function GET(request: NextRequest) {
         persistenceStatus: persistentEvidence.status,
         verifiedObservationsLoaded: persistentEvidence.evidence.length,
         gpsOnlyClassifiesSurface: false,
+        d1TilesStatus,
+        d1TilesLoaded: d1LoadedTileKeys.size,
+        probablePredictionsLoaded,
+        evidenceSeparation: {
+          verifiedMeters,
+          probableMeters,
+          unknownMeters: genuinelyUnknownMeters,
+        },
+        ...(expandedSurfaceCoverage || probablePredictionsLoaded > 0 ? {
+          attribution: {
+            ...(expandedSurfaceCoverage ? { osm: "© OpenStreetMap contributors, Geofabrik (ODbL 1.0, https://www.openstreetmap.org/copyright)" } : {}),
+            ...(probablePredictionsLoaded > 0 ? { aiPredictions: "Derived from Panoramax & KartaView open street-level imagery (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/), unverified probable tier only" } : {}),
+          },
+        } : {}),
       },
       mode,
       transportMode: mode,

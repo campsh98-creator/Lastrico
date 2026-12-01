@@ -32,6 +32,10 @@ export type RoadIntelligenceScore = {
   smoothPercent: number;
   /** Distance without direct surface evidence. Never assumed smooth! */
   unknownMeters: number;
+  /** Distance with unverified AI/heuristic probable smooth signal (kept strictly separate from smoothMeters). */
+  probableSmoothMeters?: number;
+  /** Distance with unverified AI/heuristic probable rough signal (subset of probableMeters). */
+  inferredProbableRoughMeters?: number;
   /** Percentage of route with known surface evidence (rough, smooth or unpaved) */
   matchedCoveragePercent: number;
   /** Distance along dedicated or segregated cycling infrastructure */
@@ -349,6 +353,10 @@ export class EdgeMemo {
     }
     return context.length === this.context.length && context.every((value, i) => value === this.context![i]) ? this : null;
   }
+
+  clear(): void {
+    this.edges.clear();
+  }
 }
 
 type AccessContext = { departure?: DepartureTime; authorisedZtl: ReadonlySet<string> };
@@ -518,6 +526,8 @@ export function scoreRoadIntelligence(
   let confirmedMeters = 0;
   let probableMeters = 0;
   let smoothMeters = 0;
+  let probableSmoothMeters = 0;
+  let inferredProbableRoughMeters = 0;
   let unpavedMeters = 0;
   let weightedUnpavedMeters = 0;
   let cyclewayMeters = 0;
@@ -753,11 +763,14 @@ export function scoreRoadIntelligence(
         paveMeters += sampleLength;
         weightedPaveMeters += sampleLength * bestWeight;
         probableMeters += sampleLength;
+        if (best.surface.authority === "inferred_heuristic") inferredProbableRoughMeters += sampleLength;
       } else if (best.surfaceCategory === "confirmed_smooth") {
         smoothMeters += sampleLength;
       } else if (best.surfaceCategory === "unpaved_loose") {
         unpavedMeters += sampleLength;
         weightedUnpavedMeters += sampleLength * bestWeight;
+      } else if (best.surfaceCategory === "unknown" && best.surface.state === "inferred" && best.surface.authority === "inferred_heuristic") {
+        probableSmoothMeters += sampleLength;
       }
 
       if (best.cycling?.value?.hasFacility) {
@@ -801,6 +814,8 @@ export function scoreRoadIntelligence(
     pavePercent,
     smoothPercent,
     unknownMeters,
+    ...(probableSmoothMeters > 0 ? { probableSmoothMeters: Math.round(probableSmoothMeters) } : {}),
+    ...(inferredProbableRoughMeters > 0 ? { inferredProbableRoughMeters: Math.round(inferredProbableRoughMeters) } : {}),
     matchedCoveragePercent,
     cyclewayMeters: Math.round(cyclewayMeters),
     embeddedRailsMeters: Math.round(embeddedRailsMeters),

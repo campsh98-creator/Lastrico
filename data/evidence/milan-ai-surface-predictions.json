@@ -1,0 +1,28 @@
+[
+  {
+    "id": "ai:p443:283660441",
+    "area": "milan",
+    "tileKey": "910_4550",
+    "osmWayId": 283660441,
+    "segmentHash": null,
+    "coordinates": [
+      [
+        9.105654,
+        45.502616
+      ],
+      [
+        9.104891,
+        45.503356
+      ]
+    ],
+    "material": null,
+    "verificationStatus": "unknown",
+    "confidence": 0.7548,
+    "source": "ai:panoramax:surfvis-texture_hgb-s256-v1",
+    "modelVersion": "surfvis-texture_hgb-s256-v1",
+    "imageryLicense": "CC BY-SA 4.0 (Panoramax/KartaView + StreetSurfaceVis)",
+    "imageCount": 3,
+    "observedAt": "2010-06-26T12:30:20+00:00",
+    "ingestedAt": "2026-12-01T17:31:51.233423+00:00"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-01T17:26:42.050Z",
+  "source": {
+    "provider": "Geofabrik",
+    "url": "https://download.geofabrik.de/europe/italy/nord-ovest-latest.osm.pbf",
+    "attribution": "© OpenStreetMap contributors, Geofabrik",
+    "license": "ODbL 1.0",
+    "pbfBytes": 596610896,
+    "pbfSha256": "cbc6b57b6ccf63fdc06177e1a92f795b2cdcf1a80ec6853131ce33c1551f4252",
+    "pbfModifiedUtc": "2026-12-01T16:34:12.875402+00:00"
+  },
+  "bounds": {
+    "west": 8.95,
+    "south": 45.3,
+    "east": 9.45,
+    "north": 45.65
+  },
+  "statistics": {
+    "waysProcessed": 261607,
+    "totalTileRows": 1910,
+    "outerMetroTiles": 1793,
+    "staticDeltaTiles": 117,
+    "totalSegmentsEmitted": 718581,
+    "deltaStaticSegments": 34813,
+    "conditionalAccessSegments": 2433,
+    "totalPayloadBytes": 53360319,
+    "totalPayloadMB": 50.89,
+    "maxTileBytes": 190573,
+    "maxTileKey": "941_4550",
+    "sqlBatchCount": 47,
+    "knownMeters": 11787831,
+    "unknownMeters": 3962898,
+    "surfaceBreakdownMeters": {
+      "confirmed_rough": 82391,
+      "probable_rough": 229192,
+      "confirmed_smooth": 9301147,
+      "unpaved_loose": 2175105,
+      "unknown": 3962898
+    }
+  }
+}

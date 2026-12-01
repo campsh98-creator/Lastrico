@@ -10,11 +10,22 @@ export const SURFACE_DATA_BOUNDS: Record<string, Box> = {
   milan: { west: 9.1203, south: 45.4135, east: 9.2553, north: 45.511 },
 };
 
+export const MILAN_METRO_COVERAGE_BOUNDS: Box = {
+  west: 8.95,
+  south: 45.30,
+  east: 9.45,
+  north: 45.65,
+};
+
 const SAMPLE_METERS = 25;
 
 /** Metres of a route that lie outside the surface data. Those metres are unverified, never smooth. */
-export function metersOutsideSurfaceData(coordinates: [number, number][], areaId: string): number {
-  const box = SURFACE_DATA_BOUNDS[areaId];
+export function metersOutsideSurfaceData(
+  coordinates: [number, number][],
+  areaId: string,
+  expandedCoverage = false,
+): number {
+  const box = areaId === "milan" && expandedCoverage ? MILAN_METRO_COVERAGE_BOUNDS : SURFACE_DATA_BOUNDS[areaId];
   if (!box) return 0;
   let outside = 0;
   for (let index = 1; index < coordinates.length; index += 1) {

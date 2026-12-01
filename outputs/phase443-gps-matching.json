@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-01T17:35:16.009Z",
+  "privacyNote": "Real GPS traces evaluated strictly offline; Valhalla Meili benchmarked only on synthetic jittered points from public PILOT_JOURNEYS.",
+  "realTraceFixMatching": {
+    "traceCount": 10,
+    "movingFixesEvaluated": 6456,
+    "beforeStaticTiles": {
+      "matchedWithin15m": 4050,
+      "matchRatePercent": 62.73,
+      "offsetP50m": 1.97,
+      "offsetP90m": 4.73,
+      "offsetP99m": 10.24
+    },
+    "afterMetroD1Tiles": {
+      "matchedWithin15m": 6363,
+      "matchRatePercent": 98.56,
+      "offsetP50m": 2.29,
+      "offsetP90m": 5.21,
+      "offsetP99m": 10
+    }
+  },
+  "publicValhallaMeiliBenchmark": [
+    {
+      "preset": "milan-brera-santa-sofia",
+      "syntheticPoints": 34,
+      "meiliMs": 89,
+      "meiliMatchedPoints": 34,
+      "meiliUniqueWays": 101,
+      "localMatchedPointsWithin15m": 33,
+      "localUniqueWays": 33,
+      "sharedWayAgreement": 0.545
+    },
+    {
+      "preset": "milan-castello-porta-venezia",
+      "syntheticPoints": 35,
+      "meiliMs": 79,
+      "meiliMatchedPoints": 35,
+      "meiliUniqueWays": 71,
+      "localMatchedPointsWithin15m": 35,
+      "localUniqueWays": 34,
+      "sharedWayAgreement": 0.471
+    },
+    {
+      "preset": "milan-cadorna-darsena",
+      "syntheticPoints": 40,
+      "meiliMs": 79,
+      "meiliMatchedPoints": 40,
+      "meiliUniqueWays": 46,
+      "localMatchedPointsWithin15m": 40,
+      "localUniqueWays": 37,
+      "sharedWayAgreement": 0.405
+    }
+  ],
+  "architecturalRecommendation": "Keep LASTRICO's zero-latency local geometric matcher at runtime (already matches provider-snapped route geometry within 0.5-1.6 m and handles offline/Workers Free CPU limits), and retain Valhalla Meili as an offline/diagnostic HMM tool for noisy raw GPS trace ingestion."
+}

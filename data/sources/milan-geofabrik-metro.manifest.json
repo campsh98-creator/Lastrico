@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "geofabrik-nord-ovest-milan-metro",
+  "generatedAt": "2026-12-01T16:43:22.858610+00:00",
+  "source": {
+    "provider": "Geofabrik",
+    "url": "https://download.geofabrik.de/europe/italy/nord-ovest-latest.osm.pbf",
+    "attribution": "\u00a9 OpenStreetMap contributors, Geofabrik",
+    "license": "ODbL 1.0",
+    "pbfBytes": 596610896,
+    "pbfSha256": "cbc6b57b6ccf63fdc06177e1a92f795b2cdcf1a80ec6853131ce33c1551f4252",
+    "pbfModifiedUtc": "2026-12-01T16:34:12.875402+00:00"
+  },
+  "bounds": {
+    "west": 8.95,
+    "south": 45.3,
+    "east": 9.45,
+    "north": 45.65
+  },
+  "extraction": {
+    "tool": "pyosmium",
+    "elapsedSeconds": 506.75,
+    "waysExtracted": 261607,
+    "conditionalAccessWays": 1060,
+    "totalKm": 24507.72,
+    "surfaceTaggedKm": 14347.06,
+    "untaggedUnknownKm": 10160.66,
+    "taggedCoveragePercent": 58.54
+  },
+  "highwayBreakdown": {
+    "footway": {
+      "ways": 87118,
+      "totalKm": 5310.1,
+      "taggedKm": 3200.67,
+      "taggedPercent": 60.3
+    },
+    "residential": {
+      "ways": 40741,
+      "totalKm": 4358.27,
+      "taggedKm": 2343.68,
+      "taggedPercent": 53.8
+    },
+    "service": {
+      "ways": 52903,
+      "totalKm": 4058.42,
+      "taggedKm": 1290.87,
+      "taggedPercent": 31.8
+    },
+    "track": {
+      "ways": 8374,
+      "totalKm": 2452.64,
+      "taggedKm": 879.66,
+      "taggedPercent": 35.9
+    },
+    "unclassified": {
+      "ways": 16317,
+      "totalKm": 2095.27,
+      "taggedKm": 1171.57,
+      "taggedPercent": 55.9
+    },
+    "cycleway": {
+      "ways": 10741,
+      "totalKm": 1610.19,
+      "taggedKm": 1244.49,
+      "taggedPercent": 77.3
+    },
+    "tertiary": {
+      "ways": 16037,
+      "totalKm": 1477.97,
+      "taggedKm": 1476.48,
+      "taggedPercent": 99.9
+    },
+    "path": {
+      "ways": 5224,
+      "totalKm": 666.41,
+      "taggedKm": 404.99,
+      "taggedPercent": 60.8
+    },
+    "secondary": {
+      "ways": 7333,
+      "totalKm": 653.14,
+      "taggedKm": 652.34,
+      "taggedPercent": 99.9
+    },
+    "motorway": {
+      "ways": 1143,
+      "totalKm": 474.04,
+      "taggedKm": 474.04,
+      "taggedPercent": 100.0
+    },
+    "primary": {
+      "ways": 4579,
+      "totalKm": 459.19,
+      "taggedKm": 458.96,
+      "taggedPercent": 99.9
+    },
+    "motorway_link": {
+      "ways": 1467,
+      "totalKm": 250.6,
+      "taggedKm": 250.46,
+      "taggedPercent": 99.9
+    },
+    "trunk": {
+      "ways": 712,
+      "totalKm": 206.66,
+      "taggedKm": 206.45,
+      "taggedPercent": 99.9
+    },
+    "pedestrian": {
+      "ways": 2306,
+      "totalKm": 169.24,
+      "taggedKm": 107.18,
+      "taggedPercent": 63.3
+    },
+    "trunk_link": {
+      "ways": 712,
+      "totalKm": 108.21,
+      "taggedKm": 92.17,
+      "taggedPercent": 85.2
+    },
+    "steps": {
+      "ways": 3950,
+      "totalKm": 40.03,
+      "taggedKm": 13.72,
+      "taggedPercent": 34.3
+    },
+    "primary_link": {
+      "ways": 406,
+      "totalKm": 31.19,
+      "taggedKm": 29.81,
+      "taggedPercent": 95.6
+    },
+    "platform": {
+      "ways": 677,
+      "totalKm": 21.76,
+      "taggedKm": 13.78,
+      "taggedPercent": 63.4
+    },
+    "secondary_link": {
+      "ways": 311,
+      "totalKm": 19.34,
+      "taggedKm": 15.98,
+      "taggedPercent": 82.6
+    },
+    "living_street": {
+      "ways": 164,
+      "totalKm": 15.5,
+      "taggedKm": 7.66,
+      "taggedPercent": 49.4
+    },
+    "tertiary_link": {
+      "ways": 278,
+      "totalKm": 14.11,
+      "taggedKm": 11.27,
+      "taggedPercent": 79.9
+    },
+    "services": {
+      "ways": 24,
+      "totalKm": 9.5,
+      "taggedKm": 0.0,
+      "taggedPercent": 0.0
+    },
+    "busway": {
+      "ways": 46,
+      "totalKm": 2.12,
+      "taggedKm": 0.59,
+      "taggedPercent": 28.0
+    },
+    "planned": {
+      "ways": 9,
+      "totalKm": 1.15,
+      "taggedKm": 0.0,
+      "taggedPercent": 0.0
+    },
+    "rest_area": {
+      "ways": 5,
+      "totalKm": 1.04,
+      "taggedKm": 0.05,
+      "taggedPercent": 5.1
+    },
+    "emergency_bay": {
+      "ways": 11,
+      "totalKm": 0.75,
+      "taggedKm": 0.0,
+      "taggedPercent": 0.0
+    },
+    "traffic_calming": {
+      "ways": 3,
+      "totalKm": 0.23,
+      "taggedKm": 0.0,
+      "taggedPercent": 0.0
+    },
+    "demolished": {
+      "ways": 2,
+      "totalKm": 0.22,
+      "taggedKm": 0.0,
+      "taggedPercent": 0.0
+    },
+    "road": {
+      "ways": 2,
+      "totalKm": 0.2,
+      "taggedKm": 0.02,
+      "taggedPercent": 8.2
+    },
+    "bus_stop": {
+      "ways": 8,
+      "totalKm": 0.13,
+      "taggedKm": 0.09,
+      "taggedPercent": 67.7
+    },
+    "no": {
+      "ways": 1,
+      "totalKm": 0.08,
+      "taggedKm": 0.08,
+      "taggedPercent": 100.0
+    },
+    "crossing": {
+      "ways": 3,
+      "totalKm": 0.03,
+      "taggedKm": 0.0,
+      "taggedPercent": 0.0
+    }
+  },
+  "topSurfaceTagsKm": {
+    "asphalt": 11580.65,
+    "paving_stones": 546.38,
+    "ground": 437.67,
+    "unpaved": 364.12,
+    "compacted": 228.09,
+    "paved": 179.33,
+    "gravel": 177.52,
+    "sett": 147.61,
+    "earth": 144.13,
+    "fine_gravel": 141.6,
+    "dirt": 114.16,
+    "concrete": 113.35,
+    "grass": 74.83,
+    "concrete:plates": 20.0,
+    "cobblestone": 16.59,
+    "pebblestone": 14.7,
+    "grass_paver": 10.68,
+    "sand": 5.32,
+    "unhewn_cobblestone": 4.89,
+    "cobblestone:flattened": 3.91,
+    "wood": 3.37,
+    "metal": 3.28,
+    "woodchips": 3.25,
+    "concrete:lanes": 2.67,
+    "unpaved;paved": 1.71
+  }
+}
