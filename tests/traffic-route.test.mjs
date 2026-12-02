@@ -105,10 +105,13 @@ test("traffic off: the payload has no traffic block and a repeated request is an
     const again = await (await GET(new NextRequest(`http://localhost/api/routes?${params}`))).json();
     assert.equal(requests.length, used, "the same journey a moment later costs no provider request");
     assert.deepEqual(strip(again), strip(first), "the memoised answer gives the identical result");
-    // Another avoidance level: the base request is the same, so it is memoised too.
+    // Another avoidance level: the base and pass-1 requests are identical, so they are memoised too.
+    const seenBodies = new Set(requests.map((r) => r.body));
     params.set("avoid", "balanced");
     await GET(new NextRequest(`http://localhost/api/routes?${params}`));
-    assert.ok(requests.length - used <= used - 1, "a new avoidance level reuses at least the base answer");
+    const extraRequests = requests.slice(used);
+    assert.ok(extraRequests.every((r) => !seenBodies.has(r.body)), "a new avoidance level reuses the memoised base and pass-1 answers");
+    assert.ok(extraRequests.length <= 5, `${extraRequests.length} unmemoised follow-up requests`);
   } finally {
     globalThis.fetch = nativeFetch;
   }

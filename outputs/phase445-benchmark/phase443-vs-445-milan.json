@@ -1,0 +1,877 @@
+{
+  "generatedAt": "2026-12-02T15:21:10.474Z",
+  "baseline": "Phase 4.43 (outputs/phase444-benchmark/valhalla-A0.json)",
+  "candidate": "Phase 4.45 (app/api/routes/route.ts with A2-alt2 & maxSlices=4)",
+  "overall": {
+    "phase443": {
+      "totalCases": 60,
+      "succeeded": 59,
+      "failed": 1,
+      "illegalSelectedCount": 0,
+      "distinctAlternativeCount": 36,
+      "fastTotals": {
+        "meters": 251604,
+        "seconds": 50232,
+        "paveMeters": 51685,
+        "confirmedPaveMeters": 35787
+      },
+      "safeTotals": {
+        "meters": 277838,
+        "seconds": 55565,
+        "paveMeters": 29768,
+        "confirmedPaveMeters": 18912,
+        "weightedPaveMeters": 25971,
+        "unknownMeters": 6445,
+        "unknownPercent": 2.32,
+        "fieldVerifiedMeters": 0,
+        "osmClassifiedMeters": 270540,
+        "aiPredictedMeters": 0,
+        "ztlMeters": 0,
+        "timedClosureMeters": 0,
+        "uTurns": 3
+      },
+      "detourEfficiency": {
+        "paveSavedVsFastMeters": 21917,
+        "extraSecondsVsFast": 5333,
+        "extraMetersVsFast": 26234,
+        "secondsPerPaveMeterSaved": 0.243
+      },
+      "resources": {
+        "providerRequestsTotal": 247,
+        "liveRequestsTotal": 235,
+        "computeMsP50": 5692,
+        "computeMsP95": 6944,
+        "computeMsMax": 7937,
+        "totalCpuMs": 14263,
+        "peakRssMb": 344.7
+      }
+    },
+    "phase445": {
+      "totalCases": 60,
+      "succeeded": 59,
+      "failed": 1,
+      "illegalSelectedCount": 0,
+      "distinctAlternativeCount": 37,
+      "fastTotals": {
+        "meters": 251969,
+        "seconds": 50250,
+        "paveMeters": 51981,
+        "confirmedPaveMeters": 36083
+      },
+      "safeTotals": {
+        "meters": 278158,
+        "seconds": 55920,
+        "paveMeters": 27479,
+        "confirmedPaveMeters": 17085,
+        "weightedPaveMeters": 23844,
+        "unknownMeters": 6266,
+        "unknownPercent": 2.25,
+        "fieldVerifiedMeters": 0,
+        "osmClassifiedMeters": 271040,
+        "aiPredictedMeters": 0,
+        "ztlMeters": 0,
+        "timedClosureMeters": 0,
+        "uTurns": 3
+      },
+      "detourEfficiency": {
+        "paveSavedVsFastMeters": 24502,
+        "extraSecondsVsFast": 5670,
+        "extraMetersVsFast": 26189,
+        "secondsPerPaveMeterSaved": 0.231
+      },
+      "resources": {
+        "providerRequestsTotal": 218,
+        "liveRequestsTotal": 0,
+        "computeMsP50": 114,
+        "computeMsP95": 252,
+        "computeMsMax": 473,
+        "totalCpuMs": 8614,
+        "peakRssMb": 440.9
+      }
+    },
+    "deltas": {
+      "paveMeters": -2289,
+      "confirmedPaveMeters": -1827,
+      "weightedPaveMeters": -2127,
+      "unknownMeters": -179,
+      "distanceMeters": 320,
+      "seconds": 355,
+      "uTurns": 0,
+      "illegalSelectedCount": 0,
+      "providerRequests": -29
+    }
+  },
+  "byMode": {
+    "car": {
+      "phase443": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 11,
+        "fastTotals": {
+          "meters": 90703,
+          "seconds": 17699,
+          "paveMeters": 15677,
+          "confirmedPaveMeters": 11424
+        },
+        "safeTotals": {
+          "meters": 100062,
+          "seconds": 19686,
+          "paveMeters": 9003,
+          "confirmedPaveMeters": 6301,
+          "weightedPaveMeters": 8059,
+          "unknownMeters": 1768,
+          "unknownPercent": 1.77,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 98006,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 6674,
+          "extraSecondsVsFast": 1987,
+          "extraMetersVsFast": 9359,
+          "secondsPerPaveMeterSaved": 0.298
+        },
+        "resources": {
+          "providerRequestsTotal": 88,
+          "liveRequestsTotal": 85,
+          "computeMsP50": 6755,
+          "computeMsP95": 6935,
+          "computeMsMax": 6935,
+          "totalCpuMs": 4824,
+          "peakRssMb": 324.7
+        }
+      },
+      "phase445": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 11,
+        "fastTotals": {
+          "meters": 91068,
+          "seconds": 17717,
+          "paveMeters": 15973,
+          "confirmedPaveMeters": 11720
+        },
+        "safeTotals": {
+          "meters": 99784,
+          "seconds": 19629,
+          "paveMeters": 8638,
+          "confirmedPaveMeters": 5651,
+          "weightedPaveMeters": 7593,
+          "unknownMeters": 1771,
+          "unknownPercent": 1.77,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 97720,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 7335,
+          "extraSecondsVsFast": 1912,
+          "extraMetersVsFast": 8716,
+          "secondsPerPaveMeterSaved": 0.261
+        },
+        "resources": {
+          "providerRequestsTotal": 79,
+          "liveRequestsTotal": 0,
+          "computeMsP50": 116,
+          "computeMsP95": 473,
+          "computeMsMax": 473,
+          "totalCpuMs": 3674,
+          "peakRssMb": 440.9
+        }
+      },
+      "deltas": {
+        "paveMeters": -365,
+        "confirmedPaveMeters": -650,
+        "weightedPaveMeters": -466,
+        "unknownMeters": 3,
+        "distanceMeters": -278,
+        "seconds": -57,
+        "uTurns": 0,
+        "illegalSelectedCount": 0,
+        "providerRequests": -9
+      }
+    },
+    "motorcycle": {
+      "phase443": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 10,
+        "fastTotals": {
+          "meters": 92675,
+          "seconds": 17839,
+          "paveMeters": 16060,
+          "confirmedPaveMeters": 11802
+        },
+        "safeTotals": {
+          "meters": 99712,
+          "seconds": 18959,
+          "paveMeters": 10940,
+          "confirmedPaveMeters": 7309,
+          "weightedPaveMeters": 9669,
+          "unknownMeters": 1528,
+          "unknownPercent": 1.53,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 97868,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 5120,
+          "extraSecondsVsFast": 1120,
+          "extraMetersVsFast": 7037,
+          "secondsPerPaveMeterSaved": 0.219
+        },
+        "resources": {
+          "providerRequestsTotal": 90,
+          "liveRequestsTotal": 84,
+          "computeMsP50": 6841,
+          "computeMsP95": 7937,
+          "computeMsMax": 7937,
+          "totalCpuMs": 5423,
+          "peakRssMb": 336.7
+        }
+      },
+      "phase445": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 11,
+        "fastTotals": {
+          "meters": 92675,
+          "seconds": 17839,
+          "paveMeters": 16060,
+          "confirmedPaveMeters": 11802
+        },
+        "safeTotals": {
+          "meters": 99427,
+          "seconds": 19227,
+          "paveMeters": 9984,
+          "confirmedPaveMeters": 6203,
+          "weightedPaveMeters": 8661,
+          "unknownMeters": 1643,
+          "unknownPercent": 1.65,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 97467,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 6076,
+          "extraSecondsVsFast": 1388,
+          "extraMetersVsFast": 6752,
+          "secondsPerPaveMeterSaved": 0.228
+        },
+        "resources": {
+          "providerRequestsTotal": 78,
+          "liveRequestsTotal": 0,
+          "computeMsP50": 134,
+          "computeMsP95": 252,
+          "computeMsMax": 252,
+          "totalCpuMs": 3033,
+          "peakRssMb": 440.9
+        }
+      },
+      "deltas": {
+        "paveMeters": -956,
+        "confirmedPaveMeters": -1106,
+        "weightedPaveMeters": -1008,
+        "unknownMeters": 115,
+        "distanceMeters": -285,
+        "seconds": 268,
+        "uTurns": 0,
+        "illegalSelectedCount": 0,
+        "providerRequests": -12
+      }
+    },
+    "bicycle": {
+      "phase443": {
+        "totalCases": 20,
+        "succeeded": 19,
+        "failed": 1,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 15,
+        "fastTotals": {
+          "meters": 68226,
+          "seconds": 14694,
+          "paveMeters": 19948,
+          "confirmedPaveMeters": 12561
+        },
+        "safeTotals": {
+          "meters": 78064,
+          "seconds": 16920,
+          "paveMeters": 9825,
+          "confirmedPaveMeters": 5302,
+          "weightedPaveMeters": 8243,
+          "unknownMeters": 3149,
+          "unknownPercent": 4.03,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 74666,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 10123,
+          "extraSecondsVsFast": 2226,
+          "extraMetersVsFast": 9838,
+          "secondsPerPaveMeterSaved": 0.22
+        },
+        "resources": {
+          "providerRequestsTotal": 69,
+          "liveRequestsTotal": 66,
+          "computeMsP50": 2341,
+          "computeMsP95": 6944,
+          "computeMsMax": 6944,
+          "totalCpuMs": 4016,
+          "peakRssMb": 344.7
+        }
+      },
+      "phase445": {
+        "totalCases": 20,
+        "succeeded": 19,
+        "failed": 1,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 15,
+        "fastTotals": {
+          "meters": 68226,
+          "seconds": 14694,
+          "paveMeters": 19948,
+          "confirmedPaveMeters": 12561
+        },
+        "safeTotals": {
+          "meters": 78947,
+          "seconds": 17064,
+          "paveMeters": 8857,
+          "confirmedPaveMeters": 5231,
+          "weightedPaveMeters": 7590,
+          "unknownMeters": 2852,
+          "unknownPercent": 3.61,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 75853,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 11091,
+          "extraSecondsVsFast": 2370,
+          "extraMetersVsFast": 10721,
+          "secondsPerPaveMeterSaved": 0.214
+        },
+        "resources": {
+          "providerRequestsTotal": 61,
+          "liveRequestsTotal": 0,
+          "computeMsP50": 82,
+          "computeMsP95": 195,
+          "computeMsMax": 195,
+          "totalCpuMs": 1907,
+          "peakRssMb": 440.9
+        }
+      },
+      "deltas": {
+        "paveMeters": -968,
+        "confirmedPaveMeters": -71,
+        "weightedPaveMeters": -653,
+        "unknownMeters": -297,
+        "distanceMeters": 883,
+        "seconds": 144,
+        "uTurns": 0,
+        "illegalSelectedCount": 0,
+        "providerRequests": -8
+      }
+    }
+  },
+  "stability": {
+    "phase443": {
+      "evaluatedPairs": 12,
+      "sameCorridorCount": 4,
+      "corridorStabilityPercent": 33.3,
+      "maxAbsPaveDeltaMeters": 559,
+      "pairs": [
+        {
+          "id": "castello-porta-venezia~shift",
+          "mode": "car",
+          "sameCorridor": false,
+          "paveDeltaMeters": -29,
+          "secondsDelta": -207
+        },
+        {
+          "id": "castello-porta-venezia~shift",
+          "mode": "motorcycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": -29,
+          "secondsDelta": -270
+        },
+        {
+          "id": "castello-porta-venezia~shift",
+          "mode": "bicycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 164,
+          "secondsDelta": -150
+        },
+        {
+          "id": "santambrogio-san-babila~shift",
+          "mode": "car",
+          "sameCorridor": true,
+          "paveDeltaMeters": 0,
+          "secondsDelta": 4
+        },
+        {
+          "id": "santambrogio-san-babila~shift",
+          "mode": "motorcycle",
+          "sameCorridor": true,
+          "paveDeltaMeters": 0,
+          "secondsDelta": 4
+        },
+        {
+          "id": "santambrogio-san-babila~shift",
+          "mode": "bicycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 279,
+          "secondsDelta": -313
+        },
+        {
+          "id": "brera-santa-sofia~shift",
+          "mode": "car",
+          "sameCorridor": false,
+          "paveDeltaMeters": 44,
+          "secondsDelta": 14
+        },
+        {
+          "id": "brera-santa-sofia~shift",
+          "mode": "motorcycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 43,
+          "secondsDelta": 14
+        },
+        {
+          "id": "brera-santa-sofia~shift",
+          "mode": "bicycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 559,
+          "secondsDelta": -175
+        },
+        {
+          "id": "corso-magenta-cordusio~shift",
+          "mode": "car",
+          "sameCorridor": true,
+          "paveDeltaMeters": -6,
+          "secondsDelta": -1
+        },
+        {
+          "id": "corso-magenta-cordusio~shift",
+          "mode": "motorcycle",
+          "sameCorridor": true,
+          "paveDeltaMeters": -6,
+          "secondsDelta": -1
+        },
+        {
+          "id": "corso-magenta-cordusio~shift",
+          "mode": "bicycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 526,
+          "secondsDelta": 32
+        }
+      ]
+    },
+    "phase445": {
+      "evaluatedPairs": 12,
+      "sameCorridorCount": 4,
+      "corridorStabilityPercent": 33.3,
+      "maxAbsPaveDeltaMeters": 526,
+      "pairs": [
+        {
+          "id": "castello-porta-venezia~shift",
+          "mode": "car",
+          "sameCorridor": false,
+          "paveDeltaMeters": 32,
+          "secondsDelta": -254
+        },
+        {
+          "id": "castello-porta-venezia~shift",
+          "mode": "motorcycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 32,
+          "secondsDelta": -317
+        },
+        {
+          "id": "castello-porta-venezia~shift",
+          "mode": "bicycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 164,
+          "secondsDelta": -150
+        },
+        {
+          "id": "santambrogio-san-babila~shift",
+          "mode": "car",
+          "sameCorridor": true,
+          "paveDeltaMeters": 0,
+          "secondsDelta": 4
+        },
+        {
+          "id": "santambrogio-san-babila~shift",
+          "mode": "motorcycle",
+          "sameCorridor": true,
+          "paveDeltaMeters": 0,
+          "secondsDelta": 4
+        },
+        {
+          "id": "santambrogio-san-babila~shift",
+          "mode": "bicycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 279,
+          "secondsDelta": -313
+        },
+        {
+          "id": "brera-santa-sofia~shift",
+          "mode": "car",
+          "sameCorridor": false,
+          "paveDeltaMeters": 44,
+          "secondsDelta": 14
+        },
+        {
+          "id": "brera-santa-sofia~shift",
+          "mode": "motorcycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 44,
+          "secondsDelta": 14
+        },
+        {
+          "id": "brera-santa-sofia~shift",
+          "mode": "bicycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 245,
+          "secondsDelta": 63
+        },
+        {
+          "id": "corso-magenta-cordusio~shift",
+          "mode": "car",
+          "sameCorridor": true,
+          "paveDeltaMeters": -6,
+          "secondsDelta": -1
+        },
+        {
+          "id": "corso-magenta-cordusio~shift",
+          "mode": "motorcycle",
+          "sameCorridor": true,
+          "paveDeltaMeters": -6,
+          "secondsDelta": -1
+        },
+        {
+          "id": "corso-magenta-cordusio~shift",
+          "mode": "bicycle",
+          "sameCorridor": false,
+          "paveDeltaMeters": 526,
+          "secondsDelta": 32
+        }
+      ]
+    }
+  },
+  "changedCases": [
+    {
+      "id": "brera-darsena",
+      "mode": "motorcycle",
+      "pave443": 420,
+      "pave445": 420,
+      "deltaPave": 0,
+      "confirmed443": 394,
+      "confirmed445": 394,
+      "deltaConfirmed": 0,
+      "meters443": 6113,
+      "meters445": 6113,
+      "deltaMeters": 0,
+      "seconds443": 1216,
+      "seconds445": 1216,
+      "deltaSeconds": 0,
+      "unknown443": 25,
+      "unknown445": 25,
+      "deltaUnknown": 0,
+      "calls443": 6,
+      "calls445": 2,
+      "deltaCalls": -4
+    },
+    {
+      "id": "brera-darsena",
+      "mode": "bicycle",
+      "pave443": 600,
+      "pave445": 359,
+      "deltaPave": -241,
+      "confirmed443": 192,
+      "confirmed445": 109,
+      "deltaConfirmed": -83,
+      "meters443": 4284,
+      "meters445": 4248,
+      "deltaMeters": -36,
+      "seconds443": 885,
+      "seconds445": 872,
+      "deltaSeconds": -13,
+      "unknown443": 0,
+      "unknown445": 31,
+      "deltaUnknown": 31,
+      "calls443": 3,
+      "calls445": 2,
+      "deltaCalls": -1
+    },
+    {
+      "id": "castello-porta-venezia",
+      "mode": "car",
+      "pave443": 383,
+      "pave445": 322,
+      "deltaPave": -61,
+      "confirmed443": 383,
+      "confirmed445": 2,
+      "deltaConfirmed": -381,
+      "meters443": 5353,
+      "meters445": 5102,
+      "deltaMeters": -251,
+      "seconds443": 935,
+      "seconds445": 982,
+      "deltaSeconds": 47,
+      "unknown443": 0,
+      "unknown445": 9,
+      "deltaUnknown": 9,
+      "calls443": 2,
+      "calls445": 2,
+      "deltaCalls": 0
+    },
+    {
+      "id": "castello-porta-venezia",
+      "mode": "motorcycle",
+      "pave443": 383,
+      "pave445": 322,
+      "deltaPave": -61,
+      "confirmed443": 383,
+      "confirmed445": 2,
+      "deltaConfirmed": -381,
+      "meters443": 5353,
+      "meters445": 5102,
+      "deltaMeters": -251,
+      "seconds443": 935,
+      "seconds445": 982,
+      "deltaSeconds": 47,
+      "unknown443": 0,
+      "unknown445": 9,
+      "deltaUnknown": 9,
+      "calls443": 2,
+      "calls445": 2,
+      "deltaCalls": 0
+    },
+    {
+      "id": "cordusio-porta-romana",
+      "mode": "car",
+      "pave443": 1200,
+      "pave445": 1200,
+      "deltaPave": 0,
+      "confirmed443": 671,
+      "confirmed445": 671,
+      "deltaConfirmed": 0,
+      "meters443": 6193,
+      "meters445": 6193,
+      "deltaMeters": 0,
+      "seconds443": 1319,
+      "seconds445": 1319,
+      "deltaSeconds": 0,
+      "unknown443": 0,
+      "unknown445": 0,
+      "deltaUnknown": 0,
+      "calls443": 6,
+      "calls445": 3,
+      "deltaCalls": -3
+    },
+    {
+      "id": "cordusio-porta-romana",
+      "mode": "bicycle",
+      "pave443": 1498,
+      "pave445": 1110,
+      "deltaPave": -388,
+      "confirmed443": 422,
+      "confirmed445": 483,
+      "deltaConfirmed": 61,
+      "meters443": 3370,
+      "meters445": 4327,
+      "deltaMeters": 957,
+      "seconds443": 709,
+      "seconds445": 904,
+      "deltaSeconds": 195,
+      "unknown443": 11,
+      "unknown445": 0,
+      "deltaUnknown": -11,
+      "calls443": 6,
+      "calls445": 2,
+      "deltaCalls": -4
+    },
+    {
+      "id": "arco-pace-duomo",
+      "mode": "car",
+      "pave443": 496,
+      "pave445": 489,
+      "deltaPave": -7,
+      "confirmed443": 400,
+      "confirmed445": 427,
+      "deltaConfirmed": 27,
+      "meters443": 5423,
+      "meters445": 5968,
+      "deltaMeters": 545,
+      "seconds443": 1301,
+      "seconds445": 1218,
+      "deltaSeconds": -83,
+      "unknown443": 89,
+      "unknown445": 28,
+      "deltaUnknown": -61,
+      "calls443": 6,
+      "calls445": 3,
+      "deltaCalls": -3
+    },
+    {
+      "id": "arco-pace-duomo",
+      "mode": "motorcycle",
+      "pave443": 780,
+      "pave445": 489,
+      "deltaPave": -291,
+      "confirmed443": 718,
+      "confirmed445": 427,
+      "deltaConfirmed": -291,
+      "meters443": 5795,
+      "meters445": 5968,
+      "deltaMeters": 173,
+      "seconds443": 1181,
+      "seconds445": 1218,
+      "deltaSeconds": 37,
+      "unknown443": 0,
+      "unknown445": 28,
+      "deltaUnknown": 28,
+      "calls443": 5,
+      "calls445": 3,
+      "deltaCalls": -2
+    },
+    {
+      "id": "brera-santa-sofia",
+      "mode": "car",
+      "pave443": 1124,
+      "pave445": 827,
+      "deltaPave": -297,
+      "confirmed443": 918,
+      "confirmed445": 622,
+      "deltaConfirmed": -296,
+      "meters443": 5127,
+      "meters445": 4555,
+      "deltaMeters": -572,
+      "seconds443": 1175,
+      "seconds445": 1154,
+      "deltaSeconds": -21,
+      "unknown443": 24,
+      "unknown445": 79,
+      "deltaUnknown": 55,
+      "calls443": 6,
+      "calls445": 3,
+      "deltaCalls": -3
+    },
+    {
+      "id": "brera-santa-sofia",
+      "mode": "motorcycle",
+      "pave443": 1431,
+      "pave445": 827,
+      "deltaPave": -604,
+      "confirmed443": 1056,
+      "confirmed445": 622,
+      "deltaConfirmed": -434,
+      "meters443": 4762,
+      "meters445": 4555,
+      "deltaMeters": -207,
+      "seconds443": 970,
+      "seconds445": 1154,
+      "deltaSeconds": 184,
+      "unknown443": 1,
+      "unknown445": 79,
+      "deltaUnknown": 78,
+      "calls443": 6,
+      "calls445": 3,
+      "deltaCalls": -3
+    },
+    {
+      "id": "cadorna-cinque-giornate",
+      "mode": "bicycle",
+      "pave443": 436,
+      "pave445": 322,
+      "deltaPave": -114,
+      "confirmed443": 91,
+      "confirmed445": 2,
+      "deltaConfirmed": -89,
+      "meters443": 4240,
+      "meters445": 4212,
+      "deltaMeters": -28,
+      "seconds443": 901,
+      "seconds445": 899,
+      "deltaSeconds": -2,
+      "unknown443": 313,
+      "unknown445": 0,
+      "deltaUnknown": -313,
+      "calls443": 5,
+      "calls445": 2,
+      "deltaCalls": -3
+    },
+    {
+      "id": "porta-garibaldi-missori",
+      "mode": "motorcycle",
+      "pave443": 996,
+      "pave445": 996,
+      "deltaPave": 0,
+      "confirmed443": 731,
+      "confirmed445": 731,
+      "deltaConfirmed": 0,
+      "meters443": 6526,
+      "meters445": 6526,
+      "deltaMeters": 0,
+      "seconds443": 1372,
+      "seconds445": 1372,
+      "deltaSeconds": 0,
+      "unknown443": 0,
+      "unknown445": 0,
+      "deltaUnknown": 0,
+      "calls443": 6,
+      "calls445": 3,
+      "deltaCalls": -3
+    },
+    {
+      "id": "porta-garibaldi-missori",
+      "mode": "bicycle",
+      "pave443": 659,
+      "pave445": 434,
+      "deltaPave": -225,
+      "confirmed443": 394,
+      "confirmed445": 434,
+      "deltaConfirmed": 40,
+      "meters443": 5418,
+      "meters445": 5408,
+      "deltaMeters": -10,
+      "seconds443": 1212,
+      "seconds445": 1176,
+      "deltaSeconds": -36,
+      "unknown443": 68,
+      "unknown445": 64,
+      "deltaUnknown": -4,
+      "calls443": 2,
+      "calls445": 2,
+      "deltaCalls": 0
+    }
+  ]
+}

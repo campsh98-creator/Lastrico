@@ -39,7 +39,7 @@ import {
   shouldRefineDuplicateWithStone,
   stopsOnlyWhenClean,
 } from "@/lib/surface-aware-routing";
-import { fetchValhallaCustomizedRoute, fetchValhallaRouteExcluding, normalizedHeading, withProviderTimeout, type ProviderMeter } from "@/lib/routing-providers";
+import { fetchValhallaCustomizedRoute, fetchValhallaCustomizedRoutes, fetchValhallaRouteExcluding, normalizedHeading, withProviderTimeout, type ProviderMeter } from "@/lib/routing-providers";
 import { TrafficSession } from "@/lib/traffic/session";
 import type { RouteTraffic } from "@/lib/traffic/flow";
 import { buildRoughSections } from "@/lib/rough-sections";
@@ -876,29 +876,35 @@ export async function GET(request: NextRequest) {
           roughSlicesCount: factors.length,
           penalizedMeters: totalPenalizedMeters,
         };
-        // The established penalised search; in Milan its candidate stays in the pool unless it adds confirmed stone.
+        // The established penalised search; planner requests also ask for alternates (A2-alt2), keeping maxSlices = 4,
+        // and each candidate stays in the pool unless it adds confirmed stone.
         surfaceAwareAttempted = true;
-        const first = await fetchValhallaCustomizedRoute(
+        const firstBatch = await fetchValhallaCustomizedRoutes(
           [start, end],
           mode,
           [...factors, ...trafficFactors],
+          !navigationRequest,
           Math.min(deadline - 2_000, Date.now() + 3_500),
           request.signal,
           meter,
         );
+        const first = firstBatch[0] ?? null;
         if (!first) surfaceAwareFailed = true;
         if (first) {
-          await ensureRouteCovered(first.coordinates);
-          await adoptTraffic(first);
+          await ensureRouteCovered(firstBatch.flatMap((route) => route.coordinates));
+          await adoptTraffic(...firstBatch);
           // Phase 4.25: penalising only the fastest route's stones often moved the provider onto a
           // parallel stone street (Milan benchmark: the median penalised candidate kept all its
           // confirmed pavé). When it still keeps half the stone, a refinement also penalises the
           // stones seen on the other legal provider routes and on that candidate. It runs after the
           // established detours, and only if they too leave half the stone: it only adds a
           // candidate. Every shape is provider geometry, so Valhalla can walk it.
+          for (const candidateRoute of firstBatch) {
+            const candidateScored = scoredCandidate(candidateRoute, "surface-aware-valhalla");
+            if (keepsPenalisedRoute(candidateScored)) surfaceAwareRoutes.push(candidateRoute);
+            else surfaceAwareDiscarded += 1;
+          }
           const firstScored = scoredCandidate(first, "surface-aware-valhalla");
-          if (keepsPenalisedRoute(firstScored)) surfaceAwareRoutes.push(first);
-          else surfaceAwareDiscarded += 1;
           firstDuplicatesBaseWithStone = shouldRefineDuplicateWithStone(
             area.id,
             navigationRequest,

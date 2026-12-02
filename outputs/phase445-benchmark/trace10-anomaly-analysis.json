@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-12-02T15:11:14.234Z",
+  "privacyNote": "Strictly offline aggregate analysis of trace-10 r1. Zero coordinates, street names, filenames, or timestamps.",
+  "trace10R1": {
+    "recordedObjective": "fast",
+    "antiPaveStatus": "no-pave",
+    "candidates": [
+      {
+        "index": 0,
+        "source": "base-1",
+        "meters": 21016,
+        "seconds": 885,
+        "avgKmh": 85.5,
+        "confirmedPave": 0,
+        "weightedPave": 0,
+        "recordedUnknownMeters": 19183,
+        "uTurns": 0,
+        "legal": true,
+        "recordedVerdict": "fastest"
+      },
+      {
+        "index": 1,
+        "source": "base-3",
+        "meters": 10324,
+        "seconds": 1093,
+        "avgKmh": 34,
+        "confirmedPave": 0,
+        "weightedPave": 0,
+        "recordedUnknownMeters": 4151,
+        "uTurns": 0,
+        "legal": true,
+        "recordedVerdict": "risk-reduction-too-small"
+      },
+      {
+        "index": 2,
+        "source": "base-2",
+        "meters": 17043,
+        "seconds": 1141,
+        "avgKmh": 53.8,
+        "confirmedPave": 0,
+        "weightedPave": 0,
+        "recordedUnknownMeters": 13447,
+        "uTurns": 0,
+        "legal": true,
+        "recordedVerdict": "dominated"
+      }
+    ],
+    "longRouteScoring": {
+      "phase442Static": {
+        "totalMeters": 20946,
+        "smoothMeters": 1763,
+        "paveMeters": 0,
+        "unknownMeters": 19183,
+        "matchedFeatures": 11
+      },
+      "phase443D1": {
+        "totalMeters": 20946,
+        "smoothMeters": 20936,
+        "paveMeters": 0,
+        "unknownMeters": 10,
+        "matchedFeatures": 64,
+        "d1TilesLoaded": 31
+      }
+    },
+    "shorterRouteRule": {
+      "savedMeters": 10692,
+      "savedShare": 0.509,
+      "extraSeconds": 208,
+      "extraShare": 0.235,
+      "savedMetersPerExtraMinute": 3084,
+      "selectedInPhase442": true,
+      "phase443UnknownSensitivitySweep": [
+        {
+          "shortUnknownMeters": 0,
+          "fastUnknownMeters": 10,
+          "selected": true
+        },
+        {
+          "shortUnknownMeters": 10,
+          "fastUnknownMeters": 10,
+          "selected": true
+        },
+        {
+          "shortUnknownMeters": 11,
+          "fastUnknownMeters": 10,
+          "selected": false
+        },
+        {
+          "shortUnknownMeters": 25,
+          "fastUnknownMeters": 10,
+          "selected": false
+        },
+        {
+          "shortUnknownMeters": 50,
+          "fastUnknownMeters": 10,
+          "selected": false
+        },
+        {
+          "shortUnknownMeters": 100,
+          "fastUnknownMeters": 10,
+          "selected": false
+        },
+        {
+          "shortUnknownMeters": 200,
+          "fastUnknownMeters": 10,
+          "selected": false
+        },
+        {
+          "shortUnknownMeters": 500,
+          "fastUnknownMeters": 10,
+          "selected": false
+        },
+        {
+          "shortUnknownMeters": 4151,
+          "fastUnknownMeters": 10,
+          "selected": false
+        }
+      ],
+      "note": "Recorded trace JSON stores coordinates only for the active route (21 km), not for rejected alternates (10.3 km). Under D1, 21 km motorway loop drops from 19,183 m to 10 m unknown (99.95% asphalt coverage); noWorseThan rejects 10.3 km if its unknownMeters > 10 m."
+    }
+  },
+  "milanCorpusAnomaliesA0": []
+}
