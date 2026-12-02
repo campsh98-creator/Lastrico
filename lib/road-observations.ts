@@ -18,6 +18,26 @@ export type ObservationKind = (typeof OBSERVATION_KINDS)[number];
 export const OBSERVATION_CHANNELS = ["community-report", "gps-roughness", "photo", "imagery-review"] as const;
 export type ObservationChannel = (typeof OBSERVATION_CHANNELS)[number];
 
+export const OBSERVATION_LICENSES = ["CC0-1.0", "CC-BY-SA-4.0", "ODbL-1.0", "user-contributed"] as const;
+export type ObservationLicense = (typeof OBSERVATION_LICENSES)[number];
+
+export const OBSERVATION_VERIFICATION_STATUSES = ["pending", "probable", "unknown"] as const;
+export type ObservationVerificationStatus = (typeof OBSERVATION_VERIFICATION_STATUSES)[number];
+
+export const INFERRED_ROUGHNESS_TIERS = ["smooth_ride", "moderate_roughness", "rough_continuous"] as const;
+export type InferredRoughnessTier = (typeof INFERRED_ROUGHNESS_TIERS)[number];
+
+/**
+ * Physical accelerometer/vibration telemetry derived from foreground sensor sampling.
+ * Strictly separates measured ISO 2631-1 Wk vibration and inferred roughness from pavement material (`null`),
+ * because degraded asphalt and sett/cobblestone overlap in vertical vibration energy.
+ */
+export type PhysicalRoughnessSignal = {
+  measuredVibrationWkRms: number;
+  inferredRoughness: InferredRoughnessTier;
+  material: null;
+};
+
 export type RoadObservation = {
   /** Opaque, unique per observation. */
   id: string;
@@ -27,6 +47,12 @@ export type RoadObservation = {
   end?: Coordinate;
   /** When it was observed (ISO 8601). */
   observedAt: string;
+  /** Licensing provenance for legal reuse/redistribution. */
+  license?: ObservationLicense;
+  /** Never self-promotes to "verified": field verification requires explicit operator review. */
+  verificationStatus?: ObservationVerificationStatus;
+  /** Optional physical vibration summary, kept distinct from pavement material. */
+  physicalSignal?: PhysicalRoughnessSignal;
   provenance: {
     channel: ObservationChannel;
     /** Opaque salted hash of the reporter or device; never a name or an account. */
@@ -84,11 +110,53 @@ export function observationConfidence(observation: RoadObservation, now: number)
 
 export type Validation =
   | { ok: true; confidence: ConfidenceParts }
-  | { ok: false; reason: "unknown-kind" | "unknown-channel" | "bad-time" | "future" | "too-old" | "outside-service-area" | "inaccurate" | "stretch-too-long" | "no-reporter" };
+  | {
+    ok: false;
+    reason:
+      | "unknown-kind"
+      | "unknown-channel"
+      | "unknown-license"
+      | "cannot-self-verify"
+      | "unknown-verification-status"
+      | "invalid-physical-signal"
+      | "sensor-cannot-claim-material"
+      | "bad-time"
+      | "future"
+      | "too-old"
+      | "outside-service-area"
+      | "inaccurate"
+      | "stretch-too-long"
+      | "no-reporter";
+  };
 
 export function validateObservation(observation: RoadObservation, now: number): Validation {
   if (!OBSERVATION_KINDS.includes(observation.kind)) return { ok: false, reason: "unknown-kind" };
   if (!OBSERVATION_CHANNELS.includes(observation.provenance.channel)) return { ok: false, reason: "unknown-channel" };
+  if (
+    observation.provenance.channel === "gps-roughness"
+    && (observation.kind === "pave" || observation.kind === "rough_cobblestone" || observation.kind === "recently_asphalted")
+  ) {
+    return { ok: false, reason: "sensor-cannot-claim-material" };
+  }
+  if (observation.license !== undefined && !OBSERVATION_LICENSES.includes(observation.license)) {
+    return { ok: false, reason: "unknown-license" };
+  }
+  if (observation.verificationStatus !== undefined) {
+    if (typeof observation.verificationStatus === "string" && observation.verificationStatus.trim().toLowerCase() === "verified") {
+      return { ok: false, reason: "cannot-self-verify" };
+    }
+    if (!OBSERVATION_VERIFICATION_STATUSES.includes(observation.verificationStatus)) {
+      return { ok: false, reason: "unknown-verification-status" };
+    }
+  }
+  if (observation.physicalSignal !== undefined) {
+    const sig = observation.physicalSignal;
+    if (!sig || typeof sig !== "object" || !Number.isFinite(sig.measuredVibrationWkRms) || sig.measuredVibrationWkRms < 0
+      || !INFERRED_ROUGHNESS_TIERS.includes(sig.inferredRoughness)) {
+      return { ok: false, reason: "invalid-physical-signal" };
+    }
+    if (sig.material !== null) return { ok: false, reason: "sensor-cannot-claim-material" };
+  }
   if (!observation.provenance.reporter) return { ok: false, reason: "no-reporter" };
   const at = Date.parse(observation.observedAt);
   if (!Number.isFinite(at)) return { ok: false, reason: "bad-time" };
