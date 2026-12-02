@@ -61,8 +61,9 @@ try {
       unknownMeters: 0,
       probableSmoothMeters: 0,
       inferredProbableRoughMeters: 0,
-      verifiedMeters: 0,
-      probableMeters: 0,
+      fieldVerifiedMeters: 0,
+      osmClassifiedMeters: 0,
+      aiPredictedMeters: 0,
       genuinelyUnknownMeters: 0,
       timedClosureMeters: 0,
       embeddedRailsMeters: 0,
@@ -114,9 +115,12 @@ try {
       const score = scoreRoadIntelligence(route.coordinates, indexToScore, matchMeters, mode, false, departure ? { departure } : undefined);
       const inferredRough = Math.min(score.probableMeters, score.inferredProbableRoughMeters ?? 0);
       const probSmooth = Math.min(score.unknownMeters, score.probableSmoothMeters ?? 0);
-      const verifiedMeters = score.confirmedMeters + score.smoothMeters + score.unpavedMeters + Math.max(0, score.probableMeters - inferredRough);
-      const probableMeters = inferredRough + probSmooth;
-      const genuinelyUnknownMeters = Math.max(0, score.unknownMeters - probSmooth);
+      const {
+        fieldVerifiedMeters,
+        osmClassifiedMeters,
+        aiPredictedMeters,
+        unknownMeters: genuinelyUnknownMeters,
+      } = score.evidenceSeparation;
 
       summary.routeCount += 1;
       summary.totals.totalMeters += score.totalMeters;
@@ -127,8 +131,9 @@ try {
       summary.totals.unknownMeters += score.unknownMeters;
       summary.totals.probableSmoothMeters += probSmooth;
       summary.totals.inferredProbableRoughMeters += inferredRough;
-      summary.totals.verifiedMeters += verifiedMeters;
-      summary.totals.probableMeters += probableMeters;
+      summary.totals.fieldVerifiedMeters += fieldVerifiedMeters;
+      summary.totals.osmClassifiedMeters += osmClassifiedMeters;
+      summary.totals.aiPredictedMeters += aiPredictedMeters;
       summary.totals.genuinelyUnknownMeters += genuinelyUnknownMeters;
       summary.totals.timedClosureMeters += score.timedClosureMeters ?? 0;
       summary.totals.embeddedRailsMeters += score.embeddedRailsMeters;
@@ -142,14 +147,18 @@ try {
         probablePaveMeters: score.probableMeters,
         unpavedMeters: score.unpavedMeters,
         unknownMeters: score.unknownMeters,
-        verifiedMeters,
-        probableMeters,
+        fieldVerifiedMeters,
+        osmClassifiedMeters,
+        aiPredictedMeters,
         genuinelyUnknownMeters,
         timedClosureMeters: score.timedClosureMeters ?? 0,
         d1TilesLoaded: d1TilesForRoute,
         probablePredictionsLoaded: predsForRoute,
-        knownCoveragePercent: score.totalMeters > 0 ? Number(((verifiedMeters / score.totalMeters) * 100).toFixed(2)) : 0,
+        fieldVerifiedPercent: score.totalMeters > 0 ? Number(((fieldVerifiedMeters / score.totalMeters) * 100).toFixed(2)) : 0,
+        osmClassifiedPercent: score.totalMeters > 0 ? Number(((osmClassifiedMeters / score.totalMeters) * 100).toFixed(2)) : 0,
+        aiPredictedPercent: score.totalMeters > 0 ? Number(((aiPredictedMeters / score.totalMeters) * 100).toFixed(2)) : 0,
         unknownPercent: score.totalMeters > 0 ? Number(((score.unknownMeters / score.totalMeters) * 100).toFixed(2)) : 0,
+        genuinelyUnknownPercent: score.totalMeters > 0 ? Number(((genuinelyUnknownMeters / score.totalMeters) * 100).toFixed(2)) : 0,
         matchedFeatures: score.matchedFeatures,
       });
     }
@@ -159,7 +168,9 @@ try {
   const t = summary.totals;
   t.d1TilesLoaded = uniqueD1Tiles.size;
   t.probablePredictionsLoaded = uniquePreds.size;
-  t.knownCoveragePercent = t.totalMeters > 0 ? Number(((t.verifiedMeters / t.totalMeters) * 100).toFixed(2)) : 0;
+  t.fieldVerifiedPercent = t.totalMeters > 0 ? Number(((t.fieldVerifiedMeters / t.totalMeters) * 100).toFixed(2)) : 0;
+  t.osmClassifiedPercent = t.totalMeters > 0 ? Number(((t.osmClassifiedMeters / t.totalMeters) * 100).toFixed(2)) : 0;
+  t.aiPredictedPercent = t.totalMeters > 0 ? Number(((t.aiPredictedMeters / t.totalMeters) * 100).toFixed(2)) : 0;
   t.unknownPercent = t.totalMeters > 0 ? Number(((t.unknownMeters / t.totalMeters) * 100).toFixed(2)) : 0;
   t.genuinelyUnknownPercent = t.totalMeters > 0 ? Number(((t.genuinelyUnknownMeters / t.totalMeters) * 100).toFixed(2)) : 0;
 

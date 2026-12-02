@@ -10,17 +10,28 @@ import type {
 import type { DepartureTime } from "./access-conditions.ts";
 import { ztlVerdict } from "./ztl-access.ts";
 
+export type EvidenceSeparation = {
+  /** Metres backed by verified field observations or verified community reports (`community_verified`). */
+  fieldVerifiedMeters: number;
+  /** Metres classified by OpenStreetMap / municipal map tags (`osm_curated`, `osm_default`, `official_municipal`), NOT field-verified. */
+  osmClassifiedMeters: number;
+  /** Metres inferred by unverified AI/heuristic surface predictions (`inferred_heuristic`: probable rough + probable smooth). */
+  aiPredictedMeters: number;
+  /** Metres without field verification, OSM surface tag, or AI prediction. Never assumed smooth. */
+  unknownMeters: number;
+};
+
 export type RoadIntelligenceScore = {
   totalMeters: number;
   /** Distance on rough surfaces (confirmed + probable) */
   paveMeters: number;
   /** Distance weighted by roughness factor (1.0 for sett, 0.65 for paving_stones) */
   weightedPaveMeters: number;
-  /** Distance on confirmed rough stone (sett, cobblestone) */
+  /** Distance on confirmed-tag rough stone (sett, cobblestone) */
   confirmedMeters: number;
-  /** Distance on probable stone (paving_stones) */
+  /** Distance on probable stone (paving_stones or inferred rough) */
   probableMeters: number;
-  /** Distance on confirmed smooth surfaces (asphalt, concrete) */
+  /** Distance on OSM/verified smooth surfaces (asphalt, concrete) */
   smoothMeters: number;
   /** Distance on known loose/unpaved surfaces, distinct from smooth or rough stone */
   unpavedMeters: number;
@@ -36,6 +47,8 @@ export type RoadIntelligenceScore = {
   probableSmoothMeters?: number;
   /** Distance with unverified AI/heuristic probable rough signal (subset of probableMeters). */
   inferredProbableRoughMeters?: number;
+  /** Strict provenance separation: field-verified ≠ OSM-classified ≠ AI-predicted ≠ unknown. */
+  evidenceSeparation: EvidenceSeparation;
   /** Percentage of route with known surface evidence (rough, smooth or unpaved) */
   matchedCoveragePercent: number;
   /** Distance along dedicated or segregated cycling infrastructure */
@@ -528,6 +541,7 @@ export function scoreRoadIntelligence(
   let smoothMeters = 0;
   let probableSmoothMeters = 0;
   let inferredProbableRoughMeters = 0;
+  let fieldVerifiedRaw = 0;
   let unpavedMeters = 0;
   let weightedUnpavedMeters = 0;
   let cyclewayMeters = 0;
@@ -758,17 +772,21 @@ export function scoreRoadIntelligence(
         paveMeters += sampleLength;
         weightedPaveMeters += sampleLength * bestWeight;
         confirmedMeters += sampleLength;
+        if (best.surface.authority === "community_verified") fieldVerifiedRaw += sampleLength;
       } else if (best.surfaceCategory === "probable_rough") {
         roughSegmentIndices.add(rIndex);
         paveMeters += sampleLength;
         weightedPaveMeters += sampleLength * bestWeight;
         probableMeters += sampleLength;
         if (best.surface.authority === "inferred_heuristic") inferredProbableRoughMeters += sampleLength;
+        else if (best.surface.authority === "community_verified") fieldVerifiedRaw += sampleLength;
       } else if (best.surfaceCategory === "confirmed_smooth") {
         smoothMeters += sampleLength;
+        if (best.surface.authority === "community_verified") fieldVerifiedRaw += sampleLength;
       } else if (best.surfaceCategory === "unpaved_loose") {
         unpavedMeters += sampleLength;
         weightedUnpavedMeters += sampleLength * bestWeight;
+        if (best.surface.authority === "community_verified") fieldVerifiedRaw += sampleLength;
       } else if (best.surfaceCategory === "unknown" && best.surface.state === "inferred" && best.surface.authority === "inferred_heuristic") {
         probableSmoothMeters += sampleLength;
       }
@@ -798,6 +816,14 @@ export function scoreRoadIntelligence(
   const smoothPercent = roundedTotal > 0 ? Math.round((roundedSmooth / roundedTotal) * 1000) / 10 : 0;
   const matchedCoveragePercent = roundedTotal > 0 ? Math.round((assessedMeters / roundedTotal) * 1000) / 10 : 0;
 
+  const roundedInferredRough = Math.min(roundedProbable, Math.round(inferredProbableRoughMeters));
+  const roundedProbableSmooth = Math.min(unknownMeters, Math.round(probableSmoothMeters));
+  const nonAiAssessed = Math.max(0, assessedMeters - roundedInferredRough);
+  const fieldVerifiedMeters = Math.min(nonAiAssessed, Math.round(fieldVerifiedRaw));
+  const osmClassifiedMeters = Math.max(0, nonAiAssessed - fieldVerifiedMeters);
+  const aiPredictedMeters = roundedInferredRough + roundedProbableSmooth;
+  const evidenceUnknownMeters = Math.max(0, unknownMeters - roundedProbableSmooth);
+
   const confidence = paveMeters > 0
     ? Math.max(0, Math.min(1, (confirmedMeters + probableMeters * 0.65) / paveMeters))
     : (roundedSmooth > 0 ? 1.0 : 0.0);
@@ -816,6 +842,12 @@ export function scoreRoadIntelligence(
     unknownMeters,
     ...(probableSmoothMeters > 0 ? { probableSmoothMeters: Math.round(probableSmoothMeters) } : {}),
     ...(inferredProbableRoughMeters > 0 ? { inferredProbableRoughMeters: Math.round(inferredProbableRoughMeters) } : {}),
+    evidenceSeparation: {
+      fieldVerifiedMeters,
+      osmClassifiedMeters,
+      aiPredictedMeters,
+      unknownMeters: evidenceUnknownMeters,
+    },
     matchedCoveragePercent,
     cyclewayMeters: Math.round(cyclewayMeters),
     embeddedRailsMeters: Math.round(embeddedRailsMeters),

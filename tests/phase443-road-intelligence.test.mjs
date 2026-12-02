@@ -12,7 +12,7 @@ import {
   loadD1RoadTiles,
   loadProbablePredictions,
 } from "../lib/d1-road-tiles.ts";
-import { createRoadIntelligenceIndex, scoreRoadIntelligence } from "../lib/road-intelligence-scoring.ts";
+import { createRoadIntelligenceIndex, EdgeMemo, scoreRoadIntelligence } from "../lib/road-intelligence-scoring.ts";
 import { normalizeOsmFeature } from "../scripts/osm/normalize.mjs";
 import { parseLocalDeparture } from "../lib/access-conditions.ts";
 import { roadEvidenceSource } from "../lib/road-evidence-store.ts";
@@ -73,6 +73,12 @@ test("probable AI predictions never overwrite verified surfaces and never become
   assert.equal(roughScore.confirmedMeters, 0);
   assert.ok(roughScore.probableMeters > 100);
   assert.equal(roughScore.inferredProbableRoughMeters, roughScore.probableMeters);
+  assert.deepEqual(roughScore.evidenceSeparation, {
+    fieldVerifiedMeters: 0,
+    osmClassifiedMeters: 0,
+    aiPredictedMeters: roughScore.probableMeters,
+    unknownMeters: 0,
+  });
 
   // Unknown road + high-confidence smooth prediction => stays unknown surfaceCategory (never confirmed_smooth), tracks probableSmoothMeters separately
   const probableSmooth = applyProbablePrediction(unknownRoad, [smoothPred]);
@@ -82,6 +88,21 @@ test("probable AI predictions never overwrite verified surfaces and never become
   assert.equal(smoothScore.smoothMeters, 0);
   assert.equal(smoothScore.unknownMeters, smoothScore.totalMeters);
   assert.ok((smoothScore.probableSmoothMeters ?? 0) > 100);
+  assert.deepEqual(smoothScore.evidenceSeparation, {
+    fieldVerifiedMeters: 0,
+    osmClassifiedMeters: 0,
+    aiPredictedMeters: smoothScore.probableSmoothMeters,
+    unknownMeters: 0,
+  });
+
+  // OSM-classified asphalt is NOT field-verified
+  const osmScore = scoreRoadIntelligence(coords, createRoadIntelligenceIndex([verifiedAsphalt]), 12, "car");
+  assert.deepEqual(osmScore.evidenceSeparation, {
+    fieldVerifiedMeters: 0,
+    osmClassifiedMeters: osmScore.totalMeters,
+    aiPredictedMeters: 0,
+    unknownMeters: 0,
+  });
 });
 
 test("D1 road_surface_tiles + predictions persist, load with SQLite, and evaluate conditional access", async () => {
@@ -197,8 +218,11 @@ test("/api/routes uses D1 metro tiles outside static bounds and exposes strict e
   assert.equal(body.roadIntelligence.d1TilesStatus, "available");
   assert.ok(body.roadIntelligence.d1TilesLoaded > 0);
   assert.ok(body.fast.smoothSurfaceMeters > 100);
-  assert.equal(body.roadIntelligence.evidenceSeparation.verifiedMeters, body.fast.smoothSurfaceMeters);
-  assert.ok(body.roadIntelligence.evidenceSeparation.probableMeters > 100);
+  assert.equal("verifiedMeters" in body.roadIntelligence.evidenceSeparation, false);
+  assert.equal("probableMeters" in body.roadIntelligence.evidenceSeparation, false);
+  assert.equal(body.roadIntelligence.evidenceSeparation.fieldVerifiedMeters, 0);
+  assert.equal(body.roadIntelligence.evidenceSeparation.osmClassifiedMeters, body.fast.smoothSurfaceMeters);
+  assert.ok(body.roadIntelligence.evidenceSeparation.aiPredictedMeters > 100);
   assert.equal(body.roadIntelligence.evidenceSeparation.unknownMeters, 0);
   assert.equal(metersOutsideSurfaceData(outerCoords, "milan", true), 0);
   assert.ok(metersOutsideSurfaceData(outerCoords, "milan", false) > 200);
@@ -301,4 +325,90 @@ test("verified road_evidence overrides AI probable predictions on D1-only segmen
   } finally {
     db.close();
   }
+});
+
+test("evidenceSeparation distinguishes field-verified, OSM-classified, AI-predicted, and unknown on mixed route", () => {
+  const segA = [[9.265, 45.406], [9.267, 45.406]]; // ~156m field-verified
+  const segB = [[9.267, 45.406], [9.269, 45.406]]; // ~156m OSM-classified
+  const segC = [[9.269, 45.406], [9.271, 45.406]]; // ~156m AI-predicted
+  const segD = [[9.271, 45.406], [9.273, 45.406]]; // ~156m unknown
+  const tile = {
+    area: "milan",
+    tileKey: "926_4540",
+    payload: {
+      v: 1,
+      names: ["Via A", "Via B", "Via C", "Via D"],
+      surfaceVals: ["asphalt"],
+      tagSets: [],
+      tuples: [
+        [960001, 0, [...segA[0], ...segA[1]], 4, 0, -1, 6, 0, 7, 5, -1],
+        [960002, 1, [...segB[0], ...segB[1]], 2, 0, 0, 6, 0, 7, 5, -1],
+        [960003, 2, [...segC[0], ...segC[1]], 4, 0, -1, 6, 0, 7, 5, -1],
+        [960004, 3, [...segD[0], ...segD[1]], 4, 0, -1, 6, 0, 7, 5, -1],
+      ],
+    },
+    segmentCount: 4,
+    knownMeters: 156,
+    unknownMeters: 468,
+    source: "geofabrik:test",
+    license: "ODbL 1.0",
+    sourceTimestamp: "2026-12-01T00:00:00Z",
+    ingestedAt: "2026-12-01T00:00:00Z",
+  };
+  const verifiedEv = [{
+    id: "ev:960001", segmentHash: null, coordinates: segA,
+    material: "sett", status: "verified", source: "survey:field", confidence: 0.95,
+    observedAt: "2026-12-01T00:00:00Z", ingestedAt: "2026-12-01T00:00:00Z",
+  }];
+  const aiPreds = [{
+    id: "ai:960003", area: "milan", tileKey: "927_4540", osmWayId: 960003, segmentHash: null,
+    coordinates: segC, material: "asphalt", verificationStatus: "probable", confidence: 0.92,
+    source: "ai:test", modelVersion: "v1", imageryLicense: "CC BY-SA 4.0",
+    imageCount: 2, observedAt: null, ingestedAt: "2026-12-01T00:00:00Z",
+  }];
+  const overlay = createD1OverlayIndex(createRoadIntelligenceIndex([]), [tile], aiPreds, verifiedEv);
+  const fullRoute = [segA[0], segB[0], segC[0], segD[0], segD[1]];
+  const score = scoreRoadIntelligence(fullRoute, overlay, 12, "car");
+  const sep = score.evidenceSeparation;
+  assert.ok(sep.fieldVerifiedMeters > 100);
+  assert.ok(sep.osmClassifiedMeters > 100);
+  assert.ok(sep.aiPredictedMeters > 100);
+  assert.ok(sep.unknownMeters > 100);
+  assert.equal(sep.fieldVerifiedMeters + sep.osmClassifiedMeters + sep.aiPredictedMeters + sep.unknownMeters, score.totalMeters);
+});
+
+test("addD1Data signals change when tiles load without predictions so EdgeMemo is invalidated", () => {
+  const coords = [[9.265, 45.405], [9.267, 45.405]];
+  const overlay = createD1OverlayIndex(createRoadIntelligenceIndex([]), [], []);
+  const memo = new EdgeMemo();
+
+  const before = scoreRoadIntelligence(coords, overlay, 12, "car", false, { edgeMemo: memo });
+  assert.equal(before.smoothMeters, 0);
+  assert.equal(before.evidenceSeparation.unknownMeters, before.totalMeters);
+
+  const newTile = {
+    area: "milan",
+    tileKey: "926_4540",
+    payload: {
+      v: 1,
+      names: ["Via New D1"],
+      surfaceVals: ["asphalt"],
+      tagSets: [],
+      tuples: [[970001, 0, [...coords[0], ...coords[1]], 2, 0, 0, 6, 0, 7, 5, -1]],
+    },
+    segmentCount: 1,
+    knownMeters: 156,
+    unknownMeters: 0,
+    source: "geofabrik:test",
+    license: "ODbL 1.0",
+    sourceTimestamp: "2026-12-01T00:00:00Z",
+    ingestedAt: "2026-12-01T00:00:00Z",
+  };
+
+  assert.equal(overlay.addD1Data([newTile], []), true);
+  memo.clear();
+  const after = scoreRoadIntelligence(coords, overlay, 12, "car", false, { edgeMemo: memo });
+  assert.ok(after.smoothMeters > 100);
+  assert.equal(after.evidenceSeparation.osmClassifiedMeters, after.smoothMeters);
+  assert.equal(after.evidenceSeparation.unknownMeters, 0);
 });

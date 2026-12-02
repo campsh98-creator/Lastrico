@@ -510,9 +510,9 @@ function hasConditionalTag(rawTags: Record<string, string> | undefined): boolean
 }
 
 /**
- * Request-local overlay merging static tiles + lazy-hydrated D1 Geofabrik OSM tiles +
- * verified community/operator road_evidence + unverified probable AI predictions.
- * Never mutates shared static caches and never lets probable AI predictions overwrite verified evidence.
+ * Request-local overlay merging static tiles + lazy-hydrated D1 Geofabrik OSM tiles (OSM-classified) +
+ * field-verified community/operator road_evidence + unverified probable AI predictions.
+ * Never mutates shared static caches and never lets probable AI predictions overwrite field-verified or OSM-classified evidence.
  */
 export function createD1OverlayIndex(
   baseIndex: RoadIntelligenceIndex,
@@ -581,7 +581,6 @@ export function createD1OverlayIndex(
 
   const ingestData = (tiles: D1RoadTileRecord[], predictions: ProbableSurfacePrediction[]): boolean => {
     let changed = false;
-    let addedPredictions = false;
     for (const tile of tiles) {
       if (d1TileKeys.has(tile.tileKey)) continue;
       d1TileKeys.add(tile.tileKey);
@@ -592,7 +591,6 @@ export function createD1OverlayIndex(
     for (const pred of predictions) {
       if (pred.verificationStatus !== "probable" || !pred.material) continue;
       changed = true;
-      addedPredictions = true;
       if (pred.osmWayId !== null) {
         const list = predByWay.get(pred.osmWayId) ?? [];
         if (!list.some((p) => p.id === pred.id)) {
@@ -619,7 +617,7 @@ export function createD1OverlayIndex(
       }
     }
     if (changed) mergedCellCache.clear();
-    return addedPredictions;
+    return changed;
   };
 
   ingestData(initialTiles, initialPredictions);

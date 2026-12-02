@@ -1267,14 +1267,7 @@ export async function GET(request: NextRequest) {
     });
 
     const expandedSurfaceCoverage = area.id === "milan" && d1TilesStatus === "available" && d1LoadedTileKeys.size > 0;
-    const safeInferredRough = Math.min(safe.surfaceScore.probableMeters, safe.surfaceScore.inferredProbableRoughMeters ?? 0);
-    const safeProbableSmooth = Math.min(safe.surfaceScore.unknownMeters, safe.surfaceScore.probableSmoothMeters ?? 0);
-    const verifiedMeters = safe.surfaceScore.confirmedMeters
-      + safe.surfaceScore.smoothMeters
-      + safe.surfaceScore.unpavedMeters
-      + Math.max(0, safe.surfaceScore.probableMeters - safeInferredRough);
-    const probableMeters = safeInferredRough + safeProbableSmooth;
-    const genuinelyUnknownMeters = Math.max(0, safe.surfaceScore.unknownMeters - safeProbableSmooth);
+    const evidenceSeparation = safe.surfaceScore.evidenceSeparation;
 
     return NextResponse.json({
       area: area.id,
@@ -1302,11 +1295,7 @@ export async function GET(request: NextRequest) {
         d1TilesStatus,
         d1TilesLoaded: d1LoadedTileKeys.size,
         probablePredictionsLoaded,
-        evidenceSeparation: {
-          verifiedMeters,
-          probableMeters,
-          unknownMeters: genuinelyUnknownMeters,
-        },
+        evidenceSeparation,
         ...(expandedSurfaceCoverage || probablePredictionsLoaded > 0 ? {
           attribution: {
             ...(expandedSurfaceCoverage ? { osm: "© OpenStreetMap contributors, Geofabrik (ODbL 1.0, https://www.openstreetmap.org/copyright)" } : {}),
