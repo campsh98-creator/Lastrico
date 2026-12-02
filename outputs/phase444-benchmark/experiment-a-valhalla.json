@@ -1,0 +1,1044 @@
+{
+  "generatedAt": "2026-12-02T14:22:26.440Z",
+  "probeSummary": {
+    "generatedAt": "2026-12-02T14:02:45.485Z",
+    "factorScaling": [
+      {
+        "corridor": "brera-darsena",
+        "factor": 1,
+        "slicesCount": 6,
+        "meters": 3918,
+        "seconds": 862,
+        "paveMeters": 1235,
+        "confirmedPave": 1089,
+        "unknownMeters": 94
+      },
+      {
+        "corridor": "brera-darsena",
+        "factor": 15,
+        "status": 200,
+        "routesReturned": 3,
+        "meters": 6113,
+        "seconds": 1216,
+        "paveMeters": 420,
+        "confirmedPave": 394,
+        "unknownMeters": 25
+      },
+      {
+        "corridor": "brera-darsena",
+        "factor": 50,
+        "status": 200,
+        "routesReturned": 3,
+        "meters": 6113,
+        "seconds": 1216,
+        "paveMeters": 420,
+        "confirmedPave": 394,
+        "unknownMeters": 25
+      },
+      {
+        "corridor": "brera-darsena",
+        "factor": 150,
+        "status": 200,
+        "routesReturned": 3,
+        "meters": 6113,
+        "seconds": 1216,
+        "paveMeters": 420,
+        "confirmedPave": 394,
+        "unknownMeters": 25
+      },
+      {
+        "corridor": "duomo-isola",
+        "factor": 1,
+        "slicesCount": 3,
+        "meters": 4092,
+        "seconds": 846,
+        "paveMeters": 1662,
+        "confirmedPave": 1126,
+        "unknownMeters": 9
+      },
+      {
+        "corridor": "duomo-isola",
+        "factor": 15,
+        "status": 200,
+        "routesReturned": 1,
+        "meters": 3887,
+        "seconds": 828,
+        "paveMeters": 1237,
+        "confirmedPave": 520,
+        "unknownMeters": 0
+      },
+      {
+        "corridor": "duomo-isola",
+        "factor": 50,
+        "status": 200,
+        "routesReturned": 1,
+        "meters": 3887,
+        "seconds": 828,
+        "paveMeters": 1237,
+        "confirmedPave": 520,
+        "unknownMeters": 0
+      },
+      {
+        "corridor": "duomo-isola",
+        "factor": 150,
+        "status": 200,
+        "routesReturned": 1,
+        "meters": 3887,
+        "seconds": 828,
+        "paveMeters": 1237,
+        "confirmedPave": 520,
+        "unknownMeters": 0
+      }
+    ],
+    "bicycleOptions": [
+      {
+        "corridor": "brera-darsena",
+        "cfg": "hybrid-default(0.25)",
+        "status": 200,
+        "routesReturned": 3,
+        "meters": 3656,
+        "seconds": 781,
+        "paveMeters": 1195,
+        "confirmedPave": 922,
+        "unknownMeters": 2,
+        "blockingMeters": 0
+      },
+      {
+        "corridor": "brera-darsena",
+        "cfg": "hybrid-avoid1.0",
+        "status": 200,
+        "routesReturned": 3,
+        "meters": 3656,
+        "seconds": 781,
+        "paveMeters": 1195,
+        "confirmedPave": 922,
+        "unknownMeters": 2,
+        "blockingMeters": 0
+      },
+      {
+        "corridor": "brera-darsena",
+        "cfg": "road-avoid1.0",
+        "status": 200,
+        "routesReturned": 3,
+        "meters": 3656,
+        "seconds": 583,
+        "paveMeters": 1195,
+        "confirmedPave": 922,
+        "unknownMeters": 2,
+        "blockingMeters": 0
+      },
+      {
+        "corridor": "duomo-isola",
+        "cfg": "hybrid-default(0.25)",
+        "status": 200,
+        "routesReturned": 3,
+        "meters": 3675,
+        "seconds": 758,
+        "paveMeters": 1176,
+        "confirmedPave": 515,
+        "unknownMeters": 25,
+        "blockingMeters": 0
+      },
+      {
+        "corridor": "duomo-isola",
+        "cfg": "hybrid-avoid1.0",
+        "status": 200,
+        "routesReturned": 3,
+        "meters": 3675,
+        "seconds": 758,
+        "paveMeters": 1176,
+        "confirmedPave": 515,
+        "unknownMeters": 25,
+        "blockingMeters": 0
+      },
+      {
+        "corridor": "duomo-isola",
+        "cfg": "road-avoid1.0",
+        "status": 200,
+        "routesReturned": 3,
+        "meters": 3675,
+        "seconds": 560,
+        "paveMeters": 1176,
+        "confirmedPave": 515,
+        "unknownMeters": 25,
+        "blockingMeters": 0
+      }
+    ],
+    "autoExcludeUnpaved": [
+      {
+        "corridor": "brera-darsena",
+        "status": 200,
+        "sameAsBase": true,
+        "meters": 3918,
+        "seconds": 862,
+        "paveMeters": 1235,
+        "confirmedPave": 1089
+      },
+      {
+        "corridor": "duomo-isola",
+        "status": 200,
+        "sameAsBase": true,
+        "meters": 4092,
+        "seconds": 846,
+        "paveMeters": 1662,
+        "confirmedPave": 1126
+      }
+    ],
+    "alternatesWithFactors": [
+      {
+        "corridor": "brera-darsena",
+        "mode": "car",
+        "alternatesCount": 3,
+        "routes": [
+          {
+            "meters": 6113,
+            "seconds": 1216,
+            "paveMeters": 420,
+            "confirmedPave": 394,
+            "unknownMeters": 25
+          },
+          {
+            "meters": 6040,
+            "seconds": 1422,
+            "paveMeters": 2408,
+            "confirmedPave": 1403,
+            "unknownMeters": 2
+          },
+          {
+            "meters": 6738,
+            "seconds": 1325,
+            "paveMeters": 1174,
+            "confirmedPave": 1124,
+            "unknownMeters": 1
+          }
+        ]
+      },
+      {
+        "corridor": "duomo-isola",
+        "mode": "car",
+        "alternatesCount": 1,
+        "routes": [
+          {
+            "meters": 3887,
+            "seconds": 828,
+            "paveMeters": 1237,
+            "confirmedPave": 520,
+            "unknownMeters": 0
+          }
+        ]
+      }
+    ],
+    "liveRequestsMade": 16
+  },
+  "A0_baseline": {
+    "overall": {
+      "totalCases": 60,
+      "succeeded": 59,
+      "failed": 1,
+      "illegalSelectedCount": 0,
+      "distinctAlternativeCount": 36,
+      "fastTotals": {
+        "meters": 251604,
+        "seconds": 50232,
+        "paveMeters": 51685,
+        "confirmedPaveMeters": 35787
+      },
+      "safeTotals": {
+        "meters": 277838,
+        "seconds": 55565,
+        "paveMeters": 29768,
+        "confirmedPaveMeters": 18912,
+        "weightedPaveMeters": 25971,
+        "unknownMeters": 6445,
+        "unknownPercent": 2.32,
+        "fieldVerifiedMeters": 0,
+        "osmClassifiedMeters": 270540,
+        "aiPredictedMeters": 0,
+        "ztlMeters": 0,
+        "timedClosureMeters": 0,
+        "uTurns": 3
+      },
+      "detourEfficiency": {
+        "paveSavedVsFastMeters": 21917,
+        "extraSecondsVsFast": 5333,
+        "extraMetersVsFast": 26234,
+        "secondsPerPaveMeterSaved": 0.243
+      },
+      "resources": {
+        "providerRequestsTotal": 247,
+        "liveRequestsTotal": 235,
+        "computeMsP50": 5692,
+        "computeMsP95": 6944,
+        "computeMsMax": 7937,
+        "totalCpuMs": 14263,
+        "peakRssMb": 344.7
+      }
+    },
+    "byMode": {
+      "car": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 11,
+        "fastTotals": {
+          "meters": 90703,
+          "seconds": 17699,
+          "paveMeters": 15677,
+          "confirmedPaveMeters": 11424
+        },
+        "safeTotals": {
+          "meters": 100062,
+          "seconds": 19686,
+          "paveMeters": 9003,
+          "confirmedPaveMeters": 6301,
+          "weightedPaveMeters": 8059,
+          "unknownMeters": 1768,
+          "unknownPercent": 1.77,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 98006,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 6674,
+          "extraSecondsVsFast": 1987,
+          "extraMetersVsFast": 9359,
+          "secondsPerPaveMeterSaved": 0.298
+        },
+        "resources": {
+          "providerRequestsTotal": 88,
+          "liveRequestsTotal": 85,
+          "computeMsP50": 6755,
+          "computeMsP95": 6935,
+          "computeMsMax": 6935,
+          "totalCpuMs": 4824,
+          "peakRssMb": 324.7
+        }
+      },
+      "motorcycle": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 10,
+        "fastTotals": {
+          "meters": 92675,
+          "seconds": 17839,
+          "paveMeters": 16060,
+          "confirmedPaveMeters": 11802
+        },
+        "safeTotals": {
+          "meters": 99712,
+          "seconds": 18959,
+          "paveMeters": 10940,
+          "confirmedPaveMeters": 7309,
+          "weightedPaveMeters": 9669,
+          "unknownMeters": 1528,
+          "unknownPercent": 1.53,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 97868,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 5120,
+          "extraSecondsVsFast": 1120,
+          "extraMetersVsFast": 7037,
+          "secondsPerPaveMeterSaved": 0.219
+        },
+        "resources": {
+          "providerRequestsTotal": 90,
+          "liveRequestsTotal": 84,
+          "computeMsP50": 6841,
+          "computeMsP95": 7937,
+          "computeMsMax": 7937,
+          "totalCpuMs": 5423,
+          "peakRssMb": 336.7
+        }
+      },
+      "bicycle": {
+        "totalCases": 20,
+        "succeeded": 19,
+        "failed": 1,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 15,
+        "fastTotals": {
+          "meters": 68226,
+          "seconds": 14694,
+          "paveMeters": 19948,
+          "confirmedPaveMeters": 12561
+        },
+        "safeTotals": {
+          "meters": 78064,
+          "seconds": 16920,
+          "paveMeters": 9825,
+          "confirmedPaveMeters": 5302,
+          "weightedPaveMeters": 8243,
+          "unknownMeters": 3149,
+          "unknownPercent": 4.03,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 74666,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 10123,
+          "extraSecondsVsFast": 2226,
+          "extraMetersVsFast": 9838,
+          "secondsPerPaveMeterSaved": 0.22
+        },
+        "resources": {
+          "providerRequestsTotal": 69,
+          "liveRequestsTotal": 66,
+          "computeMsP50": 2341,
+          "computeMsP95": 6944,
+          "computeMsMax": 6944,
+          "totalCpuMs": 4016,
+          "peakRssMb": 344.7
+        }
+      }
+    },
+    "stability": {
+      "evaluatedPairs": 12,
+      "sameCorridorCount": 4,
+      "corridorStabilityPercent": 33.3,
+      "maxAbsPaveDeltaMeters": 559
+    }
+  },
+  "A1_bicycle_avoid_bad_surfaces_1_0": {
+    "bicycleOnly": {
+      "totalCases": 20,
+      "succeeded": 19,
+      "failed": 1,
+      "illegalSelectedCount": 0,
+      "distinctAlternativeCount": 15,
+      "fastTotals": {
+        "meters": 68226,
+        "seconds": 14694,
+        "paveMeters": 19948,
+        "confirmedPaveMeters": 12561
+      },
+      "safeTotals": {
+        "meters": 78064,
+        "seconds": 16920,
+        "paveMeters": 9825,
+        "confirmedPaveMeters": 5302,
+        "weightedPaveMeters": 8243,
+        "unknownMeters": 3149,
+        "unknownPercent": 4.03,
+        "fieldVerifiedMeters": 0,
+        "osmClassifiedMeters": 74666,
+        "aiPredictedMeters": 0,
+        "ztlMeters": 0,
+        "timedClosureMeters": 0,
+        "uTurns": 1
+      },
+      "detourEfficiency": {
+        "paveSavedVsFastMeters": 10123,
+        "extraSecondsVsFast": 2226,
+        "extraMetersVsFast": 9838,
+        "secondsPerPaveMeterSaved": 0.22
+      },
+      "resources": {
+        "providerRequestsTotal": 69,
+        "liveRequestsTotal": 69,
+        "computeMsP50": 2680,
+        "computeMsP95": 6985,
+        "computeMsMax": 6985,
+        "totalCpuMs": 5032,
+        "peakRssMb": 279
+      }
+    },
+    "stabilityBicycle": [
+      {
+        "id": "castello-porta-venezia~shift",
+        "mode": "bicycle",
+        "sameCorridor": false,
+        "paveDeltaMeters": 164,
+        "secondsDelta": -150
+      },
+      {
+        "id": "santambrogio-san-babila~shift",
+        "mode": "bicycle",
+        "sameCorridor": false,
+        "paveDeltaMeters": 279,
+        "secondsDelta": -313
+      },
+      {
+        "id": "brera-santa-sofia~shift",
+        "mode": "bicycle",
+        "sameCorridor": false,
+        "paveDeltaMeters": 559,
+        "secondsDelta": -175
+      },
+      {
+        "id": "corso-magenta-cordusio~shift",
+        "mode": "bicycle",
+        "sameCorridor": false,
+        "paveDeltaMeters": 526,
+        "secondsDelta": 32
+      }
+    ],
+    "deltaVsA0BicyclePaveMeters": 0
+  },
+  "A2_penalized_alternates2_maxSlices8": {
+    "overall": {
+      "totalCases": 60,
+      "succeeded": 59,
+      "failed": 1,
+      "illegalSelectedCount": 0,
+      "distinctAlternativeCount": 37,
+      "fastTotals": {
+        "meters": 251969,
+        "seconds": 50250,
+        "paveMeters": 51981,
+        "confirmedPaveMeters": 36083
+      },
+      "safeTotals": {
+        "meters": 276903,
+        "seconds": 56029,
+        "paveMeters": 27710,
+        "confirmedPaveMeters": 17176,
+        "weightedPaveMeters": 24028,
+        "unknownMeters": 6358,
+        "unknownPercent": 2.3,
+        "fieldVerifiedMeters": 0,
+        "osmClassifiedMeters": 269702,
+        "aiPredictedMeters": 0,
+        "ztlMeters": 0,
+        "timedClosureMeters": 0,
+        "uTurns": 3
+      },
+      "detourEfficiency": {
+        "paveSavedVsFastMeters": 24271,
+        "extraSecondsVsFast": 5779,
+        "extraMetersVsFast": 24934,
+        "secondsPerPaveMeterSaved": 0.238
+      },
+      "resources": {
+        "providerRequestsTotal": 218,
+        "liveRequestsTotal": 66,
+        "computeMsP50": 1154,
+        "computeMsP95": 2294,
+        "computeMsMax": 2334,
+        "totalCpuMs": 8685,
+        "peakRssMb": 350.9
+      }
+    },
+    "byMode": {
+      "car": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 11,
+        "fastTotals": {
+          "meters": 91068,
+          "seconds": 17717,
+          "paveMeters": 15973,
+          "confirmedPaveMeters": 11720
+        },
+        "safeTotals": {
+          "meters": 99239,
+          "seconds": 19712,
+          "paveMeters": 8645,
+          "confirmedPaveMeters": 5624,
+          "weightedPaveMeters": 7589,
+          "unknownMeters": 1832,
+          "unknownPercent": 1.85,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 97117,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 7328,
+          "extraSecondsVsFast": 1995,
+          "extraMetersVsFast": 8171,
+          "secondsPerPaveMeterSaved": 0.272
+        },
+        "resources": {
+          "providerRequestsTotal": 79,
+          "liveRequestsTotal": 23,
+          "computeMsP50": 1214,
+          "computeMsP95": 2238,
+          "computeMsMax": 2238,
+          "totalCpuMs": 3390,
+          "peakRssMb": 322.6
+        }
+      },
+      "motorcycle": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 11,
+        "fastTotals": {
+          "meters": 92675,
+          "seconds": 17839,
+          "paveMeters": 16060,
+          "confirmedPaveMeters": 11802
+        },
+        "safeTotals": {
+          "meters": 98681,
+          "seconds": 19240,
+          "paveMeters": 9967,
+          "confirmedPaveMeters": 6238,
+          "weightedPaveMeters": 8663,
+          "unknownMeters": 1705,
+          "unknownPercent": 1.73,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 96663,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 6093,
+          "extraSecondsVsFast": 1401,
+          "extraMetersVsFast": 6006,
+          "secondsPerPaveMeterSaved": 0.23
+        },
+        "resources": {
+          "providerRequestsTotal": 78,
+          "liveRequestsTotal": 24,
+          "computeMsP50": 1178,
+          "computeMsP95": 2294,
+          "computeMsMax": 2294,
+          "totalCpuMs": 2874,
+          "peakRssMb": 342.7
+        }
+      },
+      "bicycle": {
+        "totalCases": 20,
+        "succeeded": 19,
+        "failed": 1,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 15,
+        "fastTotals": {
+          "meters": 68226,
+          "seconds": 14694,
+          "paveMeters": 19948,
+          "confirmedPaveMeters": 12561
+        },
+        "safeTotals": {
+          "meters": 78983,
+          "seconds": 17077,
+          "paveMeters": 9098,
+          "confirmedPaveMeters": 5314,
+          "weightedPaveMeters": 7776,
+          "unknownMeters": 2821,
+          "unknownPercent": 3.57,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 75922,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 10850,
+          "extraSecondsVsFast": 2383,
+          "extraMetersVsFast": 10757,
+          "secondsPerPaveMeterSaved": 0.22
+        },
+        "resources": {
+          "providerRequestsTotal": 61,
+          "liveRequestsTotal": 19,
+          "computeMsP50": 1069,
+          "computeMsP95": 2334,
+          "computeMsMax": 2334,
+          "totalCpuMs": 2421,
+          "peakRssMb": 350.9
+        }
+      }
+    },
+    "stability": {
+      "evaluatedPairs": 12,
+      "sameCorridorCount": 4,
+      "corridorStabilityPercent": 33.3,
+      "maxAbsPaveDeltaMeters": 526
+    },
+    "deltasVsA0": {
+      "paveMeters": -2058,
+      "confirmedPaveMeters": -1736,
+      "weightedPaveMeters": -1943,
+      "unknownMeters": -87,
+      "distanceMeters": -935,
+      "seconds": 464,
+      "providerRequests": -29
+    }
+  },
+  "A2_slices8_only": {
+    "overall": {
+      "totalCases": 60,
+      "succeeded": 59,
+      "failed": 1,
+      "illegalSelectedCount": 0,
+      "distinctAlternativeCount": 37,
+      "fastTotals": {
+        "meters": 251604,
+        "seconds": 50232,
+        "paveMeters": 51685,
+        "confirmedPaveMeters": 35787
+      },
+      "safeTotals": {
+        "meters": 278250,
+        "seconds": 55760,
+        "paveMeters": 29606,
+        "confirmedPaveMeters": 18276,
+        "weightedPaveMeters": 25644,
+        "unknownMeters": 6481,
+        "unknownPercent": 2.33,
+        "fieldVerifiedMeters": 0,
+        "osmClassifiedMeters": 270905,
+        "aiPredictedMeters": 0,
+        "ztlMeters": 0,
+        "timedClosureMeters": 0,
+        "uTurns": 4
+      },
+      "detourEfficiency": {
+        "paveSavedVsFastMeters": 22079,
+        "extraSecondsVsFast": 5528,
+        "extraMetersVsFast": 26646,
+        "secondsPerPaveMeterSaved": 0.25
+      },
+      "resources": {
+        "providerRequestsTotal": 247,
+        "liveRequestsTotal": 28,
+        "computeMsP50": 156,
+        "computeMsP95": 1399,
+        "computeMsMax": 2293,
+        "totalCpuMs": 6455,
+        "peakRssMb": 418.5
+      }
+    },
+    "byMode": {
+      "car": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 11,
+        "fastTotals": {
+          "meters": 90703,
+          "seconds": 17699,
+          "paveMeters": 15677,
+          "confirmedPaveMeters": 11424
+        },
+        "safeTotals": {
+          "meters": 100062,
+          "seconds": 19686,
+          "paveMeters": 9003,
+          "confirmedPaveMeters": 6301,
+          "weightedPaveMeters": 8059,
+          "unknownMeters": 1768,
+          "unknownPercent": 1.77,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 98006,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 6674,
+          "extraSecondsVsFast": 1987,
+          "extraMetersVsFast": 9359,
+          "secondsPerPaveMeterSaved": 0.298
+        },
+        "resources": {
+          "providerRequestsTotal": 88,
+          "liveRequestsTotal": 7,
+          "computeMsP50": 130,
+          "computeMsP95": 1399,
+          "computeMsMax": 1399,
+          "totalCpuMs": 2438,
+          "peakRssMb": 397.5
+        }
+      },
+      "motorcycle": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 11,
+        "fastTotals": {
+          "meters": 92675,
+          "seconds": 17839,
+          "paveMeters": 16060,
+          "confirmedPaveMeters": 11802
+        },
+        "safeTotals": {
+          "meters": 100124,
+          "seconds": 19154,
+          "paveMeters": 10778,
+          "confirmedPaveMeters": 6673,
+          "weightedPaveMeters": 9342,
+          "unknownMeters": 1564,
+          "unknownPercent": 1.56,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 98233,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 2
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 5282,
+          "extraSecondsVsFast": 1315,
+          "extraMetersVsFast": 7449,
+          "secondsPerPaveMeterSaved": 0.249
+        },
+        "resources": {
+          "providerRequestsTotal": 90,
+          "liveRequestsTotal": 8,
+          "computeMsP50": 101,
+          "computeMsP95": 2145,
+          "computeMsMax": 2145,
+          "totalCpuMs": 1938,
+          "peakRssMb": 410.5
+        }
+      },
+      "bicycle": {
+        "totalCases": 20,
+        "succeeded": 19,
+        "failed": 1,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 15,
+        "fastTotals": {
+          "meters": 68226,
+          "seconds": 14694,
+          "paveMeters": 19948,
+          "confirmedPaveMeters": 12561
+        },
+        "safeTotals": {
+          "meters": 78064,
+          "seconds": 16920,
+          "paveMeters": 9825,
+          "confirmedPaveMeters": 5302,
+          "weightedPaveMeters": 8243,
+          "unknownMeters": 3149,
+          "unknownPercent": 4.03,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 74666,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 10123,
+          "extraSecondsVsFast": 2226,
+          "extraMetersVsFast": 9838,
+          "secondsPerPaveMeterSaved": 0.22
+        },
+        "resources": {
+          "providerRequestsTotal": 69,
+          "liveRequestsTotal": 13,
+          "computeMsP50": 542,
+          "computeMsP95": 2293,
+          "computeMsMax": 2293,
+          "totalCpuMs": 2079,
+          "peakRssMb": 418.5
+        }
+      }
+    },
+    "deltasVsA0": {
+      "paveMeters": -162,
+      "confirmedPaveMeters": -636,
+      "providerRequests": 0
+    }
+  },
+  "A2_alt2_only": {
+    "overall": {
+      "totalCases": 60,
+      "succeeded": 59,
+      "failed": 1,
+      "illegalSelectedCount": 0,
+      "distinctAlternativeCount": 37,
+      "fastTotals": {
+        "meters": 251969,
+        "seconds": 50250,
+        "paveMeters": 51981,
+        "confirmedPaveMeters": 36083
+      },
+      "safeTotals": {
+        "meters": 278158,
+        "seconds": 55920,
+        "paveMeters": 27479,
+        "confirmedPaveMeters": 17085,
+        "weightedPaveMeters": 23844,
+        "unknownMeters": 6266,
+        "unknownPercent": 2.25,
+        "fieldVerifiedMeters": 0,
+        "osmClassifiedMeters": 271040,
+        "aiPredictedMeters": 0,
+        "ztlMeters": 0,
+        "timedClosureMeters": 0,
+        "uTurns": 3
+      },
+      "detourEfficiency": {
+        "paveSavedVsFastMeters": 24502,
+        "extraSecondsVsFast": 5670,
+        "extraMetersVsFast": 26189,
+        "secondsPerPaveMeterSaved": 0.231
+      },
+      "resources": {
+        "providerRequestsTotal": 218,
+        "liveRequestsTotal": 26,
+        "computeMsP50": 148,
+        "computeMsP95": 1158,
+        "computeMsMax": 1181,
+        "totalCpuMs": 6807,
+        "peakRssMb": 496.3
+      }
+    },
+    "byMode": {
+      "car": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 11,
+        "fastTotals": {
+          "meters": 91068,
+          "seconds": 17717,
+          "paveMeters": 15973,
+          "confirmedPaveMeters": 11720
+        },
+        "safeTotals": {
+          "meters": 99784,
+          "seconds": 19629,
+          "paveMeters": 8638,
+          "confirmedPaveMeters": 5651,
+          "weightedPaveMeters": 7593,
+          "unknownMeters": 1771,
+          "unknownPercent": 1.77,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 97720,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 7335,
+          "extraSecondsVsFast": 1912,
+          "extraMetersVsFast": 8716,
+          "secondsPerPaveMeterSaved": 0.261
+        },
+        "resources": {
+          "providerRequestsTotal": 79,
+          "liveRequestsTotal": 7,
+          "computeMsP50": 141,
+          "computeMsP95": 1159,
+          "computeMsMax": 1159,
+          "totalCpuMs": 2984,
+          "peakRssMb": 475.2
+        }
+      },
+      "motorcycle": {
+        "totalCases": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 11,
+        "fastTotals": {
+          "meters": 92675,
+          "seconds": 17839,
+          "paveMeters": 16060,
+          "confirmedPaveMeters": 11802
+        },
+        "safeTotals": {
+          "meters": 99427,
+          "seconds": 19227,
+          "paveMeters": 9984,
+          "confirmedPaveMeters": 6203,
+          "weightedPaveMeters": 8661,
+          "unknownMeters": 1643,
+          "unknownPercent": 1.65,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 97467,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 6076,
+          "extraSecondsVsFast": 1388,
+          "extraMetersVsFast": 6752,
+          "secondsPerPaveMeterSaved": 0.228
+        },
+        "resources": {
+          "providerRequestsTotal": 78,
+          "liveRequestsTotal": 7,
+          "computeMsP50": 111,
+          "computeMsP95": 1151,
+          "computeMsMax": 1151,
+          "totalCpuMs": 2373,
+          "peakRssMb": 488.1
+        }
+      },
+      "bicycle": {
+        "totalCases": 20,
+        "succeeded": 19,
+        "failed": 1,
+        "illegalSelectedCount": 0,
+        "distinctAlternativeCount": 15,
+        "fastTotals": {
+          "meters": 68226,
+          "seconds": 14694,
+          "paveMeters": 19948,
+          "confirmedPaveMeters": 12561
+        },
+        "safeTotals": {
+          "meters": 78947,
+          "seconds": 17064,
+          "paveMeters": 8857,
+          "confirmedPaveMeters": 5231,
+          "weightedPaveMeters": 7590,
+          "unknownMeters": 2852,
+          "unknownPercent": 3.61,
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 75853,
+          "aiPredictedMeters": 0,
+          "ztlMeters": 0,
+          "timedClosureMeters": 0,
+          "uTurns": 1
+        },
+        "detourEfficiency": {
+          "paveSavedVsFastMeters": 11091,
+          "extraSecondsVsFast": 2370,
+          "extraMetersVsFast": 10721,
+          "secondsPerPaveMeterSaved": 0.214
+        },
+        "resources": {
+          "providerRequestsTotal": 61,
+          "liveRequestsTotal": 12,
+          "computeMsP50": 683,
+          "computeMsP95": 1181,
+          "computeMsMax": 1181,
+          "totalCpuMs": 1450,
+          "peakRssMb": 496.3
+        }
+      }
+    },
+    "deltasVsA0": {
+      "paveMeters": -2289,
+      "confirmedPaveMeters": -1827,
+      "providerRequests": -29
+    }
+  }
+}

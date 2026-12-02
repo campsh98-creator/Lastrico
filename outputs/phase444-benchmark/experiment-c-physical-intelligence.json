@@ -1,0 +1,261 @@
+{
+  "generatedAt": "2026-12-02T14:11:57.446Z",
+  "samplingHz": 50,
+  "summary": {
+    "regimesEvaluated": 7,
+    "mountsEvaluated": 3,
+    "roughnessSeparationAccuracy": "4/4",
+    "degradedAsphaltConfusedWithSettIfMappedToMaterial": "1/2 continuous rough traces",
+    "maxMountOrientationErrorPercent": 0,
+    "engineIdleFalsePositives": 0,
+    "potholeRecall": "3/3",
+    "jsProcessingMsPer60sRide": 8.95,
+    "totalCpuMs": 313,
+    "wallClockMs": 206,
+    "rssMb": 93.8
+  },
+  "regimes": [
+    {
+      "regime": "idle_engine",
+      "expectedRoughContinuous": false,
+      "trueMaterialIsSett": false,
+      "flat": {
+        "activeWindows": 0,
+        "meanWkRms": 0,
+        "p90WkRms": 0,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "gated_stationary"
+      },
+      "upright": {
+        "activeWindows": 0,
+        "meanWkRms": 0,
+        "p90WkRms": 0,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "gated_stationary"
+      },
+      "tilted45": {
+        "activeWindows": 0,
+        "meanWkRms": 0,
+        "p90WkRms": 0,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "gated_stationary"
+      }
+    },
+    {
+      "regime": "smooth_asphalt_25kmh",
+      "expectedRoughContinuous": false,
+      "trueMaterialIsSett": false,
+      "flat": {
+        "activeWindows": 30,
+        "meanWkRms": 0.157,
+        "p90WkRms": 0.179,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "smooth_ride"
+      },
+      "upright": {
+        "activeWindows": 30,
+        "meanWkRms": 0.157,
+        "p90WkRms": 0.179,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "smooth_ride"
+      },
+      "tilted45": {
+        "activeWindows": 30,
+        "meanWkRms": 0.157,
+        "p90WkRms": 0.179,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "smooth_ride"
+      }
+    },
+    {
+      "regime": "stiff_suspension_smooth_35kmh",
+      "expectedRoughContinuous": false,
+      "trueMaterialIsSett": false,
+      "flat": {
+        "activeWindows": 30,
+        "meanWkRms": 0.262,
+        "p90WkRms": 0.282,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "smooth_ride"
+      },
+      "upright": {
+        "activeWindows": 30,
+        "meanWkRms": 0.262,
+        "p90WkRms": 0.282,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "smooth_ride"
+      },
+      "tilted45": {
+        "activeWindows": 30,
+        "meanWkRms": 0.262,
+        "p90WkRms": 0.282,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "smooth_ride"
+      }
+    },
+    {
+      "regime": "pave_sett_18kmh",
+      "expectedRoughContinuous": true,
+      "trueMaterialIsSett": true,
+      "flat": {
+        "activeWindows": 30,
+        "meanWkRms": 1.29,
+        "p90WkRms": 1.355,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "rough_continuous"
+      },
+      "upright": {
+        "activeWindows": 30,
+        "meanWkRms": 1.29,
+        "p90WkRms": 1.355,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "rough_continuous"
+      },
+      "tilted45": {
+        "activeWindows": 30,
+        "meanWkRms": 1.29,
+        "p90WkRms": 1.355,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "rough_continuous"
+      }
+    },
+    {
+      "regime": "degraded_asphalt_25kmh",
+      "expectedRoughContinuous": true,
+      "trueMaterialIsSett": false,
+      "flat": {
+        "activeWindows": 30,
+        "meanWkRms": 1.19,
+        "p90WkRms": 1.272,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "rough_continuous"
+      },
+      "upright": {
+        "activeWindows": 30,
+        "meanWkRms": 1.19,
+        "p90WkRms": 1.272,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "rough_continuous"
+      },
+      "tilted45": {
+        "activeWindows": 30,
+        "meanWkRms": 1.19,
+        "p90WkRms": 1.272,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "rough_continuous"
+      }
+    },
+    {
+      "regime": "pothole_event_30kmh",
+      "expectedRoughContinuous": false,
+      "trueMaterialIsSett": false,
+      "flat": {
+        "activeWindows": 30,
+        "meanWkRms": 0.368,
+        "p90WkRms": 1.722,
+        "joltWindows": 3,
+        "spikesDetected": [
+          {
+            "sec": 4.94,
+            "dev": 4.41
+          },
+          {
+            "sec": 14.94,
+            "dev": 4.4
+          },
+          {
+            "sec": 23.94,
+            "dev": 4.57
+          }
+        ],
+        "inferredRoughness": "smooth_ride"
+      },
+      "upright": {
+        "activeWindows": 30,
+        "meanWkRms": 0.368,
+        "p90WkRms": 1.722,
+        "joltWindows": 3,
+        "spikesDetected": [
+          {
+            "sec": 4.94,
+            "dev": 4.41
+          },
+          {
+            "sec": 14.94,
+            "dev": 4.4
+          },
+          {
+            "sec": 23.94,
+            "dev": 4.57
+          }
+        ],
+        "inferredRoughness": "smooth_ride"
+      },
+      "tilted45": {
+        "activeWindows": 30,
+        "meanWkRms": 0.368,
+        "p90WkRms": 1.722,
+        "joltWindows": 3,
+        "spikesDetected": [
+          {
+            "sec": 4.94,
+            "dev": 4.41
+          },
+          {
+            "sec": 14.94,
+            "dev": 4.4
+          },
+          {
+            "sec": 23.94,
+            "dev": 4.57
+          }
+        ],
+        "inferredRoughness": "smooth_ride"
+      }
+    },
+    {
+      "regime": "speed_bump_20kmh",
+      "expectedRoughContinuous": false,
+      "trueMaterialIsSett": false,
+      "flat": {
+        "activeWindows": 30,
+        "meanWkRms": 0.181,
+        "p90WkRms": 0.407,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "smooth_ride"
+      },
+      "upright": {
+        "activeWindows": 30,
+        "meanWkRms": 0.181,
+        "p90WkRms": 0.407,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "smooth_ride"
+      },
+      "tilted45": {
+        "activeWindows": 30,
+        "meanWkRms": 0.181,
+        "p90WkRms": 0.407,
+        "joltWindows": 0,
+        "spikesDetected": [],
+        "inferredRoughness": "smooth_ride"
+      }
+    }
+  ]
+}

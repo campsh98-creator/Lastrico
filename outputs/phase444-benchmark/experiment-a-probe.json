@@ -1,0 +1,230 @@
+{
+  "generatedAt": "2026-12-02T14:02:45.485Z",
+  "factorScaling": [
+    {
+      "corridor": "brera-darsena",
+      "factor": 1,
+      "slicesCount": 6,
+      "meters": 3918,
+      "seconds": 862,
+      "paveMeters": 1235,
+      "confirmedPave": 1089,
+      "unknownMeters": 94
+    },
+    {
+      "corridor": "brera-darsena",
+      "factor": 15,
+      "status": 200,
+      "routesReturned": 3,
+      "meters": 6113,
+      "seconds": 1216,
+      "paveMeters": 420,
+      "confirmedPave": 394,
+      "unknownMeters": 25
+    },
+    {
+      "corridor": "brera-darsena",
+      "factor": 50,
+      "status": 200,
+      "routesReturned": 3,
+      "meters": 6113,
+      "seconds": 1216,
+      "paveMeters": 420,
+      "confirmedPave": 394,
+      "unknownMeters": 25
+    },
+    {
+      "corridor": "brera-darsena",
+      "factor": 150,
+      "status": 200,
+      "routesReturned": 3,
+      "meters": 6113,
+      "seconds": 1216,
+      "paveMeters": 420,
+      "confirmedPave": 394,
+      "unknownMeters": 25
+    },
+    {
+      "corridor": "duomo-isola",
+      "factor": 1,
+      "slicesCount": 3,
+      "meters": 4092,
+      "seconds": 846,
+      "paveMeters": 1662,
+      "confirmedPave": 1126,
+      "unknownMeters": 9
+    },
+    {
+      "corridor": "duomo-isola",
+      "factor": 15,
+      "status": 200,
+      "routesReturned": 1,
+      "meters": 3887,
+      "seconds": 828,
+      "paveMeters": 1237,
+      "confirmedPave": 520,
+      "unknownMeters": 0
+    },
+    {
+      "corridor": "duomo-isola",
+      "factor": 50,
+      "status": 200,
+      "routesReturned": 1,
+      "meters": 3887,
+      "seconds": 828,
+      "paveMeters": 1237,
+      "confirmedPave": 520,
+      "unknownMeters": 0
+    },
+    {
+      "corridor": "duomo-isola",
+      "factor": 150,
+      "status": 200,
+      "routesReturned": 1,
+      "meters": 3887,
+      "seconds": 828,
+      "paveMeters": 1237,
+      "confirmedPave": 520,
+      "unknownMeters": 0
+    }
+  ],
+  "bicycleOptions": [
+    {
+      "corridor": "brera-darsena",
+      "cfg": "hybrid-default(0.25)",
+      "status": 200,
+      "routesReturned": 3,
+      "meters": 3656,
+      "seconds": 781,
+      "paveMeters": 1195,
+      "confirmedPave": 922,
+      "unknownMeters": 2,
+      "blockingMeters": 0
+    },
+    {
+      "corridor": "brera-darsena",
+      "cfg": "hybrid-avoid1.0",
+      "status": 200,
+      "routesReturned": 3,
+      "meters": 3656,
+      "seconds": 781,
+      "paveMeters": 1195,
+      "confirmedPave": 922,
+      "unknownMeters": 2,
+      "blockingMeters": 0
+    },
+    {
+      "corridor": "brera-darsena",
+      "cfg": "road-avoid1.0",
+      "status": 200,
+      "routesReturned": 3,
+      "meters": 3656,
+      "seconds": 583,
+      "paveMeters": 1195,
+      "confirmedPave": 922,
+      "unknownMeters": 2,
+      "blockingMeters": 0
+    },
+    {
+      "corridor": "duomo-isola",
+      "cfg": "hybrid-default(0.25)",
+      "status": 200,
+      "routesReturned": 3,
+      "meters": 3675,
+      "seconds": 758,
+      "paveMeters": 1176,
+      "confirmedPave": 515,
+      "unknownMeters": 25,
+      "blockingMeters": 0
+    },
+    {
+      "corridor": "duomo-isola",
+      "cfg": "hybrid-avoid1.0",
+      "status": 200,
+      "routesReturned": 3,
+      "meters": 3675,
+      "seconds": 758,
+      "paveMeters": 1176,
+      "confirmedPave": 515,
+      "unknownMeters": 25,
+      "blockingMeters": 0
+    },
+    {
+      "corridor": "duomo-isola",
+      "cfg": "road-avoid1.0",
+      "status": 200,
+      "routesReturned": 3,
+      "meters": 3675,
+      "seconds": 560,
+      "paveMeters": 1176,
+      "confirmedPave": 515,
+      "unknownMeters": 25,
+      "blockingMeters": 0
+    }
+  ],
+  "autoExcludeUnpaved": [
+    {
+      "corridor": "brera-darsena",
+      "status": 200,
+      "sameAsBase": true,
+      "meters": 3918,
+      "seconds": 862,
+      "paveMeters": 1235,
+      "confirmedPave": 1089
+    },
+    {
+      "corridor": "duomo-isola",
+      "status": 200,
+      "sameAsBase": true,
+      "meters": 4092,
+      "seconds": 846,
+      "paveMeters": 1662,
+      "confirmedPave": 1126
+    }
+  ],
+  "alternatesWithFactors": [
+    {
+      "corridor": "brera-darsena",
+      "mode": "car",
+      "alternatesCount": 3,
+      "routes": [
+        {
+          "meters": 6113,
+          "seconds": 1216,
+          "paveMeters": 420,
+          "confirmedPave": 394,
+          "unknownMeters": 25
+        },
+        {
+          "meters": 6040,
+          "seconds": 1422,
+          "paveMeters": 2408,
+          "confirmedPave": 1403,
+          "unknownMeters": 2
+        },
+        {
+          "meters": 6738,
+          "seconds": 1325,
+          "paveMeters": 1174,
+          "confirmedPave": 1124,
+          "unknownMeters": 1
+        }
+      ]
+    },
+    {
+      "corridor": "duomo-isola",
+      "mode": "car",
+      "alternatesCount": 1,
+      "routes": [
+        {
+          "meters": 3887,
+          "seconds": 828,
+          "paveMeters": 1237,
+          "confirmedPave": 520,
+          "unknownMeters": 0
+        }
+      ]
+    }
+  ],
+  "liveRequestsMade": 16
+}

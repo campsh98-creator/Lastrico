@@ -1,0 +1,3334 @@
+{
+  "generatedAt": "2026-12-02T14:27:12.336Z",
+  "engine": "graphhopper",
+  "variant": "GH-AntiPave",
+  "departure": "2026-11-09T12:00",
+  "overall": {
+    "totalCases": 60,
+    "succeeded": 60,
+    "failed": 0,
+    "illegalSelectedCount": 9,
+    "distinctAlternativeCount": 44,
+    "fastTotals": {
+      "meters": 233846,
+      "seconds": 33601,
+      "paveMeters": 38685,
+      "confirmedPaveMeters": 24356
+    },
+    "safeTotals": {
+      "meters": 277113,
+      "seconds": 38545,
+      "paveMeters": 14808,
+      "confirmedPaveMeters": 5923,
+      "weightedPaveMeters": 11700,
+      "unknownMeters": 11810,
+      "unknownPercent": 4.26,
+      "fieldVerifiedMeters": 0,
+      "osmClassifiedMeters": 264727,
+      "aiPredictedMeters": 0,
+      "ztlMeters": 1066,
+      "timedClosureMeters": 0,
+      "uTurns": 9
+    },
+    "detourEfficiency": {
+      "paveSavedVsFastMeters": 23877,
+      "extraSecondsVsFast": 4944,
+      "extraMetersVsFast": 43267,
+      "secondsPerPaveMeterSaved": 0.207
+    },
+    "resources": {
+      "providerRequestsTotal": 120,
+      "liveRequestsTotal": 0,
+      "computeMsP50": 16,
+      "computeMsP95": 36,
+      "computeMsMax": 57,
+      "totalCpuMs": 0,
+      "peakRssMb": 356.4
+    }
+  },
+  "byMode": {
+    "car": {
+      "totalCases": 20,
+      "succeeded": 20,
+      "failed": 0,
+      "illegalSelectedCount": 5,
+      "distinctAlternativeCount": 15,
+      "fastTotals": {
+        "meters": 81327,
+        "seconds": 8046,
+        "paveMeters": 14048,
+        "confirmedPaveMeters": 9985
+      },
+      "safeTotals": {
+        "meters": 98321,
+        "seconds": 9015,
+        "paveMeters": 5844,
+        "confirmedPaveMeters": 2663,
+        "weightedPaveMeters": 4731,
+        "unknownMeters": 2691,
+        "unknownPercent": 2.74,
+        "fieldVerifiedMeters": 0,
+        "osmClassifiedMeters": 95424,
+        "aiPredictedMeters": 0,
+        "ztlMeters": 809,
+        "timedClosureMeters": 0,
+        "uTurns": 6
+      },
+      "detourEfficiency": {
+        "paveSavedVsFastMeters": 8204,
+        "extraSecondsVsFast": 969,
+        "extraMetersVsFast": 16994,
+        "secondsPerPaveMeterSaved": 0.118
+      },
+      "resources": {
+        "providerRequestsTotal": 40,
+        "liveRequestsTotal": 0,
+        "computeMsP50": 13,
+        "computeMsP95": 33,
+        "computeMsMax": 33,
+        "totalCpuMs": 0,
+        "peakRssMb": 353.6
+      }
+    },
+    "motorcycle": {
+      "totalCases": 20,
+      "succeeded": 20,
+      "failed": 0,
+      "illegalSelectedCount": 1,
+      "distinctAlternativeCount": 14,
+      "fastTotals": {
+        "meters": 81738,
+        "seconds": 8802,
+        "paveMeters": 13319,
+        "confirmedPaveMeters": 9195
+      },
+      "safeTotals": {
+        "meters": 97033,
+        "seconds": 9953,
+        "paveMeters": 6895,
+        "confirmedPaveMeters": 2860,
+        "weightedPaveMeters": 5482,
+        "unknownMeters": 3084,
+        "unknownPercent": 3.18,
+        "fieldVerifiedMeters": 0,
+        "osmClassifiedMeters": 93749,
+        "aiPredictedMeters": 0,
+        "ztlMeters": 257,
+        "timedClosureMeters": 0,
+        "uTurns": 3
+      },
+      "detourEfficiency": {
+        "paveSavedVsFastMeters": 6424,
+        "extraSecondsVsFast": 1151,
+        "extraMetersVsFast": 15295,
+        "secondsPerPaveMeterSaved": 0.179
+      },
+      "resources": {
+        "providerRequestsTotal": 40,
+        "liveRequestsTotal": 0,
+        "computeMsP50": 20,
+        "computeMsP95": 41,
+        "computeMsMax": 41,
+        "totalCpuMs": 0,
+        "peakRssMb": 353.8
+      }
+    },
+    "bicycle": {
+      "totalCases": 20,
+      "succeeded": 20,
+      "failed": 0,
+      "illegalSelectedCount": 3,
+      "distinctAlternativeCount": 15,
+      "fastTotals": {
+        "meters": 70781,
+        "seconds": 16753,
+        "paveMeters": 11318,
+        "confirmedPaveMeters": 5176
+      },
+      "safeTotals": {
+        "meters": 81759,
+        "seconds": 19577,
+        "paveMeters": 2069,
+        "confirmedPaveMeters": 400,
+        "weightedPaveMeters": 1487,
+        "unknownMeters": 6035,
+        "unknownPercent": 7.38,
+        "fieldVerifiedMeters": 0,
+        "osmClassifiedMeters": 75554,
+        "aiPredictedMeters": 0,
+        "ztlMeters": 0,
+        "timedClosureMeters": 0,
+        "uTurns": 0
+      },
+      "detourEfficiency": {
+        "paveSavedVsFastMeters": 9249,
+        "extraSecondsVsFast": 2824,
+        "extraMetersVsFast": 10978,
+        "secondsPerPaveMeterSaved": 0.305
+      },
+      "resources": {
+        "providerRequestsTotal": 40,
+        "liveRequestsTotal": 0,
+        "computeMsP50": 18,
+        "computeMsP95": 57,
+        "computeMsMax": 57,
+        "totalCpuMs": 0,
+        "peakRssMb": 356.4
+      }
+    }
+  },
+  "stability": {
+    "evaluatedPairs": 12,
+    "sameCorridorCount": 6,
+    "corridorStabilityPercent": 50,
+    "maxAbsPaveDeltaMeters": 1154,
+    "pairs": [
+      {
+        "id": "castello-porta-venezia~shift",
+        "mode": "car",
+        "sameCorridor": false,
+        "paveDeltaMeters": -187,
+        "secondsDelta": -53
+      },
+      {
+        "id": "castello-porta-venezia~shift",
+        "mode": "motorcycle",
+        "sameCorridor": true,
+        "paveDeltaMeters": 0,
+        "secondsDelta": 0
+      },
+      {
+        "id": "castello-porta-venezia~shift",
+        "mode": "bicycle",
+        "sameCorridor": true,
+        "paveDeltaMeters": -11,
+        "secondsDelta": -20
+      },
+      {
+        "id": "santambrogio-san-babila~shift",
+        "mode": "car",
+        "sameCorridor": true,
+        "paveDeltaMeters": 0,
+        "secondsDelta": 0
+      },
+      {
+        "id": "santambrogio-san-babila~shift",
+        "mode": "motorcycle",
+        "sameCorridor": false,
+        "paveDeltaMeters": -376,
+        "secondsDelta": -137
+      },
+      {
+        "id": "santambrogio-san-babila~shift",
+        "mode": "bicycle",
+        "sameCorridor": false,
+        "paveDeltaMeters": 0,
+        "secondsDelta": 334
+      },
+      {
+        "id": "brera-santa-sofia~shift",
+        "mode": "car",
+        "sameCorridor": false,
+        "paveDeltaMeters": -550,
+        "secondsDelta": -97
+      },
+      {
+        "id": "brera-santa-sofia~shift",
+        "mode": "motorcycle",
+        "sameCorridor": false,
+        "paveDeltaMeters": -1154,
+        "secondsDelta": 179
+      },
+      {
+        "id": "brera-santa-sofia~shift",
+        "mode": "bicycle",
+        "sameCorridor": false,
+        "paveDeltaMeters": 0,
+        "secondsDelta": -49
+      },
+      {
+        "id": "corso-magenta-cordusio~shift",
+        "mode": "car",
+        "sameCorridor": true,
+        "paveDeltaMeters": -6,
+        "secondsDelta": 0
+      },
+      {
+        "id": "corso-magenta-cordusio~shift",
+        "mode": "motorcycle",
+        "sameCorridor": true,
+        "paveDeltaMeters": -6,
+        "secondsDelta": -1
+      },
+      {
+        "id": "corso-magenta-cordusio~shift",
+        "mode": "bicycle",
+        "sameCorridor": true,
+        "paveDeltaMeters": 29,
+        "secondsDelta": -9
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "brera-darsena",
+      "baseId": "brera-darsena",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 33,
+      "cpuMs": 0,
+      "rssMb": 174.53515625,
+      "fast": {
+        "meters": 3659,
+        "seconds": 367,
+        "paveMeters": 1152,
+        "confirmedPaveMeters": 1035,
+        "probablePaveMeters": 117,
+        "weightedPaveMeters": 1111,
+        "unknownMeters": 116,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3534,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 116
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 6238,
+        "seconds": 543,
+        "paveMeters": 507,
+        "confirmedPaveMeters": 419,
+        "probablePaveMeters": 88,
+        "weightedPaveMeters": 476,
+        "unknownMeters": 21,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 6202,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 21
+        },
+        "blockingRestrictionMeters": 159,
+        "timedClosureMeters": 0,
+        "ztlMeters": 159,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "brera-darsena",
+      "baseId": "brera-darsena",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 41,
+      "cpuMs": 0,
+      "rssMb": 179.3984375,
+      "fast": {
+        "meters": 3677,
+        "seconds": 402,
+        "paveMeters": 1223,
+        "confirmedPaveMeters": 1107,
+        "probablePaveMeters": 116,
+        "weightedPaveMeters": 1182,
+        "unknownMeters": 25,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3642,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 25
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 6450,
+        "seconds": 602,
+        "paveMeters": 545,
+        "confirmedPaveMeters": 457,
+        "probablePaveMeters": 88,
+        "weightedPaveMeters": 514,
+        "unknownMeters": 21,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 6413,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 21
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "brera-darsena",
+      "baseId": "brera-darsena",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 36,
+      "cpuMs": 0,
+      "rssMb": 182.55078125,
+      "fast": {
+        "meters": 3517,
+        "seconds": 1047,
+        "paveMeters": 1227,
+        "confirmedPaveMeters": 593,
+        "probablePaveMeters": 634,
+        "weightedPaveMeters": 1005,
+        "unknownMeters": 82,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3425,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 82
+        },
+        "blockingRestrictionMeters": 5,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4493,
+        "seconds": 1181,
+        "paveMeters": 103,
+        "confirmedPaveMeters": 59,
+        "probablePaveMeters": 44,
+        "weightedPaveMeters": 88,
+        "unknownMeters": 112,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4371,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 112
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "duomo-isola",
+      "baseId": "duomo-isola",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 12,
+      "cpuMs": 0,
+      "rssMb": 177.48046875,
+      "fast": {
+        "meters": 3576,
+        "seconds": 360,
+        "paveMeters": 1205,
+        "confirmedPaveMeters": 480,
+        "probablePaveMeters": 725,
+        "weightedPaveMeters": 951,
+        "unknownMeters": 12,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3550,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 12
+        },
+        "blockingRestrictionMeters": 150,
+        "timedClosureMeters": 0,
+        "ztlMeters": 150,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4613,
+        "seconds": 424,
+        "paveMeters": 626,
+        "confirmedPaveMeters": 129,
+        "probablePaveMeters": 497,
+        "weightedPaveMeters": 452,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4600,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "duomo-isola",
+      "baseId": "duomo-isola",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 20,
+      "cpuMs": 0,
+      "rssMb": 191.37109375,
+      "fast": {
+        "meters": 3860,
+        "seconds": 401,
+        "paveMeters": 1108,
+        "confirmedPaveMeters": 366,
+        "probablePaveMeters": 742,
+        "weightedPaveMeters": 848,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3846,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4612,
+        "seconds": 479,
+        "paveMeters": 498,
+        "confirmedPaveMeters": 147,
+        "probablePaveMeters": 351,
+        "weightedPaveMeters": 375,
+        "unknownMeters": 11,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4588,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 11
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "duomo-isola",
+      "baseId": "duomo-isola",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 27,
+      "cpuMs": 0,
+      "rssMb": 206.75,
+      "fast": {
+        "meters": 3408,
+        "seconds": 861,
+        "paveMeters": 1428,
+        "confirmedPaveMeters": 544,
+        "probablePaveMeters": 884,
+        "weightedPaveMeters": 1119,
+        "unknownMeters": 265,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3129,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 265
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4954,
+        "seconds": 1099,
+        "paveMeters": 254,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 254,
+        "weightedPaveMeters": 165,
+        "unknownMeters": 324,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4619,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 324
+        },
+        "blockingRestrictionMeters": 4,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "castello-porta-venezia",
+      "baseId": "castello-porta-venezia",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 18,
+      "cpuMs": 0,
+      "rssMb": 220.53125,
+      "fast": {
+        "meters": 3418,
+        "seconds": 360,
+        "paveMeters": 1290,
+        "confirmedPaveMeters": 1018,
+        "probablePaveMeters": 272,
+        "weightedPaveMeters": 1195,
+        "unknownMeters": 11,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3401,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 11
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 1
+      },
+      "safe": {
+        "meters": 5094,
+        "seconds": 407,
+        "paveMeters": 315,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 315,
+        "weightedPaveMeters": 205,
+        "unknownMeters": 23,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5057,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 23
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "castello-porta-venezia",
+      "baseId": "castello-porta-venezia",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 28,
+      "cpuMs": 0,
+      "rssMb": 221.140625,
+      "fast": {
+        "meters": 3418,
+        "seconds": 400,
+        "paveMeters": 1290,
+        "confirmedPaveMeters": 1018,
+        "probablePaveMeters": 272,
+        "weightedPaveMeters": 1195,
+        "unknownMeters": 11,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3401,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 11
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 1
+      },
+      "safe": {
+        "meters": 5094,
+        "seconds": 463,
+        "paveMeters": 315,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 315,
+        "weightedPaveMeters": 205,
+        "unknownMeters": 23,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5057,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 23
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "castello-porta-venezia",
+      "baseId": "castello-porta-venezia",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 24,
+      "cpuMs": 0,
+      "rssMb": 224.203125,
+      "fast": {
+        "meters": 2887,
+        "seconds": 836,
+        "paveMeters": 559,
+        "confirmedPaveMeters": 141,
+        "probablePaveMeters": 418,
+        "weightedPaveMeters": 413,
+        "unknownMeters": 151,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2732,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 151
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 3832,
+        "seconds": 989,
+        "paveMeters": 93,
+        "confirmedPaveMeters": 4,
+        "probablePaveMeters": 89,
+        "weightedPaveMeters": 62,
+        "unknownMeters": 801,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3021,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 801
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "cordusio-porta-romana",
+      "baseId": "cordusio-porta-romana",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 12,
+      "cpuMs": 0,
+      "rssMb": 230.9140625,
+      "fast": {
+        "meters": 3302,
+        "seconds": 375,
+        "paveMeters": 1913,
+        "confirmedPaveMeters": 1805,
+        "probablePaveMeters": 108,
+        "weightedPaveMeters": 1875,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3296,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4057,
+        "seconds": 434,
+        "paveMeters": 1014,
+        "confirmedPaveMeters": 580,
+        "probablePaveMeters": 434,
+        "weightedPaveMeters": 862,
+        "unknownMeters": 68,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3982,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 68
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 1
+      }
+    },
+    {
+      "id": "cordusio-porta-romana",
+      "baseId": "cordusio-porta-romana",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 16,
+      "cpuMs": 0,
+      "rssMb": 231.2421875,
+      "fast": {
+        "meters": 3588,
+        "seconds": 406,
+        "paveMeters": 1454,
+        "confirmedPaveMeters": 983,
+        "probablePaveMeters": 471,
+        "weightedPaveMeters": 1289,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3582,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4897,
+        "seconds": 540,
+        "paveMeters": 1281,
+        "confirmedPaveMeters": 465,
+        "probablePaveMeters": 816,
+        "weightedPaveMeters": 995,
+        "unknownMeters": 11,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4882,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 11
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 1
+      }
+    },
+    {
+      "id": "cordusio-porta-romana",
+      "baseId": "cordusio-porta-romana",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 25,
+      "cpuMs": 0,
+      "rssMb": 235.046875,
+      "fast": {
+        "meters": 2995,
+        "seconds": 724,
+        "paveMeters": 594,
+        "confirmedPaveMeters": 476,
+        "probablePaveMeters": 118,
+        "weightedPaveMeters": 553,
+        "unknownMeters": 12,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2975,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 12
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 3375,
+        "seconds": 1009,
+        "paveMeters": 168,
+        "confirmedPaveMeters": 22,
+        "probablePaveMeters": 146,
+        "weightedPaveMeters": 117,
+        "unknownMeters": 181,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3186,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 181
+        },
+        "blockingRestrictionMeters": 7,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "santambrogio-san-babila",
+      "baseId": "santambrogio-san-babila",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 13,
+      "cpuMs": 0,
+      "rssMb": 235.91015625,
+      "fast": {
+        "meters": 3325,
+        "seconds": 401,
+        "paveMeters": 698,
+        "confirmedPaveMeters": 397,
+        "probablePaveMeters": 301,
+        "weightedPaveMeters": 592,
+        "unknownMeters": 113,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3205,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 113
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 3622,
+        "seconds": 376,
+        "paveMeters": 346,
+        "confirmedPaveMeters": 295,
+        "probablePaveMeters": 51,
+        "weightedPaveMeters": 328,
+        "unknownMeters": 113,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3501,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 113
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "santambrogio-san-babila",
+      "baseId": "santambrogio-san-babila",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 24,
+      "cpuMs": 0,
+      "rssMb": 238.66796875,
+      "fast": {
+        "meters": 3661,
+        "seconds": 416,
+        "paveMeters": 379,
+        "confirmedPaveMeters": 338,
+        "probablePaveMeters": 41,
+        "weightedPaveMeters": 365,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3653,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4112,
+        "seconds": 452,
+        "paveMeters": 760,
+        "confirmedPaveMeters": 223,
+        "probablePaveMeters": 537,
+        "weightedPaveMeters": 572,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4105,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "santambrogio-san-babila",
+      "baseId": "santambrogio-san-babila",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 15,
+      "cpuMs": 0,
+      "rssMb": 239.09375,
+      "fast": {
+        "meters": 2746,
+        "seconds": 696,
+        "paveMeters": 859,
+        "confirmedPaveMeters": 133,
+        "probablePaveMeters": 726,
+        "weightedPaveMeters": 605,
+        "unknownMeters": 178,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2565,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 178
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 3384,
+        "seconds": 762,
+        "paveMeters": 37,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 37,
+        "weightedPaveMeters": 24,
+        "unknownMeters": 158,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3220,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 158
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "colonne-repubblica",
+      "baseId": "colonne-repubblica",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 11,
+      "cpuMs": 0,
+      "rssMb": 240.4140625,
+      "fast": {
+        "meters": 4142,
+        "seconds": 364,
+        "paveMeters": 711,
+        "confirmedPaveMeters": 585,
+        "probablePaveMeters": 126,
+        "weightedPaveMeters": 667,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4129,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4489,
+        "seconds": 409,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 57,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4421,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 57
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "colonne-repubblica",
+      "baseId": "colonne-repubblica",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 20,
+      "cpuMs": 0,
+      "rssMb": 243.58984375,
+      "fast": {
+        "meters": 4142,
+        "seconds": 405,
+        "paveMeters": 711,
+        "confirmedPaveMeters": 585,
+        "probablePaveMeters": 126,
+        "weightedPaveMeters": 667,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4129,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4397,
+        "seconds": 417,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 57,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4329,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 57
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "colonne-repubblica",
+      "baseId": "colonne-repubblica",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 14,
+      "cpuMs": 0,
+      "rssMb": 243.3671875,
+      "fast": {
+        "meters": 4280,
+        "seconds": 908,
+        "paveMeters": 148,
+        "confirmedPaveMeters": 41,
+        "probablePaveMeters": 107,
+        "weightedPaveMeters": 111,
+        "unknownMeters": 117,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4150,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 117
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4556,
+        "seconds": 980,
+        "paveMeters": 40,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 40,
+        "weightedPaveMeters": 26,
+        "unknownMeters": 111,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4434,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 111
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "arco-pace-duomo",
+      "baseId": "arco-pace-duomo",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 20,
+      "cpuMs": 0,
+      "rssMb": 248.765625,
+      "fast": {
+        "meters": 4392,
+        "seconds": 509,
+        "paveMeters": 1027,
+        "confirmedPaveMeters": 400,
+        "probablePaveMeters": 627,
+        "weightedPaveMeters": 808,
+        "unknownMeters": 159,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4219,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 159
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 7381,
+        "seconds": 735,
+        "paveMeters": 90,
+        "confirmedPaveMeters": 27,
+        "probablePaveMeters": 63,
+        "weightedPaveMeters": 68,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 7364,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 117,
+        "timedClosureMeters": 0,
+        "ztlMeters": 117,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "arco-pace-duomo",
+      "baseId": "arco-pace-duomo",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 23,
+      "cpuMs": 0,
+      "rssMb": 250.6796875,
+      "fast": {
+        "meters": 4392,
+        "seconds": 566,
+        "paveMeters": 1027,
+        "confirmedPaveMeters": 400,
+        "probablePaveMeters": 627,
+        "weightedPaveMeters": 808,
+        "unknownMeters": 159,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4219,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 159
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 7476,
+        "seconds": 799,
+        "paveMeters": 136,
+        "confirmedPaveMeters": 74,
+        "probablePaveMeters": 62,
+        "weightedPaveMeters": 114,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 7459,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "arco-pace-duomo",
+      "baseId": "arco-pace-duomo",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 16,
+      "cpuMs": 0,
+      "rssMb": 254.10546875,
+      "fast": {
+        "meters": 2614,
+        "seconds": 659,
+        "paveMeters": 1033,
+        "confirmedPaveMeters": 149,
+        "probablePaveMeters": 884,
+        "weightedPaveMeters": 724,
+        "unknownMeters": 64,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2545,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 64
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 3061,
+        "seconds": 933,
+        "paveMeters": 270,
+        "confirmedPaveMeters": 59,
+        "probablePaveMeters": 211,
+        "weightedPaveMeters": 196,
+        "unknownMeters": 374,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2679,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 374
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "brera-santa-sofia",
+      "baseId": "brera-santa-sofia",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 13,
+      "cpuMs": 0,
+      "rssMb": 255.95703125,
+      "fast": {
+        "meters": 3151,
+        "seconds": 373,
+        "paveMeters": 1314,
+        "confirmedPaveMeters": 874,
+        "probablePaveMeters": 440,
+        "weightedPaveMeters": 1160,
+        "unknownMeters": 194,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2948,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 194
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 6815,
+        "seconds": 616,
+        "paveMeters": 808,
+        "confirmedPaveMeters": 326,
+        "probablePaveMeters": 482,
+        "weightedPaveMeters": 639,
+        "unknownMeters": 392,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 6407,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 392
+        },
+        "blockingRestrictionMeters": 159,
+        "timedClosureMeters": 0,
+        "ztlMeters": 159,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "brera-santa-sofia",
+      "baseId": "brera-santa-sofia",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 36,
+      "cpuMs": 0,
+      "rssMb": 255.71484375,
+      "fast": {
+        "meters": 3151,
+        "seconds": 420,
+        "paveMeters": 1314,
+        "confirmedPaveMeters": 874,
+        "probablePaveMeters": 440,
+        "weightedPaveMeters": 1160,
+        "unknownMeters": 194,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2948,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 194
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 3442,
+        "seconds": 463,
+        "paveMeters": 1392,
+        "confirmedPaveMeters": 583,
+        "probablePaveMeters": 809,
+        "weightedPaveMeters": 1109,
+        "unknownMeters": 204,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3228,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 204
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "brera-santa-sofia",
+      "baseId": "brera-santa-sofia",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 14,
+      "cpuMs": 0,
+      "rssMb": 258.87890625,
+      "fast": {
+        "meters": 2134,
+        "seconds": 758,
+        "paveMeters": 961,
+        "confirmedPaveMeters": 458,
+        "probablePaveMeters": 503,
+        "weightedPaveMeters": 785,
+        "unknownMeters": 91,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2036,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 91
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 3201,
+        "seconds": 940,
+        "paveMeters": 88,
+        "confirmedPaveMeters": 59,
+        "probablePaveMeters": 29,
+        "weightedPaveMeters": 78,
+        "unknownMeters": 161,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3032,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 161
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "cadorna-cinque-giornate",
+      "baseId": "cadorna-cinque-giornate",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 11,
+      "cpuMs": 0,
+      "rssMb": 259.43359375,
+      "fast": {
+        "meters": 3874,
+        "seconds": 397,
+        "paveMeters": 1290,
+        "confirmedPaveMeters": 1018,
+        "probablePaveMeters": 272,
+        "weightedPaveMeters": 1195,
+        "unknownMeters": 11,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3854,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 11
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4205,
+        "seconds": 372,
+        "paveMeters": 315,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 315,
+        "weightedPaveMeters": 205,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4197,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "cadorna-cinque-giornate",
+      "baseId": "cadorna-cinque-giornate",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 22,
+      "cpuMs": 0,
+      "rssMb": 259.75390625,
+      "fast": {
+        "meters": 3874,
+        "seconds": 441,
+        "paveMeters": 1290,
+        "confirmedPaveMeters": 1018,
+        "probablePaveMeters": 272,
+        "weightedPaveMeters": 1195,
+        "unknownMeters": 11,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3854,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 11
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4205,
+        "seconds": 424,
+        "paveMeters": 315,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 315,
+        "weightedPaveMeters": 205,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4197,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "cadorna-cinque-giornate",
+      "baseId": "cadorna-cinque-giornate",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 28,
+      "cpuMs": 0,
+      "rssMb": 261.3125,
+      "fast": {
+        "meters": 3244,
+        "seconds": 782,
+        "paveMeters": 842,
+        "confirmedPaveMeters": 554,
+        "probablePaveMeters": 288,
+        "weightedPaveMeters": 741,
+        "unknownMeters": 11,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3229,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 11
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4072,
+        "seconds": 850,
+        "paveMeters": 282,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 282,
+        "weightedPaveMeters": 184,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4065,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "moscova-crocetta",
+      "baseId": "moscova-crocetta",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 16,
+      "cpuMs": 0,
+      "rssMb": 262.44140625,
+      "fast": {
+        "meters": 4202,
+        "seconds": 461,
+        "paveMeters": 1362,
+        "confirmedPaveMeters": 980,
+        "probablePaveMeters": 382,
+        "weightedPaveMeters": 1228,
+        "unknownMeters": 160,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4032,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 160
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 5717,
+        "seconds": 451,
+        "paveMeters": 625,
+        "confirmedPaveMeters": 221,
+        "probablePaveMeters": 404,
+        "weightedPaveMeters": 484,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5706,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "moscova-crocetta",
+      "baseId": "moscova-crocetta",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 19,
+      "cpuMs": 0,
+      "rssMb": 264.671875,
+      "fast": {
+        "meters": 4685,
+        "seconds": 476,
+        "paveMeters": 1322,
+        "confirmedPaveMeters": 939,
+        "probablePaveMeters": 383,
+        "weightedPaveMeters": 1188,
+        "unknownMeters": 13,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4662,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 13
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 5742,
+        "seconds": 515,
+        "paveMeters": 617,
+        "confirmedPaveMeters": 213,
+        "probablePaveMeters": 404,
+        "weightedPaveMeters": 475,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5731,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "moscova-crocetta",
+      "baseId": "moscova-crocetta",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 14,
+      "cpuMs": 0,
+      "rssMb": 265.04296875,
+      "fast": {
+        "meters": 3298,
+        "seconds": 690,
+        "paveMeters": 231,
+        "confirmedPaveMeters": 197,
+        "probablePaveMeters": 34,
+        "weightedPaveMeters": 219,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3289,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 3417,
+        "seconds": 863,
+        "paveMeters": 115,
+        "confirmedPaveMeters": 81,
+        "probablePaveMeters": 34,
+        "weightedPaveMeters": 103,
+        "unknownMeters": 6,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3400,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 6
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "colonne-porta-genova",
+      "baseId": "colonne-porta-genova",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 8,
+      "cpuMs": 0,
+      "rssMb": 265.54296875,
+      "fast": {
+        "meters": 1992,
+        "seconds": 166,
+        "paveMeters": 242,
+        "confirmedPaveMeters": 207,
+        "probablePaveMeters": 35,
+        "weightedPaveMeters": 230,
+        "unknownMeters": 10,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 1978,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 10
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 2598,
+        "seconds": 227,
+        "paveMeters": 93,
+        "confirmedPaveMeters": 82,
+        "probablePaveMeters": 11,
+        "weightedPaveMeters": 89,
+        "unknownMeters": 145,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2447,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 145
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 1
+      }
+    },
+    {
+      "id": "colonne-porta-genova",
+      "baseId": "colonne-porta-genova",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 18,
+      "cpuMs": 0,
+      "rssMb": 265.75,
+      "fast": {
+        "meters": 1992,
+        "seconds": 193,
+        "paveMeters": 242,
+        "confirmedPaveMeters": 207,
+        "probablePaveMeters": 35,
+        "weightedPaveMeters": 230,
+        "unknownMeters": 10,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 1978,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 10
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 2598,
+        "seconds": 255,
+        "paveMeters": 93,
+        "confirmedPaveMeters": 82,
+        "probablePaveMeters": 11,
+        "weightedPaveMeters": 89,
+        "unknownMeters": 145,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2447,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 145
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 1
+      }
+    },
+    {
+      "id": "colonne-porta-genova",
+      "baseId": "colonne-porta-genova",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 13,
+      "cpuMs": 0,
+      "rssMb": 266.4453125,
+      "fast": {
+        "meters": 1250,
+        "seconds": 289,
+        "paveMeters": 242,
+        "confirmedPaveMeters": 202,
+        "probablePaveMeters": 40,
+        "weightedPaveMeters": 228,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 1247,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 1908,
+        "seconds": 445,
+        "paveMeters": 69,
+        "confirmedPaveMeters": 43,
+        "probablePaveMeters": 26,
+        "weightedPaveMeters": 60,
+        "unknownMeters": 164,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 1739,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 164
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "corso-magenta-cordusio",
+      "baseId": "corso-magenta-cordusio",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 8,
+      "cpuMs": 0,
+      "rssMb": 268.25,
+      "fast": {
+        "meters": 916,
+        "seconds": 115,
+        "paveMeters": 400,
+        "confirmedPaveMeters": 210,
+        "probablePaveMeters": 190,
+        "weightedPaveMeters": 334,
+        "unknownMeters": 146,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 768,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 146
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 916,
+        "seconds": 115,
+        "paveMeters": 400,
+        "confirmedPaveMeters": 210,
+        "probablePaveMeters": 190,
+        "weightedPaveMeters": 334,
+        "unknownMeters": 146,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 768,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 146
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "corso-magenta-cordusio",
+      "baseId": "corso-magenta-cordusio",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 16,
+      "cpuMs": 0,
+      "rssMb": 268.31640625,
+      "fast": {
+        "meters": 916,
+        "seconds": 128,
+        "paveMeters": 400,
+        "confirmedPaveMeters": 210,
+        "probablePaveMeters": 190,
+        "weightedPaveMeters": 334,
+        "unknownMeters": 146,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 768,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 146
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 916,
+        "seconds": 128,
+        "paveMeters": 400,
+        "confirmedPaveMeters": 210,
+        "probablePaveMeters": 190,
+        "weightedPaveMeters": 334,
+        "unknownMeters": 146,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 768,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 146
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "corso-magenta-cordusio",
+      "baseId": "corso-magenta-cordusio",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 9,
+      "cpuMs": 0,
+      "rssMb": 268.47265625,
+      "fast": {
+        "meters": 773,
+        "seconds": 221,
+        "paveMeters": 510,
+        "confirmedPaveMeters": 317,
+        "probablePaveMeters": 193,
+        "weightedPaveMeters": 443,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 772,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 961,
+        "seconds": 382,
+        "paveMeters": 210,
+        "confirmedPaveMeters": 8,
+        "probablePaveMeters": 202,
+        "weightedPaveMeters": 140,
+        "unknownMeters": 133,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 826,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 133
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "porta-garibaldi-missori",
+      "baseId": "porta-garibaldi-missori",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 15,
+      "cpuMs": 0,
+      "rssMb": 269.81640625,
+      "fast": {
+        "meters": 5831,
+        "seconds": 585,
+        "paveMeters": 496,
+        "confirmedPaveMeters": 319,
+        "probablePaveMeters": 177,
+        "weightedPaveMeters": 434,
+        "unknownMeters": 28,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5790,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 28
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 6110,
+        "seconds": 660,
+        "paveMeters": 230,
+        "confirmedPaveMeters": 53,
+        "probablePaveMeters": 177,
+        "weightedPaveMeters": 168,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 6095,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 117,
+        "timedClosureMeters": 0,
+        "ztlMeters": 117,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "porta-garibaldi-missori",
+      "baseId": "porta-garibaldi-missori",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 16,
+      "cpuMs": 0,
+      "rssMb": 272.11328125,
+      "fast": {
+        "meters": 5649,
+        "seconds": 633,
+        "paveMeters": 340,
+        "confirmedPaveMeters": 319,
+        "probablePaveMeters": 21,
+        "weightedPaveMeters": 333,
+        "unknownMeters": 28,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5609,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 28
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 6023,
+        "seconds": 697,
+        "paveMeters": 120,
+        "confirmedPaveMeters": 99,
+        "probablePaveMeters": 21,
+        "weightedPaveMeters": 112,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 6008,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "porta-garibaldi-missori",
+      "baseId": "porta-garibaldi-missori",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 22,
+      "cpuMs": 0,
+      "rssMb": 273.96484375,
+      "fast": {
+        "meters": 4211,
+        "seconds": 942,
+        "paveMeters": 633,
+        "confirmedPaveMeters": 318,
+        "probablePaveMeters": 315,
+        "weightedPaveMeters": 523,
+        "unknownMeters": 60,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4136,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 60
+        },
+        "blockingRestrictionMeters": 11,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 5286,
+        "seconds": 1212,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 891,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4384,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 891
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "de-angeli-san-babila",
+      "baseId": "de-angeli-san-babila",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 13,
+      "cpuMs": 0,
+      "rssMb": 275.8203125,
+      "fast": {
+        "meters": 5533,
+        "seconds": 463,
+        "paveMeters": 267,
+        "confirmedPaveMeters": 223,
+        "probablePaveMeters": 44,
+        "weightedPaveMeters": 251,
+        "unknownMeters": 79,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5443,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 79
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 6059,
+        "seconds": 509,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 168,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5877,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 168
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "de-angeli-san-babila",
+      "baseId": "de-angeli-san-babila",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 25,
+      "cpuMs": 0,
+      "rssMb": 277.72265625,
+      "fast": {
+        "meters": 4224,
+        "seconds": 449,
+        "paveMeters": 768,
+        "confirmedPaveMeters": 496,
+        "probablePaveMeters": 272,
+        "weightedPaveMeters": 673,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4222,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 266,
+        "timedClosureMeters": 0,
+        "ztlMeters": 360,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 6429,
+        "seconds": 605,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 169,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 6244,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 169
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "de-angeli-san-babila",
+      "baseId": "de-angeli-san-babila",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 57,
+      "cpuMs": 0,
+      "rssMb": 281.51171875,
+      "fast": {
+        "meters": 4362,
+        "seconds": 972,
+        "paveMeters": 895,
+        "confirmedPaveMeters": 551,
+        "probablePaveMeters": 344,
+        "weightedPaveMeters": 775,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4359,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 5821,
+        "seconds": 1245,
+        "paveMeters": 21,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 21,
+        "weightedPaveMeters": 14,
+        "unknownMeters": 273,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5535,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 273
+        },
+        "blockingRestrictionMeters": 45,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "citta-studi-duomo",
+      "baseId": "citta-studi-duomo",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 11,
+      "cpuMs": 0,
+      "rssMb": 283.46875,
+      "fast": {
+        "meters": 3986,
+        "seconds": 417,
+        "paveMeters": 447,
+        "confirmedPaveMeters": 248,
+        "probablePaveMeters": 199,
+        "weightedPaveMeters": 377,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3981,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 300,
+        "timedClosureMeters": 0,
+        "ztlMeters": 257,
+        "uTurnCount": 1
+      },
+      "safe": {
+        "meters": 4224,
+        "seconds": 413,
+        "paveMeters": 295,
+        "confirmedPaveMeters": 164,
+        "probablePaveMeters": 131,
+        "weightedPaveMeters": 249,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4219,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 300,
+        "timedClosureMeters": 0,
+        "ztlMeters": 257,
+        "uTurnCount": 2
+      }
+    },
+    {
+      "id": "citta-studi-duomo",
+      "baseId": "citta-studi-duomo",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 14,
+      "cpuMs": 0,
+      "rssMb": 283.90234375,
+      "fast": {
+        "meters": 4419,
+        "seconds": 477,
+        "paveMeters": 280,
+        "confirmedPaveMeters": 164,
+        "probablePaveMeters": 116,
+        "weightedPaveMeters": 240,
+        "unknownMeters": 1,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4411,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 1
+        },
+        "blockingRestrictionMeters": 257,
+        "timedClosureMeters": 0,
+        "ztlMeters": 257,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4419,
+        "seconds": 477,
+        "paveMeters": 280,
+        "confirmedPaveMeters": 164,
+        "probablePaveMeters": 116,
+        "weightedPaveMeters": 240,
+        "unknownMeters": 1,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4411,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 1
+        },
+        "blockingRestrictionMeters": 257,
+        "timedClosureMeters": 0,
+        "ztlMeters": 257,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "citta-studi-duomo",
+      "baseId": "citta-studi-duomo",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 18,
+      "cpuMs": 0,
+      "rssMb": 286.78125,
+      "fast": {
+        "meters": 4016,
+        "seconds": 836,
+        "paveMeters": 382,
+        "confirmedPaveMeters": 164,
+        "probablePaveMeters": 218,
+        "weightedPaveMeters": 306,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4011,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4197,
+        "seconds": 1038,
+        "paveMeters": 287,
+        "confirmedPaveMeters": 33,
+        "probablePaveMeters": 254,
+        "weightedPaveMeters": 198,
+        "unknownMeters": 241,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3951,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 241
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "san-siro-citta-studi",
+      "baseId": "san-siro-citta-studi",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 21,
+      "cpuMs": 0,
+      "rssMb": 297.78125,
+      "fast": {
+        "meters": 8999,
+        "seconds": 733,
+        "paveMeters": 218,
+        "confirmedPaveMeters": 170,
+        "probablePaveMeters": 48,
+        "weightedPaveMeters": 201,
+        "unknownMeters": 465,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 8520,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 465
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 9154,
+        "seconds": 724,
+        "paveMeters": 164,
+        "confirmedPaveMeters": 141,
+        "probablePaveMeters": 23,
+        "weightedPaveMeters": 156,
+        "unknownMeters": 465,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 8674,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 465
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "san-siro-citta-studi",
+      "baseId": "san-siro-citta-studi",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 27,
+      "cpuMs": 0,
+      "rssMb": 301.94921875,
+      "fast": {
+        "meters": 9146,
+        "seconds": 808,
+        "paveMeters": 155,
+        "confirmedPaveMeters": 155,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 155,
+        "unknownMeters": 465,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 8665,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 465
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 9277,
+        "seconds": 856,
+        "paveMeters": 127,
+        "confirmedPaveMeters": 127,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 127,
+        "unknownMeters": 465,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 8796,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 465
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "san-siro-citta-studi",
+      "baseId": "san-siro-citta-studi",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": true,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 31,
+      "cpuMs": 0,
+      "rssMb": 310.91015625,
+      "fast": {
+        "meters": 8839,
+        "seconds": 1801,
+        "paveMeters": 397,
+        "confirmedPaveMeters": 155,
+        "probablePaveMeters": 242,
+        "weightedPaveMeters": 312,
+        "unknownMeters": 676,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 8151,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 676
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 8990,
+        "seconds": 1913,
+        "paveMeters": 16,
+        "confirmedPaveMeters": 16,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 16,
+        "unknownMeters": 612,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 8363,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 612
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "greco-lambrate",
+      "baseId": "greco-lambrate",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 14,
+      "cpuMs": 0,
+      "rssMb": 312.6640625,
+      "fast": {
+        "meters": 3619,
+        "seconds": 380,
+        "paveMeters": 16,
+        "confirmedPaveMeters": 16,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 16,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3609,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 2
+      },
+      "safe": {
+        "meters": 3619,
+        "seconds": 380,
+        "paveMeters": 16,
+        "confirmedPaveMeters": 16,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 16,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3609,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 2
+      }
+    },
+    {
+      "id": "greco-lambrate",
+      "baseId": "greco-lambrate",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 21,
+      "cpuMs": 0,
+      "rssMb": 313.60546875,
+      "fast": {
+        "meters": 3911,
+        "seconds": 365,
+        "paveMeters": 16,
+        "confirmedPaveMeters": 16,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 16,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3903,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 1
+      },
+      "safe": {
+        "meters": 3911,
+        "seconds": 365,
+        "paveMeters": 16,
+        "confirmedPaveMeters": 16,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 16,
+        "unknownMeters": 0,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3903,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 0
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 1
+      }
+    },
+    {
+      "id": "greco-lambrate",
+      "baseId": "greco-lambrate",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 10,
+      "cpuMs": 0,
+      "rssMb": 316.69921875,
+      "fast": {
+        "meters": 3358,
+        "seconds": 672,
+        "paveMeters": 16,
+        "confirmedPaveMeters": 16,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 16,
+        "unknownMeters": 75,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3275,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 75
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 3358,
+        "seconds": 672,
+        "paveMeters": 16,
+        "confirmedPaveMeters": 16,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 16,
+        "unknownMeters": 75,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3275,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 75
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "barona-lodi-tibb",
+      "baseId": "barona-lodi-tibb",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 11,
+      "cpuMs": 0,
+      "rssMb": 318.9296875,
+      "fast": {
+        "meters": 5626,
+        "seconds": 497,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 258,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5365,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 258
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 5626,
+        "seconds": 497,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 258,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5365,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 258
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "barona-lodi-tibb",
+      "baseId": "barona-lodi-tibb",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 19,
+      "cpuMs": 0,
+      "rssMb": 320.1796875,
+      "fast": {
+        "meters": 5626,
+        "seconds": 552,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 258,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5365,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 258
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 5626,
+        "seconds": 552,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 258,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5365,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 258
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "barona-lodi-tibb",
+      "baseId": "barona-lodi-tibb",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 19,
+      "cpuMs": 0,
+      "rssMb": 326.75390625,
+      "fast": {
+        "meters": 6094,
+        "seconds": 1233,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 554,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5533,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 554
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 6094,
+        "seconds": 1233,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 554,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 5533,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 554
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "baggio-san-siro",
+      "baseId": "baggio-san-siro",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 10,
+      "cpuMs": 0,
+      "rssMb": 334.36328125,
+      "fast": {
+        "meters": 5739,
+        "seconds": 499,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 823,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4903,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 823
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 5739,
+        "seconds": 499,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 823,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 4903,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 823
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "baggio-san-siro",
+      "baseId": "baggio-san-siro",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 15,
+      "cpuMs": 0,
+      "rssMb": 349.8828125,
+      "fast": {
+        "meters": 5362,
+        "seconds": 615,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 1561,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3788,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 1561
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 5362,
+        "seconds": 615,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 1561,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3788,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 1561
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "baggio-san-siro",
+      "baseId": "baggio-san-siro",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 15,
+      "cpuMs": 0,
+      "rssMb": 356.390625,
+      "fast": {
+        "meters": 4604,
+        "seconds": 1313,
+        "paveMeters": 167,
+        "confirmedPaveMeters": 167,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 167,
+        "unknownMeters": 774,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3821,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 774
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 4644,
+        "seconds": 1325,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 774,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 3860,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 774
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "bicocca-niguarda",
+      "baseId": "bicocca-niguarda",
+      "mode": "car",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 8,
+      "cpuMs": 0,
+      "rssMb": 353.63671875,
+      "fast": {
+        "meters": 2045,
+        "seconds": 224,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 12,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2030,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 12
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 2045,
+        "seconds": 224,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 12,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2030,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 12
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "bicocca-niguarda",
+      "baseId": "bicocca-niguarda",
+      "mode": "motorcycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 14,
+      "cpuMs": 0,
+      "rssMb": 353.84765625,
+      "fast": {
+        "meters": 2045,
+        "seconds": 249,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 12,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2030,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 12
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 2045,
+        "seconds": 249,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 12,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2030,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 12
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    },
+    {
+      "id": "bicocca-niguarda",
+      "baseId": "bicocca-niguarda",
+      "mode": "bicycle",
+      "status": 200,
+      "error": null,
+      "hasDistinctAlternative": false,
+      "providerCalls": 2,
+      "liveCalls": 0,
+      "computeMs": 11,
+      "cpuMs": 0,
+      "rssMb": 355.09375,
+      "fast": {
+        "meters": 2151,
+        "seconds": 513,
+        "paveMeters": 194,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 194,
+        "weightedPaveMeters": 126,
+        "unknownMeters": 104,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2044,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 104
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      },
+      "safe": {
+        "meters": 2155,
+        "seconds": 506,
+        "paveMeters": 0,
+        "confirmedPaveMeters": 0,
+        "probablePaveMeters": 0,
+        "weightedPaveMeters": 0,
+        "unknownMeters": 90,
+        "evidenceSeparation": {
+          "fieldVerifiedMeters": 0,
+          "osmClassifiedMeters": 2061,
+          "aiPredictedMeters": 0,
+          "unknownMeters": 90
+        },
+        "blockingRestrictionMeters": 0,
+        "timedClosureMeters": 0,
+        "ztlMeters": 0,
+        "uTurnCount": 0
+      }
+    }
+  ]
+}
